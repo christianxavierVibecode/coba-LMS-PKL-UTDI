@@ -34,20 +34,19 @@
 		onchange?: (value: string | number | null) => void;
 	} = $props();
 
-	let isOpen       = $state(false);
-	let searchQuery  = $state('');
-	let containerEl  = $state<HTMLDivElement | null>(null);
+	let isOpen = $state(false);
+	let searchQuery = $state('');
+	let containerEl = $state<HTMLDivElement | null>(null);
 
-	let selectedOption = $derived(
-		options.find((o) => String(o.value) === String(value)) ?? null
-	);
+	let selectedOption = $derived(options.find((o) => String(o.value) === String(value)) ?? null);
 
 	let filteredOptions = $derived(
 		searchable && searchQuery.trim()
-			? options.filter((o) =>
-					o.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-					(o.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false)
-			  )
+			? options.filter(
+					(o) =>
+						o.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+						(o.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false)
+				)
 			: options
 	);
 
@@ -55,7 +54,9 @@
 		if (disabled) return;
 		if (!isOpen) {
 			if (typeof window !== 'undefined') {
-				window.dispatchEvent(new CustomEvent('nlc:close-popovers', { detail: { source: containerEl } }));
+				window.dispatchEvent(
+					new CustomEvent('nlc:close-popovers', { detail: { source: containerEl } })
+				);
 			}
 			isOpen = true;
 		} else {
@@ -130,8 +131,15 @@
 			{selectedOption ? selectedOption.label : placeholder}
 		</span>
 		<span class="trigger-chevron" class:trigger-chevron--open={isOpen}>
-			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-				<polyline points="6 9 12 15 18 9"/>
+			<svg
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2.5"
+			>
+				<polyline points="6 9 12 15 18 9" />
 			</svg>
 		</span>
 	</button>
@@ -142,11 +150,24 @@
 
 	<!-- Floating Dropdown Popover -->
 	{#if isOpen}
-		<div class="dropdown-popover" class:dropdown-popover--up={direction === 'up'} role="listbox" tabIndex={-1}>
+		<div
+			class="dropdown-popover"
+			class:dropdown-popover--up={direction === 'up'}
+			role="listbox"
+			tabIndex={-1}
+		>
 			{#if searchable && options.length > 5}
 				<div class="search-box">
-					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
-						<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+					<svg
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						class="search-icon"
+					>
+						<circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
 					</svg>
 					<!-- svelte-ignore a11y_autofocus -->
 					<input
@@ -186,8 +207,15 @@
 							</div>
 							{#if isSelected}
 								<span class="check-mark">
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-										<polyline points="20 6 9 17 4 12"/>
+									<svg
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="3"
+									>
+										<polyline points="20 6 9 17 4 12" />
 									</svg>
 								</span>
 							{/if}
@@ -247,7 +275,10 @@
 		cursor: pointer;
 		text-align: left;
 		outline: none;
-		transition: border-color var(--motion-state), background-color var(--motion-state), box-shadow var(--motion-state);
+		transition:
+			border-color var(--motion-state),
+			background-color var(--motion-state),
+			box-shadow var(--motion-state);
 	}
 
 	.select-trigger:hover:not(:disabled) {
@@ -320,7 +351,9 @@
 		background: var(--surface);
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		box-shadow: 0 4px 16px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.04);
+		box-shadow:
+			0 4px 16px rgba(24, 24, 27, 0.08),
+			0 1px 3px rgba(24, 24, 27, 0.04);
 		overflow: hidden;
 		animation: popoverEnter 100ms ease-out;
 		max-height: 280px;
@@ -334,8 +367,12 @@
 	}
 
 	@keyframes popoverEnter {
-		from { opacity: 0; }
-		to { opacity: 1; }
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
 	}
 
 	.search-box {

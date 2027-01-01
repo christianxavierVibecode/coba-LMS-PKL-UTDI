@@ -3,7 +3,8 @@ import fs from 'fs';
 import path from 'path';
 
 const supabaseUrl = process.env.PUBLIC_SUPABASE_URL || 'https://gctszqcsykwabgjaopno.supabase.co';
-const supabaseKey = process.env.PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_JxWfA1eNKuNRL77Q0jcdEA_TDz43IAW';
+const supabaseKey =
+	process.env.PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_JxWfA1eNKuNRL77Q0jcdEA_TDz43IAW';
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
@@ -17,7 +18,9 @@ async function migrateFolder(folderName) {
 	}
 
 	const files = fs.readdirSync(folderPath);
-	console.log(`Found ${files.length} files in ${folderName}. Uploading to Supabase Storage bucket "${folderName}"...`);
+	console.log(
+		`Found ${files.length} files in ${folderName}. Uploading to Supabase Storage bucket "${folderName}"...`
+	);
 
 	for (const fileName of files) {
 		const filePath = path.join(folderPath, fileName);

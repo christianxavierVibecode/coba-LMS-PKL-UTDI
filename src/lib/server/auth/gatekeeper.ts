@@ -5,17 +5,16 @@ import { db } from '../db';
 import { users, sessions } from '../db/schema';
 import { eq } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
+import { AuditLogService } from '../services/audit-log.service';
 import type { Cookie } from 'lucia';
 
-export type UserRole = 'ADMIN' | 'MENTOR' | 'SISWA';
+export type UserRole = 'ADMIN' | 'MENTOR';
 
 export interface AuthUser {
 	id: string;
 	email: string;
 	nama: string;
 	role: UserRole;
-	schoolId: string | null;
-	nim: string | null;
 	isActive: boolean;
 	mustChangePassword: boolean;
 }
@@ -24,12 +23,10 @@ export const AuthGatekeeper = {
 	getRoleDefaultPath(role: UserRole | string): string {
 		switch (role) {
 			case 'ADMIN':
-				return '/admin/tracks';
+				return '/admin/users';
 			case 'MENTOR':
-				return '/mentor/tracks';
-			case 'SISWA':
 			default:
-				return '/siswa/tracks';
+				return '/mentor/tracks';
 		}
 	},
 
@@ -64,11 +61,9 @@ export const AuthGatekeeper = {
 		return { user: user as any as AuthUser | null, session };
 	},
 
-	enforceRoutePolicy(
-		user: { role: UserRole; id?: string } | null,
-		urlOrPath: string | URL
-	) {
-		const targetUrl = typeof urlOrPath === 'string' ? new URL(urlOrPath, 'http://localhost') : urlOrPath;
+	enforceRoutePolicy(user: { role: UserRole; id?: string } | null, urlOrPath: string | URL) {
+		const targetUrl =
+			typeof urlOrPath === 'string' ? new URL(urlOrPath, 'http://localhost') : urlOrPath;
 		const pathname = targetUrl.pathname.toLowerCase();
 
 		const publicRoutes = ['/login', '/logout', '/tracks', '/'];
@@ -82,11 +77,12 @@ export const AuthGatekeeper = {
 
 		const rolePrefixes: Record<UserRole, string> = {
 			ADMIN: '/admin',
-			MENTOR: '/mentor',
-			SISWA: '/siswa'
+			MENTOR: '/mentor'
 		};
 
-		const isProtectedArea = Object.values(rolePrefixes).some((prefix) => pathname.startsWith(prefix));
+		const isProtectedArea = Object.values(rolePrefixes).some((prefix) =>
+			pathname.startsWith(prefix)
+		);
 		if (isProtectedArea && !user) {
 			const fullTarget = `${targetUrl.pathname}${targetUrl.search}`;
 			throw redirect(302, `/login?redirectTo=${encodeURIComponent(fullTarget)}`);
@@ -101,26 +97,53 @@ export const AuthGatekeeper = {
 		}
 	},
 
-	async login(emailInput: string, passwordInput: string, userAgent: string | null): Promise<{ user: AuthUser; cookie: Cookie }> {
+	async login(
+		emailInput: string,
+		passwordInput: string,
+		userAgent: string | null
+	): Promise<{ user: AuthUser; cookie: Cookie }> {
 		const email = emailInput.trim().toLowerCase();
 		const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
 
 		if (!user || !user.passwordHash) {
+			await AuditLogService.logAction({
+				action: 'LOGIN_FAILED',
+				targetEntity: 'user',
+				metadata: { email }
+			});
 			throw new Error('Email atau password salah');
 		}
 
 		if (!user.isActive) {
-			throw new Error('Akun Anda telah dinonaktifkan. Hubungi administrator.');
-		}
-
-		if (!user.isActive) {
+			await AuditLogService.logAction({
+				action: 'LOGIN_FAILED',
+				targetEntity: 'user',
+				targetId: user.id,
+				metadata: { email, reason: 'inactive' }
+			});
 			throw new Error('Akun Anda telah dinonaktifkan. Hubungi administrator.');
 		}
 
 		const validPassword = await bcrypt.compare(passwordInput, user.passwordHash);
 		if (!validPassword) {
+			await AuditLogService.logAction({
+				action: 'LOGIN_FAILED',
+				targetEntity: 'user',
+				targetId: user.id,
+				metadata: { email }
+			});
 			throw new Error('Email atau password salah');
 		}
+
+		await AuditLogService.logAction({
+			actorId: user.id,
+			actorName: user.nama,
+			actorEmail: user.email,
+			action: 'LOGIN',
+			targetEntity: 'user',
+			targetId: user.id,
+			metadata: { email: user.email }
+		});
 
 		const durationSec = isMobileUserAgent(userAgent) ? 30 * 24 * 60 * 60 : SESSION_DURATION_SEC;
 		const expiresAt = new Date(Date.now() + durationSec * 1000);
@@ -133,7 +156,20 @@ export const AuthGatekeeper = {
 		return { user: user as unknown as AuthUser, cookie };
 	},
 
-	async logout(sessionId: string): Promise<Cookie> {
+	async logout(
+		sessionId: string,
+		user?: { id: string; nama: string; email: string } | null
+	): Promise<Cookie> {
+		if (user) {
+			await AuditLogService.logAction({
+				actorId: user.id,
+				actorName: user.nama,
+				actorEmail: user.email,
+				action: 'LOGOUT',
+				targetEntity: 'user',
+				targetId: user.id
+			});
+		}
 		await lucia.invalidateSession(sessionId);
 		return lucia.createBlankSessionCookie();
 	}

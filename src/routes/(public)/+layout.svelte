@@ -4,13 +4,7 @@
 	let { children } = $props();
 	let user = $derived($page.data.user);
 	let dashboardHref = $derived(
-		user
-			? user.role === 'ADMIN'
-				? '/admin/tracks'
-				: user.role === 'MENTOR'
-					? '/mentor/tracks'
-					: '/siswa/tracks'
-			: '/login'
+		user ? (user.role === 'ADMIN' ? '/admin/users' : '/mentor/tracks') : '/login'
 	);
 </script>
 
@@ -43,7 +37,11 @@
 		flex-direction: column;
 		background: #ffffff;
 		color: #18181b;
-		font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+		font-family:
+			'Inter',
+			-apple-system,
+			BlinkMacSystemFont,
+			sans-serif;
 	}
 
 	.public-topbar {

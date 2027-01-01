@@ -105,7 +105,8 @@ export const ResizableImage = Image.extend({
 			img.src = src;
 			if (alt) img.alt = alt;
 			if (title) img.title = title;
-			img.style.cssText = 'display:block;max-width:100%;height:auto;border-radius:10px;user-select:none;';
+			img.style.cssText =
+				'display:block;max-width:100%;height:auto;border-radius:10px;user-select:none;';
 			if (width) img.style.width = typeof width === 'number' ? `${width}px` : width;
 
 			// === Corner resize handles ===
@@ -114,8 +115,10 @@ export const ResizableImage = Image.extend({
 			const handles: HTMLDivElement[] = [];
 
 			const cornerCursors: Record<Corner, string> = {
-				nw: 'nw-resize', ne: 'ne-resize',
-				sw: 'sw-resize', se: 'se-resize'
+				nw: 'nw-resize',
+				ne: 'ne-resize',
+				sw: 'sw-resize',
+				se: 'se-resize'
 			};
 
 			corners.forEach((corner) => {
@@ -136,10 +139,22 @@ export const ResizableImage = Image.extend({
 				`;
 
 				// Position each corner
-				if (corner === 'nw') { h.style.top = '-6px'; h.style.left = '-6px'; }
-				if (corner === 'ne') { h.style.top = '-6px'; h.style.right = '-6px'; }
-				if (corner === 'sw') { h.style.bottom = '-6px'; h.style.left = '-6px'; }
-				if (corner === 'se') { h.style.bottom = '-6px'; h.style.right = '-6px'; }
+				if (corner === 'nw') {
+					h.style.top = '-6px';
+					h.style.left = '-6px';
+				}
+				if (corner === 'ne') {
+					h.style.top = '-6px';
+					h.style.right = '-6px';
+				}
+				if (corner === 'sw') {
+					h.style.bottom = '-6px';
+					h.style.left = '-6px';
+				}
+				if (corner === 'se') {
+					h.style.bottom = '-6px';
+					h.style.right = '-6px';
+				}
 
 				// Drag resize
 				h.addEventListener('mousedown', (e: MouseEvent) => {
@@ -158,7 +173,7 @@ export const ResizableImage = Image.extend({
 
 					const onMove = (ev: MouseEvent) => {
 						const dx = isLeft ? startX - ev.clientX : ev.clientX - startX;
-						const dy = isTop  ? startY - ev.clientY : ev.clientY - startY;
+						const dy = isTop ? startY - ev.clientY : ev.clientY - startY;
 						// Use the larger delta, keep aspect ratio
 						const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
 						const newW = Math.max(60, startW + delta);
@@ -182,8 +197,12 @@ export const ResizableImage = Image.extend({
 			});
 
 			// Show/hide handles
-			function showHandles() { handles.forEach((h) => (h.style.opacity = '1')); }
-			function hideHandles() { handles.forEach((h) => (h.style.opacity = '0')); }
+			function showHandles() {
+				handles.forEach((h) => (h.style.opacity = '1'));
+			}
+			function hideHandles() {
+				handles.forEach((h) => (h.style.opacity = '0'));
+			}
 
 			figure.addEventListener('mouseenter', showHandles);
 			figure.addEventListener('mouseleave', hideHandles);
@@ -243,8 +262,16 @@ export const ResizableImage = Image.extend({
 
 function applyWrapperAlign(wrapper: HTMLElement, align: ImageAlignment) {
 	wrapper.style.cssText = `display:flex;margin:1em 0;`;
-	if (align === 'left')   { wrapper.style.justifyContent = 'flex-start'; }
-	if (align === 'center') { wrapper.style.justifyContent = 'center'; }
-	if (align === 'right')  { wrapper.style.justifyContent = 'flex-end'; }
-	if (align === 'full')   { wrapper.style.display = 'block'; }
+	if (align === 'left') {
+		wrapper.style.justifyContent = 'flex-start';
+	}
+	if (align === 'center') {
+		wrapper.style.justifyContent = 'center';
+	}
+	if (align === 'right') {
+		wrapper.style.justifyContent = 'flex-end';
+	}
+	if (align === 'full') {
+		wrapper.style.display = 'block';
+	}
 }

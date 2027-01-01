@@ -24,10 +24,7 @@ export const CustomCodeBlock = CodeBlock.extend({
 	},
 
 	parseHTML() {
-		return [
-			{ tag: 'div.tiptap-code-block-wrapper' },
-			{ tag: 'pre', preserveWhitespace: 'full' }
-		];
+		return [{ tag: 'div.tiptap-code-block-wrapper' }, { tag: 'pre', preserveWhitespace: 'full' }];
 	},
 
 	addNodeView() {

@@ -10,14 +10,18 @@
 	let { currentPage, totalPages, totalItems, pageSize, onPageChange }: Props = $props();
 
 	let startItem = $derived(pageSize && totalItems ? (currentPage - 1) * pageSize + 1 : undefined);
-	let endItem = $derived(pageSize && totalItems ? Math.min(currentPage * pageSize, totalItems) : undefined);
+	let endItem = $derived(
+		pageSize && totalItems ? Math.min(currentPage * pageSize, totalItems) : undefined
+	);
 </script>
 
 {#if totalPages > 1}
 	<div class="pagination-footer-bar">
 		<div class="pagination-info">
 			{#if startItem !== undefined && endItem !== undefined && totalItems !== undefined}
-				<span>Menampilkan <strong>{startItem}-{endItem}</strong> dari <strong>{totalItems}</strong> data</span>
+				<span
+					>Menampilkan <strong>{startItem}-{endItem}</strong> dari <strong>{totalItems}</strong> data</span
+				>
 			{:else}
 				<span>Halaman <strong>{currentPage}</strong> dari <strong>{totalPages}</strong></span>
 			{/if}
@@ -96,7 +100,9 @@
 		line-height: 16px;
 		color: var(--on-surface);
 		cursor: pointer;
-		transition: background-color var(--motion-state), border-color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			border-color var(--motion-state);
 	}
 
 	.btn-pagination-nav:hover:not(:disabled) {

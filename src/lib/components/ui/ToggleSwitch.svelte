@@ -83,7 +83,7 @@
 	}
 
 	.toggle-track:hover:not(:disabled) {
-		background: #A1A1AA;
+		background: #a1a1aa;
 	}
 
 	.toggle-track--checked {
@@ -99,7 +99,7 @@
 		width: 16px;
 		height: 16px;
 		border-radius: 50%;
-		background: #FFFFFF;
+		background: #ffffff;
 		display: block;
 		transition: transform var(--motion-state);
 		transform: translateX(0);

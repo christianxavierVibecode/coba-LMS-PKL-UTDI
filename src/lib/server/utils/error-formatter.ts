@@ -1,7 +1,10 @@
 /**
  * Sanitizes technical database and system errors into clean, friendly Indonesian error messages for users.
  */
-export function formatErrorMessage(err: any, fallback: string = 'Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.'): string {
+export function formatErrorMessage(
+	err: any,
+	fallback: string = 'Terjadi kesalahan sistem. Silakan coba beberapa saat lagi.'
+): string {
 	if (!err) return fallback;
 
 	const msg = typeof err === 'string' ? err : String(err.message || err.detail || '');

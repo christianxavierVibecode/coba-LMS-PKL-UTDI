@@ -23,7 +23,8 @@ export const GET: RequestHandler = async ({ params }) => {
 	const root = process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads');
 	const filePath = path.resolve(root, relative);
 	if (!filePath.startsWith(path.resolve(root) + path.sep)) throw error(403, 'Akses ditolak');
-	if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) throw error(404, 'File tidak ditemukan');
+	if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())
+		throw error(404, 'File tidak ditemukan');
 
 	const buffer = fs.readFileSync(filePath);
 	const ext = path.extname(filePath).toLowerCase();

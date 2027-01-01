@@ -48,8 +48,7 @@
 			{#each data.items as track (track.id)}
 				<a href="/tracks/{track.id}" class="track-card">
 					<div class="card-chips">
-						<span class="pill pill-school">{track.schoolName ?? 'Sekolah'}</span>
-						<span class="pill pill-major">{track.majorName ?? 'Semua Jurusan'}</span>
+						<span class="pill pill-school">Track global</span>
 					</div>
 					<h2>{track.title}</h2>
 					{#if track.description}
@@ -135,7 +134,9 @@
 		gap: 10px;
 		text-decoration: none;
 		color: inherit;
-		transition: border-color 100ms ease-out, background-color 100ms ease-out;
+		transition:
+			border-color 100ms ease-out,
+			background-color 100ms ease-out;
 	}
 
 	.track-card:hover {

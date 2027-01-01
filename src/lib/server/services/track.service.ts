@@ -1,23 +1,16 @@
 import { db } from '../db';
-import {
-	schools,
-	majors,
-	studentProfiles,
-	curriculumTracks,
-	phases,
-	subPhases,
-	materials
-} from '../db/schema';
-import { and, asc, count, desc, eq, ilike, inArray, isNull, or, sql } from 'drizzle-orm';
+import { curriculumTracks, phases, subPhases, materials } from '../db/schema';
+import { and, asc, count, desc, eq, ilike, inArray, sql } from 'drizzle-orm';
 import { AuditLogService } from './audit-log.service';
 import type { CreateTrackInput, UpdateTrackInput, MaterialInput } from '$lib/validators';
 
-export type UserRole = 'ADMIN' | 'MENTOR' | 'SISWA';
+export type UserRole = 'ADMIN' | 'MENTOR';
 
 export interface Actor {
 	id: string;
 	role: UserRole;
-	schoolId: string | null;
+	name?: string | null;
+	email?: string | null;
 }
 
 export class ServiceError extends Error {
@@ -42,37 +35,18 @@ function assertAdmin(actor: Actor | null | undefined): Actor {
 	return actor;
 }
 
-async function resolveSchoolId(actor: Actor, inputSchoolId?: string | null): Promise<string | null> {
-	if (actor.role === 'MENTOR' || actor.schoolId) {
-		if (!actor.schoolId) throw new ServiceError('Akun belum terhubung ke sekolah', 403);
-		return actor.schoolId;
-	}
-	if (!inputSchoolId) return null;
-	const [school] = await db.select({ id: schools.id }).from(schools).where(eq(schools.id, inputSchoolId)).limit(1);
-	if (!school) throw new ServiceError('Sekolah tidak ditemukan');
-	return school.id;
-}
-
-async function validateMajorInSchool(majorId: string | null | undefined, schoolId: string | null): Promise<void> {
-	if (!majorId) return;
-	if (!schoolId) throw new ServiceError('Jurusan hanya dapat dipilih jika sekolah ditentukan');
-	const [major] = await db
-		.select({ id: majors.id })
-		.from(majors)
-		.where(and(eq(majors.id, majorId), eq(majors.schoolId, schoolId)))
-		.limit(1);
-	if (!major) throw new ServiceError('Jurusan tidak valid untuk sekolah ini');
-}
-
-function canManageTrack(actor: Actor, track: { schoolId: string | null }): boolean {
-	if (actor.role !== 'ADMIN' && actor.role !== 'MENTOR') return false;
-	if (actor.role === 'ADMIN' && !actor.schoolId) return true;
-	return actor.schoolId !== null && actor.schoolId === track.schoolId;
+function canManageTrack(actor: Actor, track: { createdBy: string | null }): boolean {
+	if (actor.role !== 'MENTOR') return false;
+	return track.createdBy === actor.id;
 }
 
 async function getManageableTrack(actor: Actor, trackId: string) {
 	const manager = assertManager(actor);
-	const [track] = await db.select().from(curriculumTracks).where(eq(curriculumTracks.id, trackId)).limit(1);
+	const [track] = await db
+		.select()
+		.from(curriculumTracks)
+		.where(eq(curriculumTracks.id, trackId))
+		.limit(1);
 	if (!track) throw new ServiceError('Track tidak ditemukan', 404);
 	if (!canManageTrack(manager, track)) throw new ServiceError('Akses ditolak', 403);
 	return track;
@@ -170,12 +144,7 @@ export const TrackService = {
 		const pageSize = Math.min(50, Math.max(1, filters.pageSize ?? 12));
 
 		const conditions: any[] = [];
-		if (manager.schoolId) {
-			conditions.push(eq(curriculumTracks.schoolId, manager.schoolId));
-		} else if (filters.schoolId) {
-			conditions.push(eq(curriculumTracks.schoolId, filters.schoolId));
-		}
-		if (filters.majorId) conditions.push(eq(curriculumTracks.majorId, filters.majorId));
+		if (manager.role === 'MENTOR') conditions.push(eq(curriculumTracks.createdBy, manager.id));
 		if (filters.search) conditions.push(ilike(curriculumTracks.title, `%${filters.search}%`));
 		if (filters.published === 'published') conditions.push(eq(curriculumTracks.isPublished, true));
 		if (filters.published === 'draft') conditions.push(eq(curriculumTracks.isPublished, false));
@@ -185,19 +154,13 @@ export const TrackService = {
 			db
 				.select({
 					id: curriculumTracks.id,
-					schoolId: curriculumTracks.schoolId,
-					majorId: curriculumTracks.majorId,
 					title: curriculumTracks.title,
 					description: curriculumTracks.description,
 					isPublished: curriculumTracks.isPublished,
 					createdAt: curriculumTracks.createdAt,
-					updatedAt: curriculumTracks.updatedAt,
-					schoolName: schools.nama,
-					majorName: majors.nama
+					updatedAt: curriculumTracks.updatedAt
 				})
 				.from(curriculumTracks)
-				.leftJoin(schools, eq(curriculumTracks.schoolId, schools.id))
-				.leftJoin(majors, eq(curriculumTracks.majorId, majors.id))
 				.where(where)
 				.orderBy(desc(curriculumTracks.updatedAt))
 				.limit(pageSize)
@@ -226,20 +189,6 @@ export const TrackService = {
 		const page = Math.max(1, filters.page ?? 1);
 		const pageSize = Math.min(50, Math.max(1, filters.pageSize ?? 12));
 		const conditions: any[] = [eq(curriculumTracks.isPublished, true)];
-		if (filters.schoolId) {
-			conditions.push(or(eq(curriculumTracks.schoolId, filters.schoolId), isNull(curriculumTracks.schoolId))!);
-		}
-		if (filters.majorScope) {
-			if (filters.majorScope.majorId) {
-				conditions.push(
-					or(eq(curriculumTracks.majorId, filters.majorScope.majorId), isNull(curriculumTracks.majorId))
-				);
-			} else {
-				conditions.push(isNull(curriculumTracks.majorId));
-			}
-		} else if (filters.majorId) {
-			conditions.push(eq(curriculumTracks.majorId, filters.majorId));
-		}
 		if (filters.search) conditions.push(ilike(curriculumTracks.title, `%${filters.search}%`));
 		const where = and(...conditions);
 
@@ -247,17 +196,11 @@ export const TrackService = {
 			db
 				.select({
 					id: curriculumTracks.id,
-					schoolId: curriculumTracks.schoolId,
-					majorId: curriculumTracks.majorId,
 					title: curriculumTracks.title,
 					description: curriculumTracks.description,
-					updatedAt: curriculumTracks.updatedAt,
-					schoolName: schools.nama,
-					majorName: majors.nama
+					updatedAt: curriculumTracks.updatedAt
 				})
 				.from(curriculumTracks)
-				.leftJoin(schools, eq(curriculumTracks.schoolId, schools.id))
-				.leftJoin(majors, eq(curriculumTracks.majorId, majors.id))
 				.where(where)
 				.orderBy(desc(curriculumTracks.updatedAt))
 				.limit(pageSize)
@@ -274,37 +217,15 @@ export const TrackService = {
 		};
 	},
 
-	async getStudentScope(userId: string) {
-		const [profile] = await db
-			.select({
-				schoolId: studentProfiles.schoolId,
-				majorId: studentProfiles.majorId,
-				schoolName: schools.nama,
-				majorName: majors.nama
-			})
-			.from(studentProfiles)
-			.leftJoin(schools, eq(studentProfiles.schoolId, schools.id))
-			.leftJoin(majors, eq(studentProfiles.majorId, majors.id))
-			.where(eq(studentProfiles.userId, userId))
-			.limit(1);
-		return profile ?? null;
-	},
-
 	async getTrackForManagement(actor: Actor, trackId: string) {
 		const manager = assertManager(actor);
 		const [row] = await db
-			.select({
-				track: curriculumTracks,
-				schoolName: schools.nama,
-				majorName: majors.nama
-			})
+			.select()
 			.from(curriculumTracks)
-			.leftJoin(schools, eq(curriculumTracks.schoolId, schools.id))
-			.leftJoin(majors, eq(curriculumTracks.majorId, majors.id))
 			.where(eq(curriculumTracks.id, trackId))
 			.limit(1);
 		if (!row) throw new ServiceError('Track tidak ditemukan', 404);
-		if (!canManageTrack(manager, row.track)) throw new ServiceError('Akses ditolak', 403);
+		if (!canManageTrack(manager, row)) throw new ServiceError('Akses ditolak', 403);
 
 		const phaseRows = await db
 			.select()
@@ -329,33 +250,17 @@ export const TrackService = {
 					.orderBy(asc(materials.sortOrder), asc(materials.createdAt))
 			: [];
 
-		return {
-			...buildTree(row.track, phaseRows, subPhaseRows, materialRows),
-			schoolName: row.schoolName,
-			majorName: row.majorName
-		};
+		return buildTree(row, phaseRows, subPhaseRows, materialRows);
 	},
 
-	async getPublishedTrack(trackId: string, viewer?: Actor | null) {
+	async getPublishedTrack(trackId: string, _viewer?: Actor | null) {
 		const [row] = await db
-			.select({
-				track: curriculumTracks,
-				schoolName: schools.nama,
-				majorName: majors.nama
-			})
+			.select()
 			.from(curriculumTracks)
-			.leftJoin(schools, eq(curriculumTracks.schoolId, schools.id))
-			.leftJoin(majors, eq(curriculumTracks.majorId, majors.id))
 			.where(and(eq(curriculumTracks.id, trackId), eq(curriculumTracks.isPublished, true)))
 			.limit(1);
 		if (!row) return null;
 
-		if (viewer?.role === 'SISWA') {
-			const scope = await TrackService.getStudentScope(viewer.id);
-			if (row.track.schoolId !== null && (!scope || scope.schoolId !== row.track.schoolId)) return null;
-			if (row.track.majorId && row.track.majorId !== scope.majorId) return null;
-		}
-
 		const phaseRows = await db
 			.select()
 			.from(phases)
@@ -378,23 +283,15 @@ export const TrackService = {
 					.orderBy(asc(materials.sortOrder), asc(materials.createdAt))
 			: [];
 
-		return {
-			...buildTree(row.track, phaseRows, subPhaseRows, materialRows),
-			schoolName: row.schoolName,
-			majorName: row.majorName
-		};
+		return buildTree(row, phaseRows, subPhaseRows, materialRows);
 	},
 
 	async createTrack(actor: Actor, input: CreateTrackInput) {
 		const manager = assertManager(actor);
-		const schoolId = await resolveSchoolId(manager, input.schoolId);
-		await validateMajorInSchool(input.majorId, schoolId);
 
 		const [created] = await db
 			.insert(curriculumTracks)
 			.values({
-				schoolId,
-				majorId: input.majorId || null,
 				title: input.title,
 				description: input.description || null,
 				createdBy: manager.id
@@ -414,14 +311,12 @@ export const TrackService = {
 	async updateTrack(actor: Actor, trackId: string, input: UpdateTrackInput) {
 		const manager = assertManager(actor);
 		const track = await getManageableTrack(manager, trackId);
-		await validateMajorInSchool(input.majorId, track.schoolId);
 
 		const [updated] = await db
 			.update(curriculumTracks)
 			.set({
 				title: input.title,
 				description: input.description || null,
-				majorId: input.majorId || null,
 				updatedAt: new Date()
 			})
 			.where(eq(curriculumTracks.id, trackId))
@@ -479,6 +374,15 @@ export const TrackService = {
 				sortOrder
 			})
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'PHASE_CREATE',
+			targetEntity: 'phase',
+			targetId: created.id,
+			metadata: { trackId, title: created.title }
+		});
 		return created;
 	},
 
@@ -490,22 +394,58 @@ export const TrackService = {
 			.set({ title: input.title, description: input.description || null, updatedAt: new Date() })
 			.where(eq(phases.id, phaseId))
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'PHASE_UPDATE',
+			targetEntity: 'phase',
+			targetId: phaseId,
+			metadata: { title: updated?.title }
+		});
 		return updated;
 	},
 
 	async deletePhase(actor: Actor, phaseId: string) {
 		const manager = assertManager(actor);
 		await getManageablePhase(manager, phaseId);
+		const [phase] = await db
+			.select({ id: phases.id, title: phases.title })
+			.from(phases)
+			.where(eq(phases.id, phaseId))
+			.limit(1);
 		await db.delete(phases).where(eq(phases.id, phaseId));
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'PHASE_DELETE',
+			targetEntity: 'phase',
+			targetId: phaseId,
+			metadata: { title: phase?.title }
+		});
 	},
 
 	async reorderPhases(actor: Actor, trackId: string, ids: string[]) {
 		const manager = assertManager(actor);
 		await getManageableTrack(manager, trackId);
 		await this.reorderChildren(phases, phases.id, phases.trackId, trackId, phases.sortOrder, ids);
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'PHASE_REORDER',
+			targetEntity: 'track',
+			targetId: trackId,
+			metadata: { ids }
+		});
 	},
 
-	async createSubPhase(actor: Actor, phaseId: string, input: { title: string; description?: string }) {
+	async createSubPhase(
+		actor: Actor,
+		phaseId: string,
+		input: { title: string; description?: string }
+	) {
 		const manager = assertManager(actor);
 		await getManageablePhase(manager, phaseId);
 		const sortOrder = await nextOrder('subPhase', phaseId);
@@ -518,10 +458,23 @@ export const TrackService = {
 				sortOrder
 			})
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'SUB_PHASE_CREATE',
+			targetEntity: 'sub_phase',
+			targetId: created.id,
+			metadata: { phaseId, title: created.title }
+		});
 		return created;
 	},
 
-	async updateSubPhase(actor: Actor, subPhaseId: string, input: { title: string; description?: string }) {
+	async updateSubPhase(
+		actor: Actor,
+		subPhaseId: string,
+		input: { title: string; description?: string }
+	) {
 		const manager = assertManager(actor);
 		await getManageableSubPhase(manager, subPhaseId);
 		const [updated] = await db
@@ -529,19 +482,58 @@ export const TrackService = {
 			.set({ title: input.title, description: input.description || null, updatedAt: new Date() })
 			.where(eq(subPhases.id, subPhaseId))
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'SUB_PHASE_UPDATE',
+			targetEntity: 'sub_phase',
+			targetId: subPhaseId,
+			metadata: { title: updated?.title }
+		});
 		return updated;
 	},
 
 	async deleteSubPhase(actor: Actor, subPhaseId: string) {
 		const manager = assertManager(actor);
 		await getManageableSubPhase(manager, subPhaseId);
+		const [subPhase] = await db
+			.select({ id: subPhases.id, title: subPhases.title })
+			.from(subPhases)
+			.where(eq(subPhases.id, subPhaseId))
+			.limit(1);
 		await db.delete(subPhases).where(eq(subPhases.id, subPhaseId));
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'SUB_PHASE_DELETE',
+			targetEntity: 'sub_phase',
+			targetId: subPhaseId,
+			metadata: { title: subPhase?.title }
+		});
 	},
 
 	async reorderSubPhases(actor: Actor, phaseId: string, ids: string[]) {
 		const manager = assertManager(actor);
 		await getManageablePhase(manager, phaseId);
-		await this.reorderChildren(subPhases, subPhases.id, subPhases.phaseId, phaseId, subPhases.sortOrder, ids);
+		await this.reorderChildren(
+			subPhases,
+			subPhases.id,
+			subPhases.phaseId,
+			phaseId,
+			subPhases.sortOrder,
+			ids
+		);
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'SUB_PHASE_REORDER',
+			targetEntity: 'phase',
+			targetId: phaseId,
+			metadata: { ids }
+		});
 	},
 
 	async createMaterial(actor: Actor, subPhaseId: string, input: MaterialInput) {
@@ -559,6 +551,15 @@ export const TrackService = {
 				sortOrder
 			})
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'MATERIAL_CREATE',
+			targetEntity: 'material',
+			targetId: created.id,
+			metadata: { subPhaseId, title: created.title }
+		});
 		return created;
 	},
 
@@ -576,13 +577,36 @@ export const TrackService = {
 			})
 			.where(eq(materials.id, materialId))
 			.returning();
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'MATERIAL_UPDATE',
+			targetEntity: 'material',
+			targetId: materialId,
+			metadata: { title: updated?.title }
+		});
 		return updated;
 	},
 
 	async deleteMaterial(actor: Actor, materialId: string) {
 		const manager = assertManager(actor);
 		await getManageableMaterial(manager, materialId);
+		const [material] = await db
+			.select({ id: materials.id, title: materials.title })
+			.from(materials)
+			.where(eq(materials.id, materialId))
+			.limit(1);
 		await db.delete(materials).where(eq(materials.id, materialId));
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'MATERIAL_DELETE',
+			targetEntity: 'material',
+			targetId: materialId,
+			metadata: { title: material?.title }
+		});
 	},
 
 	async reorderMaterials(actor: Actor, subPhaseId: string, ids: string[]) {
@@ -596,6 +620,15 @@ export const TrackService = {
 			materials.sortOrder,
 			ids
 		);
+		await AuditLogService.logAction({
+			actorId: manager.id,
+			actorName: manager.name ?? null,
+			actorEmail: manager.email ?? null,
+			action: 'MATERIAL_REORDER',
+			targetEntity: 'sub_phase',
+			targetId: subPhaseId,
+			metadata: { ids }
+		});
 	},
 
 	async reorderChildren(
@@ -613,7 +646,10 @@ export const TrackService = {
 
 		await db.transaction(async (tx) => {
 			for (let i = 0; i < filtered.length; i++) {
-				await tx.update(table).set({ sortOrder: i + 1 }).where(eq(idCol, filtered[i]));
+				await tx
+					.update(table)
+					.set({ sortOrder: i + 1 })
+					.where(eq(idCol, filtered[i]));
 			}
 		});
 	}
@@ -621,4 +657,3 @@ export const TrackService = {
 
 export const getManagementActor = assertManager;
 export const getAdminActor = assertAdmin;
-export const resolveScopedSchoolId = resolveSchoolId;

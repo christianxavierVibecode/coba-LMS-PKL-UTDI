@@ -4,9 +4,7 @@ import * as schema from './schema';
 import { env } from '$env/dynamic/private';
 
 const databaseUrl =
-	env.DATABASE_URL ||
-	process.env.DATABASE_URL ||
-	'postgresql://nlc:nlc_dev@localhost:5432/nlc_dev';
+	env.DATABASE_URL || process.env.DATABASE_URL || 'postgresql://nlc:nlc_dev@localhost:5432/nlc_dev';
 
 // Serverless-compatible config:
 // - max: 1 → no persistent pool (each lambda invocation gets 1 connection)

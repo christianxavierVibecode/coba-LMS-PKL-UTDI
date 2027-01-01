@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	export type StatVariant = 'total' | 'approved' | 'pending' | 'revisi' | 'streak' | 'attendance' | 'track' | 'task';
+	export type StatVariant =
+		'total' | 'approved' | 'pending' | 'revisi' | 'streak' | 'attendance' | 'track' | 'task';
 
 	interface Props {
 		label: string;
@@ -14,16 +15,7 @@
 		icon?: Snippet;
 	}
 
-	let {
-		label,
-		value,
-		subtext,
-		variant = 'total',
-		href,
-		tooltip,
-		pillText,
-		icon
-	}: Props = $props();
+	let { label, value, subtext, variant = 'total', href, tooltip, pillText, icon }: Props = $props();
 
 	const variantClasses: Record<StatVariant, string> = {
 		total: 'icon-total',

@@ -26,17 +26,17 @@ Batasan versi 1:
 
 ## 2. Keputusan scope dan asumsi
 
-| Hal | Keputusan default | Alasan |
-| --- | --- | --- |
-| Basis data absensi | `school_batches` + `pkl_placements` | Sudah ada di schema dan merepresentasikan siswa yang berada pada PKL suatu sekolah |
-| Rentang tanggal | `session_date` harus berada pada `tgl_mulai`–`tgl_selesai` batch | Mencegah absensi di luar periode PKL |
-| Status sesi | `Draf`, `Berlangsung`, `Selesai` | Draf untuk penyusunan, Berlangsung untuk check-in dan input, Selesai untuk freeze check-in |
-| Status catatan | `Hadir`, `Terlambat`, `Sakit`, `Izin`, `Alpha` | Kebutuhan operasional harian PKL |
-| Check-in siswa | QR dengan token tersignasi HMAC, waktunya dibatasi | Mengurangi input manual dan abuse; token tidak memuat data pribadi |
-| Koreksi mentor | Boleh pada sesi Selesai, dicatat audit; koreksi setelah tutup butuh catatan | Menjaga integritas rekap tanpa menghancurkan riwayat |
-| Hapus sesi | Hanya `Draf`; `Berlangsung`/`Selesai` tidak boleh dihapus | Mencegah kehilangan data periode |
-| Peran | MENTOR kelola sekolahnya; ADMIN read-only lintas sekolah/sekolahnya; SISWA data sendiri | Konsisten dengan RBAC existing |
-| Export | Excel dan PDF | Kebutuhan rekap guru/ortu/audit; dependency `xlsx` dan `jspdf` sudah ada |
+| Hal                | Keputusan default                                                                       | Alasan                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Basis data absensi | `school_batches` + `pkl_placements`                                                     | Sudah ada di schema dan merepresentasikan siswa yang berada pada PKL suatu sekolah         |
+| Rentang tanggal    | `session_date` harus berada pada `tgl_mulai`–`tgl_selesai` batch                        | Mencegah absensi di luar periode PKL                                                       |
+| Status sesi        | `Draf`, `Berlangsung`, `Selesai`                                                        | Draf untuk penyusunan, Berlangsung untuk check-in dan input, Selesai untuk freeze check-in |
+| Status catatan     | `Hadir`, `Terlambat`, `Sakit`, `Izin`, `Alpha`                                          | Kebutuhan operasional harian PKL                                                           |
+| Check-in siswa     | QR dengan token tersignasi HMAC, waktunya dibatasi                                      | Mengurangi input manual dan abuse; token tidak memuat data pribadi                         |
+| Koreksi mentor     | Boleh pada sesi Selesai, dicatat audit; koreksi setelah tutup butuh catatan             | Menjaga integritas rekap tanpa menghancurkan riwayat                                       |
+| Hapus sesi         | Hanya `Draf`; `Berlangsung`/`Selesai` tidak boleh dihapus                               | Mencegah kehilangan data periode                                                           |
+| Peran              | MENTOR kelola sekolahnya; ADMIN read-only lintas sekolah/sekolahnya; SISWA data sendiri | Konsisten dengan RBAC existing                                                             |
+| Export             | Excel dan PDF                                                                           | Kebutuhan rekap guru/ortu/audit; dependency `xlsx` dan `jspdf` sudah ada                   |
 
 Perlu konfirmasi jika nanti ada kebutuhan: beberapa sesi dalam satu hari, pengajuan izin otomatis dari siswa, atau absensi yang tidak terikat PKL placement.
 
@@ -166,20 +166,20 @@ student_profiles 1---1 users
 
 ## 5. Aturan bisnis
 
-| Situasi | Perilaku |
-| --- | --- |
-| Buka sesi | Hanya `Draf`; batch harus `Terjadwal`/`Berjalan`; tanggal dalam rentang batch; buat catatan `Alpha`/`AUTO` untuk semua penempatan aktif pada tanggal itu |
-| Check-in QR | Hanya `Berlangsung`; token valid; sekarang antara `start_time - 30 menit` dan `end_time + grace_minutes`; di luar itu tolak |
-| Waktu check-in | Sebelum `start_time`: Hadir. Setelah `start_time + grace_minutes` sampai `end_time + grace_minutes`: Terlambat. Sebelum window: tolak |
-| Catatan lama `AUTO`/Alpha | Check-in dapat mengupdate ke Hadir/Terlambat dan mengubah `source` menjadi `SELF` |
-| Catatan `MANUAL` | Check-in tidak mengubah data; tampilkan status dan catatan mentor |
-| Check-in ulang | Idempoten: jika sudah `SELF` Hadir/Terlambat, kembalikan status yang sama tanpa insert/baru |
-| Tutup sesi | Hanya `Berlangsung`; isi `closed_at`; pastikan tidak ada siswa aktif tanpa catatan; kunci check-in |
-| Koreksi mentor | Boleh pada `Berlangsung`/`Selesai`; status Sakit/Izin wajib catatan; koreksi pada Selesai juga wajib catatan; semua perubahan audit |
-| Hapus | Hanya `Draf`; cascade catatan; audit `DELETE_DRAFT` |
-| Laporan | Dasar: penempatan pada batch/rentang tanggal; left join sesi/catatan; siswa tanpa sesi ditampilkan dengan nol/belum ada data |
-| Persentase kehadiran | `Hadir / total sesi dengan catatan x 100`. `Terlambat` dilaporkan terpisah agar tidak menutupi keterlambatan |
-| Waktu | `session_date` tanggal lokal `Asia/Jakarta`; `check_in_at`/`closed_at` timestamptz; tampilkan dalam waktu lokal pengguna/Indonesia |
+| Situasi                   | Perilaku                                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buka sesi                 | Hanya `Draf`; batch harus `Terjadwal`/`Berjalan`; tanggal dalam rentang batch; buat catatan `Alpha`/`AUTO` untuk semua penempatan aktif pada tanggal itu |
+| Check-in QR               | Hanya `Berlangsung`; token valid; sekarang antara `start_time - 30 menit` dan `end_time + grace_minutes`; di luar itu tolak                              |
+| Waktu check-in            | Sebelum `start_time`: Hadir. Setelah `start_time + grace_minutes` sampai `end_time + grace_minutes`: Terlambat. Sebelum window: tolak                    |
+| Catatan lama `AUTO`/Alpha | Check-in dapat mengupdate ke Hadir/Terlambat dan mengubah `source` menjadi `SELF`                                                                        |
+| Catatan `MANUAL`          | Check-in tidak mengubah data; tampilkan status dan catatan mentor                                                                                        |
+| Check-in ulang            | Idempoten: jika sudah `SELF` Hadir/Terlambat, kembalikan status yang sama tanpa insert/baru                                                              |
+| Tutup sesi                | Hanya `Berlangsung`; isi `closed_at`; pastikan tidak ada siswa aktif tanpa catatan; kunci check-in                                                       |
+| Koreksi mentor            | Boleh pada `Berlangsung`/`Selesai`; status Sakit/Izin wajib catatan; koreksi pada Selesai juga wajib catatan; semua perubahan audit                      |
+| Hapus                     | Hanya `Draf`; cascade catatan; audit `DELETE_DRAFT`                                                                                                      |
+| Laporan                   | Dasar: penempatan pada batch/rentang tanggal; left join sesi/catatan; siswa tanpa sesi ditampilkan dengan nol/belum ada data                             |
+| Persentase kehadiran      | `Hadir / total sesi dengan catatan x 100`. `Terlambat` dilaporkan terpisah agar tidak menutupi keterlambatan                                             |
+| Waktu                     | `session_date` tanggal lokal `Asia/Jakarta`; `check_in_at`/`closed_at` timestamptz; tampilkan dalam waktu lokal pengguna/Indonesia                       |
 
 ## 6. Service, validasi, dan API
 
@@ -196,15 +196,15 @@ Buat `src/lib/server/services/attendance.service.ts` mengikuti pola `TrackServic
 
 Rute dan action:
 
-| Rute | Fungsi |
-| --- | --- |
-| `/mentor/absensi` | Daftar sesi, create draft, buka sesi, hapus draft |
+| Rute                          | Fungsi                                                |
+| ----------------------------- | ----------------------------------------------------- |
+| `/mentor/absensi`             | Daftar sesi, create draft, buka sesi, hapus draft     |
 | `/mentor/absensi/[sessionId]` | Detail, rekap, ubah catatan, tutup sesi, tampilkan QR |
-| `/siswa/absensi` | Ringkasan dan daftar sesi milik siswa |
-| `/siswa/absensi/[sessionId]` | Detail catatan milik siswa |
-| `/siswa/absensi/scan` | Halaman scanner kamera dan proses check-in |
-| `/admin/absensi` | Daftar/read-only untuk ADMIN |
-| `/api/attendance/export` | Export Excel/PDF dengan filter dan autentikasi |
+| `/siswa/absensi`              | Ringkasan dan daftar sesi milik siswa                 |
+| `/siswa/absensi/[sessionId]`  | Detail catatan milik siswa                            |
+| `/siswa/absensi/scan`         | Halaman scanner kamera dan proses check-in            |
+| `/admin/absensi`              | Daftar/read-only untuk ADMIN                          |
+| `/api/attendance/export`      | Export Excel/PDF dengan filter dan autentikasi        |
 
 QR: generate payload signed `{sessionId, exp}` menggunakan `ATTENDANCE_SECRET`; QR dirender client dengan `qrcode` dari data URL absolut. `/api/attendance/export` mengembalikan binary dan tidak boleh dipublikasikan.
 

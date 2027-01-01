@@ -5,8 +5,7 @@ export function requireActor(locals: App.Locals): Actor {
 	if (!locals.user) throw error(401, 'Silakan masuk terlebih dahulu');
 	return {
 		id: locals.user.id,
-		role: locals.user.role as UserRole,
-		schoolId: locals.user.schoolId ?? null
+		role: locals.user.role as UserRole
 	};
 }
 

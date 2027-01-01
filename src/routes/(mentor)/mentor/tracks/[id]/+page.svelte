@@ -7,4 +7,4 @@
 	<title>{data.trackData.track.title} - Mentor</title>
 </svelte:head>
 
-<TrackDetailManager trackData={data.trackData} majors={data.majors} basePath="/mentor/tracks" />
+<TrackDetailManager trackData={data.trackData} basePath="/mentor/tracks" />

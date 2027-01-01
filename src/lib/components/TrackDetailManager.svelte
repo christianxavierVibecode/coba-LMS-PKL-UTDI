@@ -5,17 +5,14 @@
 	import PageHeaderCard from '$lib/components/ui/PageHeaderCard.svelte';
 	import FormDrawer from '$lib/components/ui/FormDrawer.svelte';
 	import ConfirmModal from '$lib/components/ui/ConfirmModal.svelte';
-	import CustomSelect from '$lib/components/ui/CustomSelect.svelte';
 	import TextInput from '$lib/components/ui/TextInput.svelte';
 	import TextArea from '$lib/components/ui/TextArea.svelte';
 
 	let {
 		trackData,
-		majors = [],
 		basePath
 	}: {
 		trackData: any;
-		majors?: Array<{ id: string; nama: string }>;
 		basePath: string;
 	} = $props();
 
@@ -25,7 +22,6 @@
 	let editOpen = $state(false);
 	let editTitle = $state('');
 	let editDesc = $state('');
-	let editMajorId = $state<string | number | null>(null);
 
 	let phaseDrawer = $state({
 		open: false,
@@ -58,8 +54,6 @@
 	}>({ open: false, action: '', title: '', message: '', payload: {} });
 	let confirmForm = $state<HTMLFormElement | null>(null);
 
-	let majorOptions = $derived(majors.map((m) => ({ value: m.id, label: m.nama })));
-
 	function enhanceHandler(after?: () => void) {
 		return () => {
 			return async ({ result, update }: any) => {
@@ -90,7 +84,6 @@
 	function openEditTrack() {
 		editTitle = track.title;
 		editDesc = track.description ?? '';
-		editMajorId = track.majorId ?? null;
 		editOpen = true;
 	}
 
@@ -120,7 +113,12 @@
 		materialDrawer = { open: true, subPhaseId, title: '' };
 	}
 
-	function askDelete(action: string, title: string, message: string, payload: Record<string, string>) {
+	function askDelete(
+		action: string,
+		title: string,
+		message: string,
+		payload: Record<string, string>
+	) {
 		confirmState = { open: true, action, title, message, payload };
 	}
 
@@ -138,11 +136,7 @@
 	breadcrumbs={[{ label: 'Track Belajar', href: basePath }, { label: track.title }]}
 >
 	{#snippet badges()}
-		<span class="badge" class:badge-live={track.isPublished} class:badge-neutral={!track.isPublished}>
-			{track.isPublished ? 'Dipublikasikan' : 'Draft'}
-		</span>
-		<span class="badge badge-primary">{trackData.schoolName ?? '-'}</span>
-		<span class="badge badge-neutral">{trackData.majorName ?? 'Semua Jurusan'}</span>
+		<span class="badge badge-live">{track.isPublished ? 'Dipublikasikan' : 'Draft'}</span>
 	{/snippet}
 	{#snippet actions()}
 		<button type="button" class="btn-primary" onclick={openEditTrack}>Edit track</button>
@@ -185,7 +179,15 @@
 					<form method="POST" action="?/reorderPhases" use:enhance={enhanceHandler()}>
 						<input type="hidden" name="ids" value={swappedIds(phases, pIdx, -1)} />
 						<button class="btn-icon" title="Naikkan fase" aria-label="Naikkan fase">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+							<svg
+								width="14"
+								height="14"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg
+							>
 						</button>
 					</form>
 				{/if}
@@ -193,12 +195,28 @@
 					<form method="POST" action="?/reorderPhases" use:enhance={enhanceHandler()}>
 						<input type="hidden" name="ids" value={swappedIds(phases, pIdx, 1)} />
 						<button class="btn-icon" title="Turunkan fase" aria-label="Turunkan fase">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+							<svg
+								width="14"
+								height="14"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg
+							>
 						</button>
 					</form>
 				{/if}
-				<button class="btn-ghost btn-sm" type="button" onclick={() => openPhaseDrawer('edit', phase)}>Edit</button>
-				<button class="btn-ghost btn-sm" type="button" onclick={() => openSubDrawer('create', phase.id)}>
+				<button
+					class="btn-ghost btn-sm"
+					type="button"
+					onclick={() => openPhaseDrawer('edit', phase)}>Edit</button
+				>
+				<button
+					class="btn-ghost btn-sm"
+					type="button"
+					onclick={() => openSubDrawer('create', phase.id)}
+				>
 					Tambah sub-fase
 				</button>
 				<button
@@ -230,7 +248,15 @@
 								<input type="hidden" name="ids" value={swappedIds(phase.subPhases, sIdx, -1)} />
 								<input type="hidden" name="phaseId" value={phase.id} />
 								<button class="btn-icon" title="Naikkan sub-fase" aria-label="Naikkan sub-fase">
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+									<svg
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg
+									>
 								</button>
 							</form>
 						{/if}
@@ -239,12 +265,28 @@
 								<input type="hidden" name="ids" value={swappedIds(phase.subPhases, sIdx, 1)} />
 								<input type="hidden" name="phaseId" value={phase.id} />
 								<button class="btn-icon" title="Turunkan sub-fase" aria-label="Turunkan sub-fase">
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+									<svg
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg
+									>
 								</button>
 							</form>
 						{/if}
-						<button class="btn-ghost btn-sm" type="button" onclick={() => openSubDrawer('edit', phase.id, sub)}>Edit</button>
-						<button class="btn-ghost btn-sm" type="button" onclick={() => openMaterialDrawer(sub.id)}>
+						<button
+							class="btn-ghost btn-sm"
+							type="button"
+							onclick={() => openSubDrawer('edit', phase.id, sub)}>Edit</button
+						>
+						<button
+							class="btn-ghost btn-sm"
+							type="button"
+							onclick={() => openMaterialDrawer(sub.id)}
+						>
 							Tambah materi
 						</button>
 						<button
@@ -274,7 +316,15 @@
 									<input type="hidden" name="ids" value={swappedIds(sub.materials, mIdx, -1)} />
 									<input type="hidden" name="subPhaseId" value={sub.id} />
 									<button class="btn-icon" title="Naikkan materi" aria-label="Naikkan materi">
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+										<svg
+											width="14"
+											height="14"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg
+										>
 									</button>
 								</form>
 							{/if}
@@ -283,11 +333,21 @@
 									<input type="hidden" name="ids" value={swappedIds(sub.materials, mIdx, 1)} />
 									<input type="hidden" name="subPhaseId" value={sub.id} />
 									<button class="btn-icon" title="Turunkan materi" aria-label="Turunkan materi">
-										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+										<svg
+											width="14"
+											height="14"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg
+										>
 									</button>
 								</form>
 							{/if}
-							<a class="btn-ghost btn-sm" href="{basePath}/{track.id}/materials/{material.id}">Buka</a>
+							<a class="btn-ghost btn-sm" href="{basePath}/{track.id}/materials/{material.id}"
+								>Buka</a
+							>
 							<button
 								class="btn-ghost btn-sm danger"
 								type="button"
@@ -331,13 +391,6 @@
 	>
 		<TextInput name="title" label="Judul track" required bind:value={editTitle} />
 		<TextArea name="description" label="Deskripsi" bind:value={editDesc} />
-		<CustomSelect
-			name="majorId"
-			label="Jurusan (opsional)"
-			options={majorOptions}
-			bind:value={editMajorId}
-			placeholder="Semua jurusan"
-		/>
 	</form>
 	{#snippet footer()}
 		<button type="button" class="btn-ghost" onclick={() => (editOpen = false)}>Batal</button>
@@ -364,7 +417,8 @@
 		<TextArea name="description" label="Deskripsi" bind:value={phaseDrawer.description} />
 	</form>
 	{#snippet footer()}
-		<button type="button" class="btn-ghost" onclick={() => (phaseDrawer.open = false)}>Batal</button>
+		<button type="button" class="btn-ghost" onclick={() => (phaseDrawer.open = false)}>Batal</button
+		>
 		<button type="submit" form="phase-form" class="btn-primary">Simpan</button>
 	{/snippet}
 </FormDrawer>
@@ -411,7 +465,9 @@
 		<TextInput name="title" label="Judul materi" required bind:value={materialDrawer.title} />
 	</form>
 	{#snippet footer()}
-		<button type="button" class="btn-ghost" onclick={() => (materialDrawer.open = false)}>Batal</button>
+		<button type="button" class="btn-ghost" onclick={() => (materialDrawer.open = false)}
+			>Batal</button
+		>
 		<button type="submit" form="material-create-form" class="btn-primary">Tambah materi</button>
 	{/snippet}
 </FormDrawer>
@@ -420,9 +476,10 @@
 	method="POST"
 	action="?/{confirmState.action}"
 	bind:this={confirmForm}
-	use:enhance={() => async ({ update }) => {
-		await update();
-	}}
+	use:enhance={() =>
+		async ({ update }) => {
+			await update();
+		}}
 >
 	{#each Object.entries(confirmState.payload) as [key, value]}
 		<input type="hidden" name={key} {value} />
@@ -528,7 +585,10 @@
 		height: 28px;
 		color: var(--on-surface-subtle);
 		cursor: pointer;
-		transition: background-color var(--motion-state), border-color var(--motion-state), color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			border-color var(--motion-state),
+			color var(--motion-state);
 	}
 
 	.btn-icon:hover {

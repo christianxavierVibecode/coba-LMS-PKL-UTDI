@@ -46,7 +46,10 @@
 			const res = await fetch('/api/storage/upload', { method: 'POST', body: fd });
 			const json = await res.json();
 			if (!res.ok) throw new Error(json.error || 'Gagal mengunggah lampiran');
-			attachments = [...attachments, { name: file.name, url: json.url, size: json.size ?? file.size }];
+			attachments = [
+				...attachments,
+				{ name: file.name, url: json.url, size: json.size ?? file.size }
+			];
 			toast.success('Lampiran diunggah');
 		} catch (err: any) {
 			toast.error(err?.message || 'Gagal mengunggah lampiran');
@@ -111,7 +114,16 @@
 >
 	{#snippet actions()}
 		<a href="{basePath}/{trackId}" class="btn-ghost">
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+			<svg
+				width="14"
+				height="14"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				aria-hidden="true"
+				><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg
+			>
 			Kembali ke track
 		</a>
 	{/snippet}
@@ -126,8 +138,10 @@
 		return async ({ result, update }) => {
 			await update();
 			saving = false;
-			if (result.type === 'success') toast.success((result.data as any)?.success ?? 'Materi disimpan');
-			else if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal menyimpan materi');
+			if (result.type === 'success')
+				toast.success((result.data as any)?.success ?? 'Materi disimpan');
+			else if (result.type === 'failure')
+				toast.error((result.data as any)?.error ?? 'Gagal menyimpan materi');
 		};
 	}}
 >
@@ -152,14 +166,27 @@
 				{#each attachments as att, i}
 					<span class="attach-chip">
 						<a href={att.url} target="_blank" rel="noopener">{att.name}</a>
-						<button type="button" onclick={() => removeAttachment(i)} aria-label="Hapus lampiran">&times;</button>
+						<button type="button" onclick={() => removeAttachment(i)} aria-label="Hapus lampiran"
+							>&times;</button
+						>
 					</span>
 				{/each}
 			</div>
 		{/if}
 		<label class="btn-ghost upload-label">
 			<input type="file" onchange={handleUpload} disabled={uploading} class="sr-only" />
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+			<svg
+				width="14"
+				height="14"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				aria-hidden="true"
+				><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
+					points="17 8 12 3 7 8"
+				/><line x1="12" y1="3" x2="12" y2="15" /></svg
+			>
 			{uploading ? 'Mengunggah...' : 'Unggah lampiran'}
 		</label>
 	</div>
@@ -171,14 +198,21 @@
 				{#each videos as v}
 					<span class="attach-chip">
 						<a href={v.url} target="_blank" rel="noopener">{v.title}</a>
-						<button type="button" onclick={() => removeVideo(v.id)} aria-label="Hapus video">&times;</button>
+						<button type="button" onclick={() => removeVideo(v.id)} aria-label="Hapus video"
+							>&times;</button
+						>
 					</span>
 				{/each}
 			</div>
 		{/if}
 		<div class="video-row">
 			<input type="text" class="mini-input" placeholder="Judul video" bind:value={videoTitle} />
-			<input type="url" class="mini-input" placeholder="https://youtube.com/watch?v=..." bind:value={videoUrl} />
+			<input
+				type="url"
+				class="mini-input"
+				placeholder="https://youtube.com/watch?v=..."
+				bind:value={videoUrl}
+			/>
 			<button type="button" class="btn-ghost" onclick={addVideo}>Tambah video</button>
 		</div>
 	</div>
@@ -288,7 +322,9 @@
 		color: var(--on-surface);
 		background: var(--surface);
 		outline: none;
-		transition: border-color var(--motion-state), box-shadow var(--motion-state);
+		transition:
+			border-color var(--motion-state),
+			box-shadow var(--motion-state);
 	}
 
 	.mini-input:focus {

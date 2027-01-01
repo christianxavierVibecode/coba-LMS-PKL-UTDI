@@ -94,7 +94,15 @@
 						class="btn-save-modal"
 					>
 						{#if saveLoading}
-							<svg class="spin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+							<svg
+								class="spin-icon"
+								width="14"
+								height="14"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+							>
 							Menyimpan...
 						{:else}
 							{saveText}
@@ -108,7 +116,15 @@
 					class="btn-confirm btn-confirm--{variant}"
 				>
 					{#if loading}
-						<svg class="spin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+						<svg
+							class="spin-icon"
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg
+						>
 						Memproses...
 					{:else}
 						{confirmText}
@@ -133,8 +149,12 @@
 	}
 
 	@keyframes fadeIn {
-		from { opacity: 0; }
-		to { opacity: 1; }
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
 	}
 
 	.confirm-card {
@@ -144,7 +164,9 @@
 		border: 1px solid var(--border);
 		border-radius: 12px;
 		padding: 24px;
-		box-shadow: 0 8px 24px rgba(24, 24, 27, 0.10), 0 2px 6px rgba(24, 24, 27, 0.04);
+		box-shadow:
+			0 8px 24px rgba(24, 24, 27, 0.1),
+			0 2px 6px rgba(24, 24, 27, 0.04);
 		display: flex;
 		flex-direction: column;
 		gap: 24px;
@@ -153,8 +175,14 @@
 	}
 
 	@keyframes modalEnter {
-		from { opacity: 0; transform: translateY(4px); }
-		to { opacity: 1; transform: translateY(0); }
+		from {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
 	}
 
 	.content-body {
@@ -208,7 +236,10 @@
 		line-height: 18px;
 		cursor: pointer;
 		white-space: nowrap;
-		transition: background-color var(--motion-state), border-color var(--motion-state), color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			border-color var(--motion-state),
+			color var(--motion-state);
 	}
 
 	.btn-cancel {
@@ -250,8 +281,8 @@
 	}
 
 	.btn-confirm--danger:hover:not(:disabled) {
-		border-color: #9F1239;
-		background: #9F1239;
+		border-color: #9f1239;
+		background: #9f1239;
 	}
 
 	.btn-confirm--warning {
@@ -260,8 +291,8 @@
 	}
 
 	.btn-confirm--warning:hover:not(:disabled) {
-		border-color: #92400E;
-		background: #92400E;
+		border-color: #92400e;
+		background: #92400e;
 	}
 
 	.btn-confirm--info {
@@ -281,7 +312,11 @@
 	}
 
 	@keyframes spin {
-		from { transform: rotate(0deg); }
-		to { transform: rotate(360deg); }
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
 	}
 </style>

@@ -10,7 +10,11 @@ class SimpleRateLimiter {
 	 * Check if a request identified by `key` exceeds limit within `windowMs`.
 	 * Returns { allowed: boolean, remaining: number, resetInMs: number }
 	 */
-	check(key: string, limit: number = 5, windowMs: number = 10000): { allowed: boolean; remaining: number; resetInMs: number } {
+	check(
+		key: string,
+		limit: number = 5,
+		windowMs: number = 10000
+	): { allowed: boolean; remaining: number; resetInMs: number } {
 		const now = Date.now();
 		const entry = this.map.get(key);
 

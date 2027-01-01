@@ -54,7 +54,11 @@
 	}
 
 	@keyframes top-bar-scan {
-		0% { left: -45%; }
-		100% { left: 100%; }
+		0% {
+			left: -45%;
+		}
+		100% {
+			left: 100%;
+		}
 	}
 </style>

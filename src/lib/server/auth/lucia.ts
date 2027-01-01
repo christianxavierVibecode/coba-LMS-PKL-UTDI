@@ -16,9 +16,7 @@ export const lucia = new Lucia(adapter, {
 		return {
 			email: attributes.email,
 			nama: attributes.nama,
-			role: attributes.role as 'ADMIN' | 'MENTOR' | 'SISWA',
-			schoolId: attributes.schoolId ?? null,
-			nim: attributes.nim ?? null,
+			role: attributes.role as 'ADMIN' | 'MENTOR',
 			isActive: attributes.isActive,
 			mustChangePassword: attributes.mustChangePassword ?? false
 		};
@@ -32,9 +30,7 @@ declare module 'lucia' {
 		DatabaseUserAttributes: {
 			email: string;
 			nama: string;
-			role: 'ADMIN' | 'MENTOR' | 'SISWA';
-			schoolId: string | null;
-			nim: string | null;
+			role: 'ADMIN' | 'MENTOR';
 			isActive: boolean;
 			mustChangePassword: boolean;
 		};

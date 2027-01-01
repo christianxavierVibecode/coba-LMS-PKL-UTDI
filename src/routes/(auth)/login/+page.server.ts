@@ -31,7 +31,8 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		const email = formData.get('email')?.toString() ?? '';
 		const password = formData.get('password')?.toString() ?? '';
-		const redirectToParam = url.searchParams.get('redirectTo') || formData.get('redirectTo')?.toString();
+		const redirectToParam =
+			url.searchParams.get('redirectTo') || formData.get('redirectTo')?.toString();
 
 		const validation = loginSchema.safeParse({ email, password });
 		if (!validation.success) {

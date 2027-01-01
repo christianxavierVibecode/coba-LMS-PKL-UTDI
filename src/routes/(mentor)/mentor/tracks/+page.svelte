@@ -14,11 +14,9 @@
 
 	let { data } = $props();
 	let searchQuery = $state(data.filters.q);
-	let majorFilter = $state<string | number | null>(data.filters.majorId || null);
 	let statusFilter = $state<string | number | null>(data.filters.status || 'all');
 
 	let drawerOpen = $state(false);
-	let createMajorId = $state<string | number | null>(null);
 	let createTitle = $state('');
 	let createDesc = $state('');
 	let creating = $state(false);
@@ -26,7 +24,6 @@
 	let deleteTarget = $state<{ id: string; title: string } | null>(null);
 	let deleteForm = $state<HTMLFormElement | null>(null);
 
-	let majorOptions = $derived(data.majors.map((m) => ({ value: m.id, label: m.nama })));
 	const statusOptions = [
 		{ value: 'all', label: 'Semua Status' },
 		{ value: 'published', label: 'Dipublikasikan' },
@@ -36,7 +33,6 @@
 	function applyFilters(page = 1) {
 		const params = new URLSearchParams();
 		if (searchQuery.trim()) params.set('q', searchQuery.trim());
-		if (majorFilter) params.set('majorId', String(majorFilter));
 		if (statusFilter && statusFilter !== 'all') params.set('status', String(statusFilter));
 		if (page > 1) params.set('page', String(page));
 		goto(`/mentor/tracks?${params.toString()}`, { keepFocus: true });
@@ -71,20 +67,15 @@
 	{/snippet}
 	{#snippet filters()}
 		<CustomSelect
-			options={majorOptions}
-			value={majorFilter}
-			placeholder="Semua Jurusan"
-			searchable={false}
-			onchange={(v) => (majorFilter = v)}
-		/>
-		<CustomSelect
 			options={statusOptions}
 			value={statusFilter}
 			placeholder="Semua Status"
 			searchable={false}
 			onchange={(v) => (statusFilter = v ?? 'all')}
 		/>
-		<button type="button" class="btn-primary-gradient" onclick={() => applyFilters()}>Terapkan</button>
+		<button type="button" class="btn-primary-gradient" onclick={() => applyFilters()}
+			>Terapkan</button
+		>
 	{/snippet}
 </FilterBar>
 
@@ -100,10 +91,14 @@
 		{#each data.items as track (track.id)}
 			<div class="track-card">
 				<div class="card-top">
-					<span class="badge" class:badge-live={track.isPublished} class:badge-neutral={!track.isPublished}>
+					<span
+						class="badge"
+						class:badge-live={track.isPublished}
+						class:badge-neutral={!track.isPublished}
+					>
 						{track.isPublished ? 'Dipublikasikan' : 'Draft'}
 					</span>
-					<span class="badge badge-neutral">{track.majorName ?? 'Semua Jurusan'}</span>
+					<span class="badge badge-neutral">Track global</span>
 				</div>
 				<a href="/mentor/tracks/{track.id}" class="track-link">{track.title}</a>
 				{#if track.description}
@@ -117,7 +112,8 @@
 						use:enhance={() =>
 							async ({ result, update }) => {
 								await update();
-								if (result.type === 'success') toast.success((result.data as any)?.success ?? 'Berhasil');
+								if (result.type === 'success')
+									toast.success((result.data as any)?.success ?? 'Berhasil');
 								if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
 							}}
 					>
@@ -134,11 +130,18 @@
 					>
 						Hapus
 					</button>
-					<form method="POST" action="?/delete" bind:this={deleteForm} use:enhance={() => async ({ result, update }) => {
-						await update();
-						if (result.type === 'success') toast.success((result.data as any)?.success ?? 'Dihapus');
-						if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
-					}}>
+					<form
+						method="POST"
+						action="?/delete"
+						bind:this={deleteForm}
+						use:enhance={() =>
+							async ({ result, update }) => {
+								await update();
+								if (result.type === 'success')
+									toast.success((result.data as any)?.success ?? 'Dihapus');
+								if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
+							}}
+					>
 						<input type="hidden" name="trackId" value={deleteTarget?.id ?? ''} />
 					</form>
 				</div>
@@ -177,13 +180,6 @@
 			};
 		}}
 	>
-		<CustomSelect
-			name="majorId"
-			label="Jurusan (opsional)"
-			options={majorOptions}
-			bind:value={createMajorId}
-			placeholder="Semua jurusan"
-		/>
 		<TextInput name="title" label="Judul Track" required bind:value={createTitle} />
 		<TextArea name="description" label="Deskripsi" bind:value={createDesc} />
 		<button type="submit" class="btn-primary-gradient" disabled={creating}>

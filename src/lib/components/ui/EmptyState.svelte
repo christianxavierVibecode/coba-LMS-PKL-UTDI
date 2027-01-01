@@ -36,7 +36,14 @@
 		{#if icon}
 			{@render icon()}
 		{:else}
-			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+			<svg
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+			>
 				<circle cx="12" cy="12" r="10" />
 				<line x1="12" y1="8" x2="12" y2="12" />
 				<line x1="12" y1="16" x2="12.01" y2="16" />
@@ -89,10 +96,22 @@
 		color: var(--on-surface-subtle);
 	}
 
-	.icon-wrap--green { background: var(--emerald-bg); color: var(--emerald-text); }
-	.icon-wrap--indigo { background: var(--surface-subtle); color: var(--on-surface); }
-	.icon-wrap--amber { background: var(--amber-bg); color: var(--amber-text); }
-	.icon-wrap--slate { background: var(--surface-subtle); color: var(--on-surface-subtle); }
+	.icon-wrap--green {
+		background: var(--emerald-bg);
+		color: var(--emerald-text);
+	}
+	.icon-wrap--indigo {
+		background: var(--surface-subtle);
+		color: var(--on-surface);
+	}
+	.icon-wrap--amber {
+		background: var(--amber-bg);
+		color: var(--amber-text);
+	}
+	.icon-wrap--slate {
+		background: var(--surface-subtle);
+		color: var(--on-surface-subtle);
+	}
 
 	.empty-title {
 		font-family: var(--font-body);

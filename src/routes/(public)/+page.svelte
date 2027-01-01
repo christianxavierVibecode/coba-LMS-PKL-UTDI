@@ -179,7 +179,9 @@
 		font-size: 13px;
 		font-weight: 500;
 		text-decoration: none;
-		transition: border-color 100ms ease-out, background-color 100ms ease-out;
+		transition:
+			border-color 100ms ease-out,
+			background-color 100ms ease-out;
 	}
 
 	.btn-secondary:hover {

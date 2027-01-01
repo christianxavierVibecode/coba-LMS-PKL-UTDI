@@ -127,7 +127,11 @@
 		padding: 24px;
 		background: #fafafa;
 		color: #18181b;
-		font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+		font-family:
+			'Inter',
+			-apple-system,
+			BlinkMacSystemFont,
+			sans-serif;
 		box-sizing: border-box;
 	}
 
@@ -336,7 +340,9 @@
 		font-size: 13px;
 		font-weight: 500;
 		cursor: pointer;
-		transition: border-color 100ms ease-out, background-color 100ms ease-out;
+		transition:
+			border-color 100ms ease-out,
+			background-color 100ms ease-out;
 	}
 
 	.btn-secondary:hover {

@@ -6,6 +6,8 @@ async function handleLogout(locals: App.Locals, cookies: Cookies): Promise<Respo
 	if (locals.session && locals.user) {
 		await AuditLogService.logAction({
 			actorId: locals.user.id,
+			actorName: locals.user.nama,
+			actorEmail: locals.user.email,
 			action: 'LOGOUT',
 			targetEntity: 'user',
 			targetId: locals.user.id

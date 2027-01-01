@@ -86,16 +86,16 @@ Format seragam:
 
 Kode:
 
-| Kondisi | Status | Code |
-| --- | --- | --- |
-| Tanpa bearer | 401 | `MISSING_TOKEN` |
-| Signature/claims invalid | 401 | `INVALID_TOKEN` |
-| Expired | 401 | `TOKEN_EXPIRED` |
-| User hilang/nonaktif | 401 | `USER_UNAVAILABLE` |
-| Role tidak diizinkan | 403 | `FORBIDDEN_ROLE` |
-| Draft/bukan pemilik | 404 | `NOT_FOUND` |
-| Resource tidak ada | 404 | `NOT_FOUND` |
-| Validasi query/body | 400 | `VALIDATION_ERROR` |
+| Kondisi                  | Status | Code               |
+| ------------------------ | ------ | ------------------ |
+| Tanpa bearer             | 401    | `MISSING_TOKEN`    |
+| Signature/claims invalid | 401    | `INVALID_TOKEN`    |
+| Expired                  | 401    | `TOKEN_EXPIRED`    |
+| User hilang/nonaktif     | 401    | `USER_UNAVAILABLE` |
+| Role tidak diizinkan     | 403    | `FORBIDDEN_ROLE`   |
+| Draft/bukan pemilik      | 404    | `NOT_FOUND`        |
+| Resource tidak ada       | 404    | `NOT_FOUND`        |
+| Validasi query/body      | 400    | `VALIDATION_ERROR` |
 
 Untuk draft yang tidak diakses, gunakan 404 agar keberadaan resource tidak bocor. Role yang jelas salah boleh 403. Jangan kembalikan stack trace atau detail internal.
 
@@ -103,15 +103,15 @@ Untuk draft yang tidak diakses, gunakan 404 agar keberadaan resource tidak bocor
 
 Base: `/api/v1`. Content-Type `application/json`; auth `Bearer`; CORS diatur terpisah.
 
-| Method | Path | Auth | Deskripsi |
-| --- | --- | --- | --- |
-| POST | `/auth/login` | Tidak (rate-limited) | Verifikasi kredensial, kembalikan access token |
-| GET | `/auth/me` | Bearer | User aktif berdasarkan token |
-| GET | `/tracks` | Bearer | Daftar ringkasan track terbitan; opsional draft milik/admin |
-| GET | `/tracks/:trackId` | Bearer | Track lengkap dengan fase/sub-fase/materi |
-| GET | `/phases/:phaseId` | Bearer | Fase dengan sub-fase dan materi |
-| GET | `/sub-phases/:subPhaseId` | Bearer | Sub-fase dengan materi dan ringkasan induk |
-| GET | `/materials/:materialId` | Bearer | Materi dengan rantai induk sub-fase/fase/track |
+| Method | Path                      | Auth                 | Deskripsi                                                   |
+| ------ | ------------------------- | -------------------- | ----------------------------------------------------------- |
+| POST   | `/auth/login`             | Tidak (rate-limited) | Verifikasi kredensial, kembalikan access token              |
+| GET    | `/auth/me`                | Bearer               | User aktif berdasarkan token                                |
+| GET    | `/tracks`                 | Bearer               | Daftar ringkasan track terbitan; opsional draft milik/admin |
+| GET    | `/tracks/:trackId`        | Bearer               | Track lengkap dengan fase/sub-fase/materi                   |
+| GET    | `/phases/:phaseId`        | Bearer               | Fase dengan sub-fase dan materi                             |
+| GET    | `/sub-phases/:subPhaseId` | Bearer               | Sub-fase dengan materi dan ringkasan induk                  |
+| GET    | `/materials/:materialId`  | Bearer               | Materi dengan rantai induk sub-fase/fase/track              |
 
 Query `/tracks`:
 
@@ -124,15 +124,15 @@ Response login:
 
 ```json
 {
-  "accessToken": "<jwt>",
-  "tokenType": "Bearer",
-  "expiresIn": 3600,
-  "user": {
-    "id": "<user-id>",
-    "nama": "Nama",
-    "email": "user@contoh.id",
-    "role": "MENTOR"
-  }
+	"accessToken": "<jwt>",
+	"tokenType": "Bearer",
+	"expiresIn": 3600,
+	"user": {
+		"id": "<user-id>",
+		"nama": "Nama",
+		"email": "user@contoh.id",
+		"role": "MENTOR"
+	}
 }
 ```
 
@@ -140,18 +140,18 @@ Response daftar track:
 
 ```json
 {
-  "data": [
-    {
-      "id": "<track-id>",
-      "title": "Dasar Jaringan",
-      "description": "Deskripsi",
-      "isPublished": true,
-      "createdAt": "2027-01-01T00:00:00.000Z",
-      "updatedAt": "2027-01-01T00:00:00.000Z",
-      "createdBy": { "id": "<user-id>", "nama": "Mentor" }
-    }
-  ],
-  "meta": { "page": 1, "pageSize": 20, "total": 1, "totalPages": 1 }
+	"data": [
+		{
+			"id": "<track-id>",
+			"title": "Dasar Jaringan",
+			"description": "Deskripsi",
+			"isPublished": true,
+			"createdAt": "2027-01-01T00:00:00.000Z",
+			"updatedAt": "2027-01-01T00:00:00.000Z",
+			"createdBy": { "id": "<user-id>", "nama": "Mentor" }
+		}
+	],
+	"meta": { "page": 1, "pageSize": 20, "total": 1, "totalPages": 1 }
 }
 ```
 
@@ -159,41 +159,45 @@ Response detail track:
 
 ```json
 {
-  "id": "<track-id>",
-  "title": "Dasar Jaringan",
-  "description": "Deskripsi",
-  "isPublished": true,
-  "createdAt": "2027-01-01T00:00:00.000Z",
-  "updatedAt": "2027-01-01T00:00:00.000Z",
-  "createdBy": { "id": "<user-id>", "nama": "Mentor" },
-  "phases": [
-    {
-      "id": "<phase-id>",
-      "title": "Fase 1",
-      "description": "Deskripsi",
-      "sortOrder": 1,
-      "subPhases": [
-        {
-          "id": "<sub-phase-id>",
-          "title": "1.1",
-          "description": "Deskripsi",
-          "sortOrder": 1,
-          "materials": [
-            {
-              "id": "<material-id>",
-              "title": "Materi",
-              "content": "<p>HTML</p>",
-              "attachments": [
-                { "name": "latihan.pdf", "url": "https://app.contoh.id/uploads/latihan.pdf", "size": 12345 }
-              ],
-              "videoRecommendations": [],
-              "sortOrder": 1
-            }
-          ]
-        }
-      ]
-    }
-  ]
+	"id": "<track-id>",
+	"title": "Dasar Jaringan",
+	"description": "Deskripsi",
+	"isPublished": true,
+	"createdAt": "2027-01-01T00:00:00.000Z",
+	"updatedAt": "2027-01-01T00:00:00.000Z",
+	"createdBy": { "id": "<user-id>", "nama": "Mentor" },
+	"phases": [
+		{
+			"id": "<phase-id>",
+			"title": "Fase 1",
+			"description": "Deskripsi",
+			"sortOrder": 1,
+			"subPhases": [
+				{
+					"id": "<sub-phase-id>",
+					"title": "1.1",
+					"description": "Deskripsi",
+					"sortOrder": 1,
+					"materials": [
+						{
+							"id": "<material-id>",
+							"title": "Materi",
+							"content": "<p>HTML</p>",
+							"attachments": [
+								{
+									"name": "latihan.pdf",
+									"url": "https://app.contoh.id/uploads/latihan.pdf",
+									"size": 12345
+								}
+							],
+							"videoRecommendations": [],
+							"sortOrder": 1
+						}
+					]
+				}
+			]
+		}
+	]
 }
 ```
 

@@ -26,17 +26,6 @@ export class ProfileService {
 		if (!user) return null;
 
 		let studentProfile: { kelas: string | null; jenisKelamin: string | null } | null = null;
-		if (user.role === 'SISWA') {
-			const [sp] = await db
-				.select({
-					kelas: studentProfiles.kelas,
-					jenisKelamin: studentProfiles.jenisKelamin
-				})
-				.from(studentProfiles)
-				.where(eq(studentProfiles.userId, userId))
-				.limit(1);
-			studentProfile = sp ?? null;
-		}
 
 		return { user, studentProfile };
 	}
@@ -52,23 +41,5 @@ export class ProfileService {
 		}
 
 		await db.update(users).set(updateData).where(eq(users.id, userId));
-
-		if (role === 'SISWA') {
-			const [existing] = await db
-				.select({ id: studentProfiles.id })
-				.from(studentProfiles)
-				.where(eq(studentProfiles.userId, userId))
-				.limit(1);
-
-			if (existing) {
-				await db
-					.update(studentProfiles)
-					.set({
-						kelas: input.kelas?.trim() || null,
-						jenisKelamin: input.jenisKelamin ?? null
-					})
-					.where(eq(studentProfiles.userId, userId));
-			}
-		}
 	}
 }

@@ -2,16 +2,12 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { requireRole, serviceFail } from '$lib/server/auth/actor';
 import { TrackService } from '$lib/server/services/track.service';
-import { MajorService } from '$lib/server/services/admin.service';
 import { phaseSchema, updateTrackSchema, materialSchema } from '$lib/validators';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const actor = requireRole(locals, ['MENTOR']);
 	const trackData = await TrackService.getTrackForManagement(actor, params.id);
-	const majors = trackData.track.schoolId
-		? await MajorService.listBySchool(trackData.track.schoolId, false)
-		: [];
-	return { trackData, majors };
+	return { trackData };
 };
 
 export const actions: Actions = {
@@ -20,10 +16,10 @@ export const actions: Actions = {
 		const fd = await request.formData();
 		const parsed = updateTrackSchema.safeParse({
 			title: fd.get('title')?.toString() ?? '',
-			description: fd.get('description')?.toString() ?? '',
-			majorId: fd.get('majorId')?.toString() || null
+			description: fd.get('description')?.toString() ?? ''
 		});
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			await TrackService.updateTrack(actor, params.id, parsed.data);
 			return { success: 'Track diperbarui' };
@@ -64,7 +60,8 @@ export const actions: Actions = {
 			title: fd.get('title')?.toString() ?? '',
 			description: fd.get('description')?.toString() ?? ''
 		});
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			await TrackService.createPhase(actor, params.id, parsed.data);
 			return { success: 'Fase ditambahkan' };
@@ -82,7 +79,8 @@ export const actions: Actions = {
 			title: fd.get('title')?.toString() ?? '',
 			description: fd.get('description')?.toString() ?? ''
 		});
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			await TrackService.updatePhase(actor, phaseId, parsed.data);
 			return { success: 'Fase diperbarui' };
@@ -125,7 +123,8 @@ export const actions: Actions = {
 			title: fd.get('title')?.toString() ?? '',
 			description: fd.get('description')?.toString() ?? ''
 		});
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			await TrackService.createSubPhase(actor, phaseId, parsed.data);
 			return { success: 'Sub-fase ditambahkan' };
@@ -143,7 +142,8 @@ export const actions: Actions = {
 			title: fd.get('title')?.toString() ?? '',
 			description: fd.get('description')?.toString() ?? ''
 		});
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			await TrackService.updateSubPhase(actor, subPhaseId, parsed.data);
 			return { success: 'Sub-fase diperbarui' };
@@ -198,7 +198,8 @@ export const actions: Actions = {
 		const fd = await request.formData();
 		const subPhaseId = fd.get('subPhaseId')?.toString() ?? '';
 		const parsed = materialSchema.safeParse({ title: fd.get('title')?.toString() ?? '' });
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
+		if (!parsed.success)
+			return fail(400, { error: parsed.error.issues[0]?.message ?? 'Input tidak valid' });
 		try {
 			const created = await TrackService.createMaterial(actor, subPhaseId, parsed.data);
 			throw redirect(303, `/mentor/tracks/${params.id}/materials/${created.id}`);

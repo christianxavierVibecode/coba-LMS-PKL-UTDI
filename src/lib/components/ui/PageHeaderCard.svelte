@@ -25,7 +25,16 @@
 			<nav class="header-breadcrumb" aria-label="Breadcrumb">
 				{#each breadcrumbs as item, idx}
 					{#if idx > 0}
-						<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-sep" aria-hidden="true">
+						<svg
+							width="12"
+							height="12"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							class="bc-sep"
+							aria-hidden="true"
+						>
 							<polyline points="9 18 15 12 9 6" />
 						</svg>
 					{/if}

@@ -83,7 +83,15 @@
 					class="btn-close-drawer"
 					aria-label="Tutup panel"
 				>
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						aria-hidden="true"
+					>
 						<line x1="18" y1="6" x2="6" y2="18" />
 						<line x1="6" y1="6" x2="18" y2="18" />
 					</svg>
@@ -131,20 +139,39 @@
 		box-sizing: border-box;
 	}
 
-	.form-drawer--sm { max-width: 440px; }
-	.form-drawer--md { max-width: 560px; }
-	.form-drawer--lg { max-width: 760px; }
-	.form-drawer--xl { max-width: 960px; }
-	.form-drawer--full { max-width: 100vw; border-left: none; }
+	.form-drawer--sm {
+		max-width: 440px;
+	}
+	.form-drawer--md {
+		max-width: 560px;
+	}
+	.form-drawer--lg {
+		max-width: 760px;
+	}
+	.form-drawer--xl {
+		max-width: 960px;
+	}
+	.form-drawer--full {
+		max-width: 100vw;
+		border-left: none;
+	}
 
 	@keyframes fadeIn {
-		from { opacity: 0; }
-		to { opacity: 1; }
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
 	}
 
 	@keyframes slideInRight {
-		from { transform: translateX(100%); }
-		to { transform: translateX(0); }
+		from {
+			transform: translateX(100%);
+		}
+		to {
+			transform: translateX(0);
+		}
 	}
 
 	.form-drawer__header {
@@ -197,7 +224,10 @@
 		border: 1px solid transparent;
 		border-radius: 6px;
 		cursor: pointer;
-		transition: background-color var(--motion-state), color var(--motion-state), border-color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			color var(--motion-state),
+			border-color var(--motion-state);
 	}
 
 	.btn-close-drawer:hover {

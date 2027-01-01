@@ -1,11 +1,13 @@
 ## Agent Skills & Architecture Guidelines
 
 ### Issue Tracker & Domain Docs
+
 - **Issue Tracker**: Local markdown issue tracker under `.scratch/` (see `docs/agents/issue-tracker.md`).
 - **Triage Labels**: Canonical 5-role triage vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
 - **Domain & Architecture**: Ubiquitous language and ADRs in `CONTEXT.md` & `docs/adr/` (see `docs/agents/domain.md`).
 
 ### Page Blueprint & UI/UX Standard
+
 - **Gold Standard Blueprint**: Management pages and portal views MUST strictly follow `.agents/rules/page-blueprint.md`.
 - **Shared UI Component Library**: Always reuse existing controls from `$lib/components/ui/`:
   - Form & inputs: `FilterBar`, `FormDrawer`, `ConfirmModal`, `CustomSelect`, `DatePicker`, `TextInput`, `TextArea`, `ToggleSwitch`.
@@ -26,6 +28,7 @@
 - **Mobile Toast Notification**: Toast Container (`ToastContainer.svelte`) floats below topbar header at `top: 68px` on mobile (< 640px) to prevent covering header titles, with support for touch swipe-to-dismiss gestures.
 
 ### Coding & Engineering Standards
+
 1. **Drizzle ORM Queries & Performance**:
    - Prefer explicit SQL SELECT queries (`db.select().from(table).where(...)`) over `db.query.tableName.findFirst` when Drizzle schema relations are omitted, preventing silent `undefined` returns and duplicate insert errors.
    - Always verify non-null foreign key constraints (`kelasInstanceId`, `userId`, `taskId`) before performing database inserts for points or streaks.

@@ -1,6 +1,6 @@
 ---
-name: "PKL Mentor Workspace — V1"
-description: "Clean utilitarian SaaS workspace in strictly light monochrome zinc with 1px hairline borders, Inter + JetBrains Mono typography, and muted semantic status pills."
+name: 'PKL Mentor Workspace — V1'
+description: 'Clean utilitarian SaaS workspace in strictly light monochrome zinc with 1px hairline borders, Inter + JetBrains Mono typography, and muted semantic status pills.'
 ---
 
 ## Overview
@@ -13,32 +13,32 @@ The palette is anchored on pure white main canvas (`#FFFFFF`), soft zinc sidebar
 
 ```yaml
 colors:
-  surface: "#FFFFFF"
-  on-surface: "#18181B"
-  sidebar: "#FAFAFA"
-  on-sidebar: "#18181B"
-  surface-subtle: "#F4F4F5"
-  on-surface-subtle: "#52525B"
-  primary: "#18181B"
-  on-primary: "#FFFFFF"
-  muted: "#71717A"
-  border: "#E4E4E7"
-  border-hover: "#D4D4D8"
-  amber-bg: "#FFFBEB"
-  amber-text: "#B45309"
-  amber-border: "#FDE68A"
-  amber-dot: "#D97706"
-  rose-bg: "#FFF1F2"
-  rose-text: "#BE123C"
-  rose-border: "#FECDD3"
-  rose-dot: "#E11D48"
-  emerald-bg: "#ECFDF5"
-  emerald-text: "#047857"
-  emerald-border: "#A7F3D0"
-  emerald-dot: "#059669"
-  slate-bg: "#F4F4F5"
-  slate-text: "#52525B"
-  slate-border: "#E4E4E7"
+  surface: '#FFFFFF'
+  on-surface: '#18181B'
+  sidebar: '#FAFAFA'
+  on-sidebar: '#18181B'
+  surface-subtle: '#F4F4F5'
+  on-surface-subtle: '#52525B'
+  primary: '#18181B'
+  on-primary: '#FFFFFF'
+  muted: '#71717A'
+  border: '#E4E4E7'
+  border-hover: '#D4D4D8'
+  amber-bg: '#FFFBEB'
+  amber-text: '#B45309'
+  amber-border: '#FDE68A'
+  amber-dot: '#D97706'
+  rose-bg: '#FFF1F2'
+  rose-text: '#BE123C'
+  rose-border: '#FECDD3'
+  rose-dot: '#E11D48'
+  emerald-bg: '#ECFDF5'
+  emerald-text: '#047857'
+  emerald-border: '#A7F3D0'
+  emerald-dot: '#059669'
+  slate-bg: '#F4F4F5'
+  slate-text: '#52525B'
+  slate-border: '#E4E4E7'
 ```
 
 ## Typography
@@ -48,61 +48,61 @@ Dual-font system pairing **Inter** for UI hierarchy and **JetBrains Mono** for d
 ```yaml
 typography:
   headline-lg:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
     letterSpacing: -0.4px
   headline-md:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 16px
     fontWeight: 600
     lineHeight: 24px
     letterSpacing: -0.2px
   title-sm:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 14px
     fontWeight: 600
     lineHeight: 20px
     letterSpacing: 0px
   body-md:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 14px
     fontWeight: 400
     lineHeight: 20px
     letterSpacing: 0px
   body-sm:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 13px
     fontWeight: 400
     lineHeight: 18px
     letterSpacing: 0px
   label-md:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 13px
     fontWeight: 500
     lineHeight: 18px
     letterSpacing: 0px
   label-sm:
-    fontFamily: "Inter"
+    fontFamily: 'Inter'
     fontSize: 12px
     fontWeight: 600
     lineHeight: 16px
     letterSpacing: 0.4px
   mono-md:
-    fontFamily: "JetBrains Mono"
+    fontFamily: 'JetBrains Mono'
     fontSize: 13px
     fontWeight: 500
     lineHeight: 18px
     letterSpacing: 0px
-    fontFeature: "tnum"
+    fontFeature: 'tnum'
   mono-sm:
-    fontFamily: "JetBrains Mono"
+    fontFamily: 'JetBrains Mono'
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: 0px
-    fontFeature: "tnum"
+    fontFeature: 'tnum'
 ```
 
 ## Layout & Spacing

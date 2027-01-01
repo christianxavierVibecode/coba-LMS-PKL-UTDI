@@ -7,8 +7,7 @@
 		id: string;
 		email: string;
 		nama: string;
-		role: 'ADMIN' | 'MENTOR' | 'SISWA';
-		schoolId?: string | null;
+		role: 'ADMIN' | 'MENTOR';
 	}
 
 	let { user, children }: { user: ShellUser; children: Snippet } = $props();
@@ -17,13 +16,16 @@
 	let pathname = $derived($page.url.pathname);
 
 	let navItems = $derived.by(() => {
-		const profileIcon = 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
+		const profileIcon =
+			'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
 		if (user.role === 'ADMIN') {
 			return [
-				{ href: '/admin/tracks', label: 'Track Belajar', icon: 'M4 6h16M4 12h16M4 18h10' },
-				{ href: '/admin/schools', label: 'Sekolah', icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' },
-				{ href: '/admin/majors', label: 'Jurusan', icon: 'M12 3L2 8l10 5 10-5-10-5zM6 10v6l6 3 6-3v-6' },
-				{ href: '/admin/users', label: 'Pengguna', icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87' },
+				{
+					href: '/admin/users',
+					label: 'Anggota',
+					icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87'
+				},
+				{ href: '/admin/logs', label: 'Log Sistem', icon: 'M3 3h18v18H3zM3 9h18M9 21V9' },
 				{ href: '/admin/profile', label: 'Profil Saya', icon: profileIcon }
 			];
 		}
@@ -33,16 +35,12 @@
 				{ href: '/mentor/profile', label: 'Profil Saya', icon: profileIcon }
 			];
 		}
-		return [
-			{ href: '/siswa/tracks', label: 'Track Pembelajaran', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12H6.5A2.5 2.5 0 0 0 4 19.5z' },
-			{ href: '/siswa/profile', label: 'Profil Saya', icon: profileIcon }
-		];
+		return [];
 	});
 
 	const roleLabel: Record<string, string> = {
 		ADMIN: 'Administrator',
-		MENTOR: 'Mentor',
-		SISWA: 'Siswa'
+		MENTOR: 'Mentor'
 	};
 
 	function isActive(href: string) {
@@ -64,8 +62,23 @@
 			<span class="nav-label">Menu</span>
 			<nav class="nav" aria-label="Navigasi utama">
 				{#each navItems as item}
-					<a href={item.href} class="nav-item" class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<a
+						href={item.href}
+						class="nav-item"
+						class:active={isActive(item.href)}
+						aria-current={isActive(item.href) ? 'page' : undefined}
+					>
+						<svg
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
 							<path d={item.icon} />
 						</svg>
 						<span>{item.label}</span>
@@ -83,7 +96,17 @@
 				</div>
 			</div>
 			<button type="button" class="logout-btn" onclick={() => (confirmLogout = true)}>
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg
+					width="15"
+					height="15"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
 				</svg>
 				Keluar
@@ -97,8 +120,23 @@
 				<span class="brand-mark brand-mark--sm" aria-hidden="true">N</span>
 				<span class="mobile-title">Nesaga Learning</span>
 			</div>
-			<button type="button" class="mobile-logout" onclick={() => (confirmLogout = true)} aria-label="Keluar">
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<button
+				type="button"
+				class="mobile-logout"
+				onclick={() => (confirmLogout = true)}
+				aria-label="Keluar"
+			>
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
 				</svg>
 			</button>
@@ -110,8 +148,23 @@
 
 		<nav class="bottom-nav" aria-label="Navigasi bawah">
 			{#each navItems as item}
-				<a href={item.href} class="bottom-item" class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<a
+					href={item.href}
+					class="bottom-item"
+					class:active={isActive(item.href)}
+					aria-current={isActive(item.href) ? 'page' : undefined}
+				>
+					<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
 						<path d={item.icon} />
 					</svg>
 					<span>{item.label}</span>
@@ -244,7 +297,9 @@
 		font-size: 13px;
 		font-weight: 500;
 		line-height: 18px;
-		transition: background-color var(--motion-state), color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			color var(--motion-state);
 	}
 
 	.nav-item:hover {
@@ -332,7 +387,10 @@
 		padding: 7px 10px;
 		border-radius: 6px;
 		cursor: pointer;
-		transition: background-color var(--motion-state), border-color var(--motion-state), color var(--motion-state);
+		transition:
+			background-color var(--motion-state),
+			border-color var(--motion-state),
+			color var(--motion-state);
 	}
 
 	.logout-btn:hover,
@@ -432,7 +490,9 @@
 			font-size: 11px;
 			font-weight: 500;
 			min-width: 60px;
-			transition: color var(--motion-state), background-color var(--motion-state);
+			transition:
+				color var(--motion-state),
+				background-color var(--motion-state);
 		}
 
 		.bottom-item.active {

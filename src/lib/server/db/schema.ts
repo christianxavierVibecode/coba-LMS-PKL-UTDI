@@ -14,10 +14,20 @@ import {
 	primaryKey
 } from 'drizzle-orm/pg-core';
 
-export const userRoleEnum = pgEnum('user_role', ['ADMIN', 'MENTOR', 'SISWA']);
+export const userRoleEnum = pgEnum('user_role', ['ADMIN', 'MENTOR']);
 export const jenisKelaminEnum = pgEnum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
-export const batchStatusEnum = pgEnum('batch_status', ['Terjadwal', 'Berjalan', 'Selesai', 'Batal']);
-export const placementStatusEnum = pgEnum('placement_status', ['Aktif', 'Selesai', 'Ditarik', 'Batal']);
+export const batchStatusEnum = pgEnum('batch_status', [
+	'Terjadwal',
+	'Berjalan',
+	'Selesai',
+	'Batal'
+]);
+export const placementStatusEnum = pgEnum('placement_status', [
+	'Aktif',
+	'Selesai',
+	'Ditarik',
+	'Batal'
+]);
 
 export const schools = pgTable('schools', {
 	id: uuid('id').primaryKey().defaultRandom(),
@@ -50,13 +60,11 @@ export const users = pgTable(
 		passwordHash: text('password_hash'),
 		nama: text('nama').notNull(),
 		role: userRoleEnum('role').notNull(),
-		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
-		nim: text('nim').unique(),
 		isActive: boolean('is_active').notNull().default(true),
 		mustChangePassword: boolean('must_change_password').notNull().default(false),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 	},
-	(table) => [index('idx_users_school').on(table.schoolId), index('idx_users_role').on(table.role)]
+	(table) => [index('idx_users_role').on(table.role)]
 );
 
 export const sessions = pgTable(
@@ -130,8 +138,6 @@ export const curriculumTracks = pgTable(
 	'curriculum_tracks',
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
-		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
-		majorId: uuid('major_id').references(() => majors.id, { onDelete: 'restrict' }),
 		title: text('title').notNull(),
 		description: text('description'),
 		isPublished: boolean('is_published').notNull().default(false),
@@ -140,7 +146,6 @@ export const curriculumTracks = pgTable(
 		updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
 	},
 	(table) => [
-		index('idx_curriculum_tracks_school_major').on(table.schoolId, table.majorId),
 		index('idx_curriculum_tracks_published').on(table.isPublished),
 		index('idx_curriculum_tracks_creator').on(table.createdBy)
 	]
@@ -216,6 +221,8 @@ export const auditLogs = pgTable(
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
 		actorId: uuid('actor_id').references(() => users.id, { onDelete: 'set null' }),
+		actorNameSnapshot: text('actor_name_snapshot'),
+		actorEmailSnapshot: text('actor_email_snapshot'),
 		action: text('action').notNull(),
 		targetEntity: text('target_entity').notNull(),
 		targetId: text('target_id'),
@@ -224,7 +231,9 @@ export const auditLogs = pgTable(
 	},
 	(table) => [
 		index('idx_audit_logs_actor').on(table.actorId),
-		index('idx_audit_logs_created').on(table.createdAt)
+		index('idx_audit_logs_created').on(table.createdAt),
+		index('idx_audit_logs_action').on(table.action),
+		index('idx_audit_logs_target').on(table.targetEntity, table.targetId)
 	]
 );
 
@@ -303,16 +312,12 @@ export const majorsRelations = relations(majors, ({ one, many }) => ({
 	students: many(studentProfiles)
 }));
 
-export const usersRelations = relations(users, ({ one, many }) => ({
-	school: one(schools, { fields: [users.schoolId], references: [schools.id] }),
-	profile: one(studentProfiles),
+export const usersRelations = relations(users, ({ many }) => ({
 	sessions: many(sessions),
 	createdTracks: many(curriculumTracks)
 }));
 
-export const curriculumTracksRelations = relations(curriculumTracks, ({ one, many }) => ({
-	school: one(schools, { fields: [curriculumTracks.schoolId], references: [schools.id] }),
-	major: one(majors, { fields: [curriculumTracks.majorId], references: [majors.id] }),
+export const curriculumTracksRelations = relations(curriculumTracks, ({ many }) => ({
 	phases: many(phases)
 }));
 

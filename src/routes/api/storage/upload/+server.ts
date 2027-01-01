@@ -11,7 +11,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const rateLimit = uploadRateLimiter.check(`upload_${locals.user.id}`, 10, 60000);
 	if (!rateLimit.allowed) {
 		return json(
-			{ error: `Batas upload tercapai. Silakan tunggu ${Math.ceil(rateLimit.resetInMs / 1000)} detik.` },
+			{
+				error: `Batas upload tercapai. Silakan tunggu ${Math.ceil(rateLimit.resetInMs / 1000)} detik.`
+			},
 			{ status: 429 }
 		);
 	}

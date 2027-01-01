@@ -4,23 +4,86 @@
 
 // Dangerous file extensions blocked for security (executable, scripts, web shells)
 const BLOCKED_EXTENSIONS = new Set([
-	'.exe', '.bat', '.cmd', '.sh', '.bash', '.zsh', '.ps1', '.vbs',
-	'.php', '.phtml', '.php3', '.php4', '.php5', '.phps', '.phar',
-	'.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx',
-	'.html', '.htm', '.xhtml', '.shtml', '.pl', '.py', '.rb', '.cgi',
-	'.dll', '.so', '.dylib', '.scr', '.com', '.jar', '.apk', '.asp', '.aspx', '.jsp'
+	'.exe',
+	'.bat',
+	'.cmd',
+	'.sh',
+	'.bash',
+	'.zsh',
+	'.ps1',
+	'.vbs',
+	'.php',
+	'.phtml',
+	'.php3',
+	'.php4',
+	'.php5',
+	'.phps',
+	'.phar',
+	'.js',
+	'.mjs',
+	'.cjs',
+	'.jsx',
+	'.ts',
+	'.tsx',
+	'.html',
+	'.htm',
+	'.xhtml',
+	'.shtml',
+	'.pl',
+	'.py',
+	'.rb',
+	'.cgi',
+	'.dll',
+	'.so',
+	'.dylib',
+	'.scr',
+	'.com',
+	'.jar',
+	'.apk',
+	'.asp',
+	'.aspx',
+	'.jsp'
 ]);
 
 // Allowed safe extensions for attachments
 const ALLOWED_ATTACHMENT_EXTENSIONS = new Set([
 	// Documents & Text
-	'.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt', '.md', '.csv', '.rtf',
+	'.pdf',
+	'.doc',
+	'.docx',
+	'.xls',
+	'.xlsx',
+	'.ppt',
+	'.pptx',
+	'.txt',
+	'.md',
+	'.csv',
+	'.rtf',
 	// Lab Topologies & Network Configurations
-	'.pkt', '.gns3', '.pcap', '.pcapng', '.json', '.yaml', '.yml', '.conf', '.cfg', '.log',
+	'.pkt',
+	'.gns3',
+	'.pcap',
+	'.pcapng',
+	'.json',
+	'.yaml',
+	'.yml',
+	'.conf',
+	'.cfg',
+	'.log',
 	// Archives
-	'.zip', '.rar', '.7z', '.tar', '.gz',
+	'.zip',
+	'.rar',
+	'.7z',
+	'.tar',
+	'.gz',
 	// Images & Media
-	'.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp4', '.mp3'
+	'.png',
+	'.jpg',
+	'.jpeg',
+	'.gif',
+	'.webp',
+	'.mp4',
+	'.mp3'
 ]);
 
 /**
@@ -53,7 +116,10 @@ export function sanitizeFilename(originalName: string): string {
 	}
 
 	// Sanitize base name (alphanumeric, hyphens, underscores)
-	baseName = baseName.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_').substring(0, 100);
+	baseName = baseName
+		.replace(/[^a-zA-Z0-9_-]/g, '_')
+		.replace(/_+/g, '_')
+		.substring(0, 100);
 	if (!baseName) baseName = 'attachment';
 
 	return `${baseName}${ext}`;
@@ -110,7 +176,10 @@ export function sanitizeRichHtml(html: string): string {
 	);
 	out = out.replace(/<\s*(script|style|iframe|object|embed|form|link|meta)[^>]*\/?>/gi, '');
 	out = out.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-	out = out.replace(/(href|src)\s*=\s*(['"])\s*(javascript|vbscript|data:text\/html):[\s\S]*?\2/gi, '$1="#"');
+	out = out.replace(
+		/(href|src)\s*=\s*(['"])\s*(javascript|vbscript|data:text\/html):[\s\S]*?\2/gi,
+		'$1="#"'
+	);
 	return out;
 }
 

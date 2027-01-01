@@ -54,8 +54,7 @@
 		{required}
 		maxlength={maxlength > 0 ? maxlength : undefined}
 		class="custom-textarea"
-		class:custom-textarea--error={!!error}
-	></textarea>
+		class:custom-textarea--error={!!error}></textarea>
 
 	{#if error}
 		<p class="field-error">{error}</p>
@@ -121,7 +120,10 @@
 		outline: none;
 		resize: vertical;
 		box-sizing: border-box;
-		transition: border-color var(--motion-state), background-color var(--motion-state), box-shadow var(--motion-state);
+		transition:
+			border-color var(--motion-state),
+			background-color var(--motion-state),
+			box-shadow var(--motion-state);
 	}
 
 	.custom-textarea::placeholder {

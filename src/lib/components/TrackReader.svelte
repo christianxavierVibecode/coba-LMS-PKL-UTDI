@@ -9,8 +9,7 @@
 <article class="reader">
 	<header class="reader-head">
 		<div class="chips">
-			<span class="badge badge-primary">{trackData.schoolName ?? 'Sekolah'}</span>
-			<span class="badge badge-neutral">{trackData.majorName ?? 'Semua Jurusan'}</span>
+			<span class="badge badge-primary">Track global</span>
 		</div>
 		<h1>{track.title}</h1>
 		{#if track.description}
@@ -305,7 +304,9 @@
 		padding: 5px 9px;
 		text-decoration: none;
 		word-break: break-word;
-		transition: border-color var(--motion-state), background-color var(--motion-state);
+		transition:
+			border-color var(--motion-state),
+			background-color var(--motion-state);
 	}
 
 	.attach-item:hover,

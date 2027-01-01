@@ -2,7 +2,6 @@
 	import { enhance } from '$app/forms';
 	import PageHeaderCard from '$lib/components/ui/PageHeaderCard.svelte';
 	import TextInput from '$lib/components/ui/TextInput.svelte';
-	import CustomSelect from '$lib/components/ui/CustomSelect.svelte';
 
 	let {
 		data,
@@ -11,22 +10,14 @@
 		data: {
 			profile: {
 				user: { id: string; nama: string; email: string; role: string };
-				studentProfile: { kelas: string | null; jenisKelamin: string | null } | null;
 			};
 		};
 		form: { success?: boolean; error?: string } | null;
 	} = $props();
 
 	let nama = $state(data.profile.user.nama);
-	let kelas = $state(data.profile.studentProfile?.kelas ?? '');
-	let jenisKelamin = $state<string | number | null>(data.profile.studentProfile?.jenisKelamin ?? null);
 	let newPassword = $state('');
 	let saving = $state(false);
-
-	const genderOptions = [
-		{ value: 'Laki-laki', label: 'Laki-laki' },
-		{ value: 'Perempuan', label: 'Perempuan' }
-	];
 </script>
 
 <svelte:head>
@@ -62,23 +53,6 @@
 		>
 			<TextInput name="nama" label="Nama Lengkap" required bind:value={nama} />
 			<TextInput name="email" label="Email" type="email" value={data.profile.user.email} disabled />
-
-			{#if data.profile.user.role === 'SISWA'}
-				<TextInput
-					name="kelas"
-					label="Kelas"
-					placeholder="Contoh: XI RPL 1"
-					bind:value={kelas}
-				/>
-				<CustomSelect
-					name="jenisKelamin"
-					label="Jenis Kelamin"
-					options={genderOptions}
-					bind:value={jenisKelamin}
-					placeholder="Pilih jenis kelamin"
-					searchable={false}
-				/>
-			{/if}
 
 			<TextInput
 				name="newPassword"

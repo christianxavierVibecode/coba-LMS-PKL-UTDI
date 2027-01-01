@@ -9,8 +9,7 @@
 
 	const demoAccounts = [
 		{ role: 'Admin', email: 'admin@nesaga.sch.id', password: 'password123' },
-		{ role: 'Mentor', email: 'mentor@nesaga.sch.id', password: 'password123' },
-		{ role: 'Siswa', email: 'siswa@nesaga.sch.id', password: 'password123' }
+		{ role: 'Mentor', email: 'mentor@nesaga.sch.id', password: 'password123' }
 	];
 
 	function fillDemo(acc: { email: string; password: string }) {
@@ -103,7 +102,11 @@
 		padding: 24px;
 		background: #fafafa;
 		color: #18181b;
-		font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+		font-family:
+			'Inter',
+			-apple-system,
+			BlinkMacSystemFont,
+			sans-serif;
 		box-sizing: border-box;
 	}
 
@@ -201,7 +204,7 @@
 
 	.demo-list {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;
 	}
 
@@ -218,7 +221,9 @@
 		border-radius: 6px;
 		cursor: pointer;
 		text-align: left;
-		transition: border-color 100ms ease-out, background-color 100ms ease-out;
+		transition:
+			border-color 100ms ease-out,
+			background-color 100ms ease-out;
 	}
 
 	.demo-card-btn:hover:not(:disabled) {
