@@ -78,42 +78,84 @@ async function main() {
 		VALUES (${siswa2.id}, ${school1.id}, ${rpl.id}, 'XI RPL 1', 'Perempuan', '0091234568')
 	`;
 
-	const [track] = await sql`
-		INSERT INTO curriculum_tracks (school_id, major_id, title, description, is_published, created_by)
-		VALUES (
-			${school1.id}, ${tkj.id},
-			'Dasar Jaringan Komputer untuk PKL',
-			'Track pembelajaran dasar untuk siswa PKL bidang Teknik Komputer dan Jaringan.',
-			true, ${admin.id}
-		) RETURNING id
-	`;
-	const [phase1] = await sql`
-		INSERT INTO phases (track_id, title, description, sort_order)
-		VALUES (${track.id}, 'Fase 1: Pengenalan Jaringan', 'Konsep dasar jaringan dan perangkatnya.', 1) RETURNING id
-	`;
-	const [sub1] = await sql`
-		INSERT INTO sub_phases (phase_id, title, description, sort_order)
-		VALUES (${phase1.id}, '1.1 Topologi dan Perangkat Jaringan', 'Mengenal topologi dan perangkat jaringan dasar.', 1) RETURNING id
-	`;
-	await sql`
-		INSERT INTO materials (sub_phase_id, title, content, sort_order)
-		VALUES (
-			${sub1.id},
-			'Pengenalan Perangkat Jaringan',
-			'<h2>Perangkat Jaringan Dasar</h2><p>Router menghubungkan jaringan berbeda, switch menghubungkan perangkat dalam satu jaringan, dan access point menyediakan koneksi nirkabel.</p><ul><li>Router</li><li>Switch</li><li>Access Point</li></ul>',
-			1
-		)
-	`;
+	const seederPath = path.resolve(process.cwd(), '.agents/lms_track_seeders.json');
+	const seederData = JSON.parse(fs.readFileSync(seederPath, 'utf-8')) as {
+		tracks: Array<{
+			title: string;
+			description: string | null;
+			school_id: string | null;
+			major_id: string | null;
+			is_published: boolean;
+			phases: Array<{
+				title: string;
+				description: string | null;
+				sort_order: number;
+				sub_phases: Array<{
+					title: string;
+					description: string | null;
+					sort_order: number;
+					materials: Array<{
+						title: string;
+						content: string;
+						attachments: Array<{ name: string; path: string; mime_type?: string }>;
+						video_recommendations: Array<{ title: string; url: string }>;
+						sort_order: number;
+					}>;
+				}>;
+			}>;
+		}>;
+	};
 
-	await sql`
-		INSERT INTO curriculum_tracks (school_id, major_id, title, description, is_published, created_by)
-		VALUES (
-			${school1.id}, ${rpl.id},
-			'Dasar Pemrograman Web untuk PKL',
-			'Track pembelajaran dasar pemrograman web (draft).',
-			false, ${admin.id}
-		)
-	`;
+	for (const trackData of seederData.tracks) {
+		const [track] = await sql`
+			INSERT INTO curriculum_tracks (school_id, major_id, title, description, is_published, created_by)
+			VALUES (
+				${trackData.school_id ?? null},
+				${trackData.major_id ?? null},
+				${trackData.title},
+				${trackData.description ?? ''},
+				${trackData.is_published ?? true},
+				${admin.id}
+			) RETURNING id
+		`;
+
+		for (const phaseData of trackData.phases ?? []) {
+			const [phase] = await sql`
+				INSERT INTO phases (track_id, title, description, sort_order)
+				VALUES (${track.id}, ${phaseData.title}, ${phaseData.description ?? ''}, ${phaseData.sort_order})
+				RETURNING id
+			`;
+
+			for (const subData of phaseData.sub_phases ?? []) {
+				const [subPhase] = await sql`
+					INSERT INTO sub_phases (phase_id, title, description, sort_order)
+					VALUES (${phase.id}, ${subData.title}, ${subData.description ?? ''}, ${subData.sort_order})
+					RETURNING id
+				`;
+
+				for (const mat of subData.materials ?? []) {
+					const normalizedAttachments = (mat.attachments ?? []).map((att) => ({
+						...att,
+						path: att.path.startsWith('/uploads/materials/')
+							? att.path
+							: att.path.replace(/^\/uploads\//, '/uploads/materials/')
+					}));
+
+					await sql`
+						INSERT INTO materials (sub_phase_id, title, content, attachments, video_recommendations, sort_order)
+						VALUES (
+							${subPhase.id},
+							${mat.title},
+							${mat.content},
+							${sql.json(normalizedAttachments)},
+							${sql.json(mat.video_recommendations ?? [])},
+							${mat.sort_order}
+						)
+					`;
+				}
+			}
+		}
+	}
 
 	console.log('Seed selesai.');
 	console.log('Login tersedia:');

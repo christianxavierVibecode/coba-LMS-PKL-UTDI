@@ -1,0 +1,1327 @@
+{
+	"format_version": "1.0",
+	"description": "Seeder hierarkis LMS: curriculum_tracks > phases > sub_phases > materials.",
+	"notes": [
+		"Setiap track bersifat global karena school_id dan major_id bernilai null.",
+		"is_published menggunakan boolean true; sesuaikan jika database memakai enum/string.",
+		"Path lampiran mengasumsikan file tersedia pada direktori publik /uploads/. Seeder JSON ini tidak menyalin file PDF.",
+		"Materi menggunakan HTML sederhana; tetap jalankan sanitizer HTML aplikasi sebelum menyimpan atau merender.",
+		"Video rekomendasi berisi beberapa tautan yang ditemukan dari sumber publik. Periksa kembali ketersediaan video sebelum digunakan di produksi.",
+		"sort_order dimulai dari 1 dan berlaku pada setiap tingkat hierarki."
+	],
+	"tracks": [
+		{
+			"title": "Dasar Jaringan Komputer untuk PKL",
+			"description": "Fondasi perangkat, media, topologi, pengalamatan IP, konfigurasi, dan troubleshooting jaringan komputer di lingkungan kerja.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Fondasi Jaringan Komputer",
+					"description": "Memahami konsep, perangkat, media, dan model komunikasi jaringan.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Konsep dan Perangkat Jaringan",
+							"description": "Sub-fase untuk mempelajari konsep dan perangkat jaringan secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Pengenalan Jaringan Komputer",
+									"content": "<h2>Pengenalan Jaringan Komputer</h2><p>Jaringan komputer menghubungkan dua atau lebih perangkat agar dapat bertukar data dan berbagi sumber daya. Komponen dasar meliputi end device, perangkat perantara, media transmisi, dan aturan komunikasi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "0aef29a1582247c392f05ca7a4d02a57.pdf",
+											"path": "/uploads/0aef29a1582247c392f05ca7a4d02a57.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Tutorial dasar jaringan komputer",
+											"url": "https://www.youtube.com/watch?v=rGU6qVsNm7E"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Perangkat Jaringan: Router, Switch, dan Access Point",
+									"content": "<h2>Perangkat Jaringan: Router, Switch, dan Access Point</h2><p>Router meneruskan paket antarjaringan, switch menghubungkan perangkat dalam LAN, sedangkan access point menyediakan akses nirkabel. Pemilihan perangkat mengikuti kebutuhan jumlah pengguna, cakupan, dan segmentasi jaringan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "4d6ac89ea8764a0199122b8d8a5d03b1.pdf",
+											"path": "/uploads/4d6ac89ea8764a0199122b8d8a5d03b1.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Topologi dan Media Transmisi",
+							"description": "Sub-fase untuk mempelajari topologi dan media transmisi secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Topologi Jaringan",
+									"content": "<h2>Topologi Jaringan</h2><p>Topologi menggambarkan susunan koneksi perangkat. Topologi star umum digunakan pada LAN modern karena mudah dikelola; gangguan satu kabel akses umumnya tidak memutus perangkat lain.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "6de2bc86957844989f953469c5ebb559.pdf",
+											"path": "/uploads/6de2bc86957844989f953469c5ebb559.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Simulasi konfigurasi dasar router dan switch",
+											"url": "https://www.youtube.com/watch?v=rGU6qVsNm7E"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Kabel dan Media Nirkabel",
+									"content": "<h2>Kabel dan Media Nirkabel</h2><p>Ethernet menggunakan kabel twisted pair atau fiber optik, sedangkan WLAN menggunakan gelombang radio. Perhatikan kategori kabel, konektor, interferensi, jarak, dan kebutuhan bandwidth.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "15ba89b10a8a46d6a58edbc082f64a8d.pdf",
+											"path": "/uploads/15ba89b10a8a46d6a58edbc082f64a8d.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Konfigurasi dan Pemeliharaan",
+					"description": "Menerapkan pengalamatan IP, konfigurasi dasar, pengujian konektivitas, dan dokumentasi.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Pengalamatan IP",
+							"description": "Sub-fase untuk mempelajari pengalamatan ip secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "IPv4, Subnet Mask, dan Gateway",
+									"content": "<h2>IPv4, Subnet Mask, dan Gateway</h2><p>IPv4 adalah alamat logis 32-bit. Subnet mask menentukan bagian network dan host, sedangkan default gateway menjadi jalur keluar menuju jaringan lain.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "31bf954751c64ef997a5c421409ba7a5.pdf",
+											"path": "/uploads/31bf954751c64ef997a5c421409ba7a5.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Materi subnetting dan dasar IP",
+											"url": "https://www.youtube.com/watch?v=LiMdHeaS4zY"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "DHCP dan DNS",
+									"content": "<h2>DHCP dan DNS</h2><p>DHCP membagikan konfigurasi IP secara otomatis. DNS menerjemahkan nama domain menjadi alamat IP sehingga pengguna tidak perlu menghafal alamat numerik.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "94a812c166894bbb9aa925607a0290f1.pdf",
+											"path": "/uploads/94a812c166894bbb9aa925607a0290f1.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Troubleshooting Jaringan",
+							"description": "Sub-fase untuk mempelajari troubleshooting jaringan secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Pengujian Koneksi Jaringan",
+									"content": "<h2>Pengujian Koneksi Jaringan</h2><p>Gunakan ping untuk menguji keterjangkauan, ipconfig atau ip untuk memeriksa konfigurasi, tracert atau traceroute untuk melihat jalur, dan nslookup untuk memeriksa resolusi DNS.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "785ed2284ad04f46bf5986e765a247e7.pdf",
+											"path": "/uploads/785ed2284ad04f46bf5986e765a247e7.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python Bahasa Indonesia",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Dokumentasi dan Pemeliharaan Jaringan",
+									"content": "<h2>Dokumentasi dan Pemeliharaan Jaringan</h2><p>Catat topologi, alamat IP, perangkat, port, perubahan konfigurasi, dan hasil pengujian. Dokumentasi membantu teknisi melakukan pemeliharaan dan mempercepat penanganan gangguan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "8014ae24f6c24b8db702e1a169d6506b.pdf",
+											"path": "/uploads/8014ae24f6c24b8db702e1a169d6506b.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Administrasi Sistem Operasi Linux",
+			"description": "Keterampilan dasar mengelola sistem Linux, pengguna, layanan, penyimpanan, jaringan, dan log server.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Dasar Linux",
+					"description": "Mengenali lingkungan Linux dan mengoperasikan shell untuk administrasi sistem.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Pengenalan Linux dan Shell",
+							"description": "Sub-fase untuk mempelajari pengenalan linux dan shell secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Distribusi dan Struktur Direktori Linux",
+									"content": "<h2>Distribusi dan Struktur Direktori Linux</h2><p>Linux tersedia dalam berbagai distribusi seperti Ubuntu dan Debian. Struktur direktori dimulai dari root (/), dengan direktori penting seperti /etc untuk konfigurasi, /var untuk data variabel, dan /home untuk direktori pengguna.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "74325a6f9cdb4f1b95f163a0b8752459.pdf",
+											"path": "/uploads/74325a6f9cdb4f1b95f163a0b8752459.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Perintah Dasar Terminal",
+									"content": "<h2>Perintah Dasar Terminal</h2><p>Perintah pwd, ls, cd, mkdir, cp, mv, rm, cat, dan less digunakan untuk navigasi serta pengelolaan file. Pahami lokasi kerja dan hak akses sebelum menjalankan perintah yang mengubah data.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "adafef2d1b1241b080a6362e9307f468.pdf",
+											"path": "/uploads/adafef2d1b1241b080a6362e9307f468.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python Bahasa Indonesia",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Pengguna dan Hak Akses",
+							"description": "Sub-fase untuk mempelajari pengguna dan hak akses secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Manajemen User dan Group",
+									"content": "<h2>Manajemen User dan Group</h2><p>Akun pengguna dan group mengatur identitas serta hak akses. Perintah seperti useradd, passwd, usermod, dan groupadd digunakan sesuai kewenangan administrator.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "b3bff07bd65a405bab6d948390784f27.pdf",
+											"path": "/uploads/b3bff07bd65a405bab6d948390784f27.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Permission dan Ownership",
+									"content": "<h2>Permission dan Ownership</h2><p>Permission read, write, execute berlaku untuk owner, group, dan other. Perintah chmod mengubah permission, sedangkan chown mengubah kepemilikan file atau direktori.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "c3068f43fe7a4cc0812b2540b527eeb0.pdf",
+											"path": "/uploads/c3068f43fe7a4cc0812b2540b527eeb0.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Administrasi Server",
+					"description": "Mengelola layanan, jaringan, paket, dan pemantauan sistem Linux.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Paket dan Service",
+							"description": "Sub-fase untuk mempelajari paket dan service secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Manajemen Paket Linux",
+									"content": "<h2>Manajemen Paket Linux</h2><p>APT pada Debian/Ubuntu digunakan untuk memperbarui indeks paket, memasang, memperbarui, dan menghapus perangkat lunak. Periksa sumber repository dan kebutuhan dependensi sebelum instalasi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "cd7e106c2a714e408d20d3eef9c10403.pdf",
+											"path": "/uploads/cd7e106c2a714e408d20d3eef9c10403.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Mengelola Service dengan systemd",
+									"content": "<h2>Mengelola Service dengan systemd</h2><p>systemctl digunakan untuk memeriksa status, menjalankan, menghentikan, dan mengaktifkan service saat boot. Pastikan status service dan log diperiksa setelah perubahan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "d29c6b2e60294db892c50635c4de159d.pdf",
+											"path": "/uploads/d29c6b2e60294db892c50635c4de159d.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Pencarian tutorial Git dan GitHub (YouTube)",
+											"url": "https://www.youtube.com/results?search_query=tutorial+Git+dan+GitHub+untuk+pemula+bahasa+Indonesia"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Jaringan dan Log Server",
+							"description": "Sub-fase untuk mempelajari jaringan dan log server secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Konfigurasi Jaringan dan SSH",
+									"content": "<h2>Konfigurasi Jaringan dan SSH</h2><p>Administrasi jaringan mencakup alamat IP, DNS, route, dan pemeriksaan konektivitas. SSH menyediakan akses shell terenkripsi; gunakan autentikasi yang kuat dan batasi akses yang tidak diperlukan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "dcf56e23020d400794c652f84c372c33.pdf",
+											"path": "/uploads/dcf56e23020d400794c652f84c372c33.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Monitoring Log dan Resource",
+									"content": "<h2>Monitoring Log dan Resource</h2><p>Gunakan journalctl dan file log di /var/log untuk menelusuri kejadian. Periksa penggunaan CPU, memori, disk, dan proses untuk mengidentifikasi indikasi masalah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "f29d84fe347946afbac96e17c6aeca1c.pdf",
+											"path": "/uploads/f29d84fe347946afbac96e17c6aeca1c.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Dasar Pemrograman Python",
+			"description": "Membangun kemampuan pemrograman dasar dengan Python melalui algoritma, struktur data, fungsi, file, dan proyek sederhana.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Dasar Bahasa Python",
+					"description": "Memahami sintaks, tipe data, operator, dan alur kendali program.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Pengenalan dan Sintaks",
+							"description": "Sub-fase untuk mempelajari pengenalan dan sintaks secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Pengenalan Python dan Persiapan Lingkungan",
+									"content": "<h2>Pengenalan Python dan Persiapan Lingkungan</h2><p>Python merupakan bahasa pemrograman tingkat tinggi yang banyak digunakan untuk otomasi, backend, analisis data, dan scripting. Siapkan interpreter Python dan editor, lalu jalankan program pertama.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "f89fa360426f4a1db171fe7d975282a8.pdf",
+											"path": "/uploads/f89fa360426f4a1db171fe7d975282a8.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python dasar - pengenalan",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Variabel dan Tipe Data",
+									"content": "<h2>Variabel dan Tipe Data</h2><p>Variabel menyimpan referensi nilai. Tipe data dasar meliputi int, float, str, bool, serta koleksi seperti list, tuple, set, dan dict. Gunakan nama variabel yang deskriptif.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [
+										{
+											"name": "fe92738d7dbc4855a7bf8f8797dbaf65.pdf",
+											"path": "/uploads/fe92738d7dbc4855a7bf8f8797dbaf65.pdf",
+											"mime_type": "application/pdf"
+										}
+									],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Logika Program",
+							"description": "Sub-fase untuk mempelajari logika program secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Operator dan Ekspresi",
+									"content": "<h2>Operator dan Ekspresi</h2><p>Operator aritmetika, perbandingan, dan logika membentuk ekspresi. Perhatikan prioritas operator dan gunakan tanda kurung agar maksud perhitungan mudah dibaca.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Percabangan dan Perulangan",
+									"content": "<h2>Percabangan dan Perulangan</h2><p>if, elif, dan else memilih jalur eksekusi. for dan while mengulang instruksi; pastikan kondisi berhenti agar tidak terjadi infinite loop.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Struktur Program dan Praktik",
+					"description": "Menyusun program modular, mengolah data, dan menangani kesalahan.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Fungsi dan Koleksi",
+							"description": "Sub-fase untuk mempelajari fungsi dan koleksi secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Fungsi dan Parameter",
+									"content": "<h2>Fungsi dan Parameter</h2><p>Fungsi mengelompokkan instruksi agar dapat digunakan kembali. Parameter menerima input, return mengirimkan hasil, dan docstring menjelaskan tujuan fungsi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pencarian tutorial Git dan GitHub (YouTube)",
+											"url": "https://www.youtube.com/results?search_query=tutorial+Git+dan+GitHub+untuk+pemula+bahasa+Indonesia"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Mengolah List dan Dictionary",
+									"content": "<h2>Mengolah List dan Dictionary</h2><p>List menyimpan urutan elemen, sedangkan dictionary menyimpan pasangan key-value. Pelajari iterasi, indexing, slicing, penambahan, pengubahan, dan pencarian data.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 File dan Proyek Mini",
+							"description": "Sub-fase untuk mempelajari file dan proyek mini secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "File Handling dan Exception",
+									"content": "<h2>File Handling dan Exception</h2><p>Gunakan with open untuk mengelola file secara aman. Exception seperti ValueError dan FileNotFoundError dapat ditangani dengan try-except agar program memberikan respons yang jelas.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Proyek Mini Otomasi Data",
+									"content": "<h2>Proyek Mini Otomasi Data</h2><p>Buat program yang membaca data sederhana, memvalidasi input, memproses nilai, dan menyimpan hasil ke file. Pisahkan logika ke fungsi dan uji dengan beberapa skenario.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Pengembangan Web Dasar",
+			"description": "Mempelajari pembuatan antarmuka web menggunakan HTML, CSS, JavaScript, serta pengenalan integrasi frontend dan backend.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Fondasi Frontend",
+					"description": "Membangun struktur halaman dan tampilan yang responsif.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 HTML dan Struktur Dokumen",
+							"description": "Sub-fase untuk mempelajari html dan struktur dokumen secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Pengenalan HTML",
+									"content": "<h2>Pengenalan HTML</h2><p>HTML menyusun struktur konten web menggunakan elemen dan atribut. Dokumen umumnya memiliki doctype, html, head, dan body; gunakan elemen semantik sesuai makna konten.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial HTML Dasar",
+											"url": "https://www.youtube.com/watch?v=hMDJyb7VkYw"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Form, Link, Gambar, dan Tabel",
+									"content": "<h2>Form, Link, Gambar, dan Tabel</h2><p>Form menerima input pengguna, link menghubungkan halaman, gambar menyajikan media, dan tabel menyajikan data tabular. Berikan label pada input dan teks alternatif pada gambar.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 CSS dan Responsive Design",
+							"description": "Sub-fase untuk mempelajari css dan responsive design secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Dasar CSS dan Box Model",
+									"content": "<h2>Dasar CSS dan Box Model</h2><p>CSS mengatur presentasi halaman. Box model terdiri dari content, padding, border, dan margin; pahami selector, specificity, inheritance, serta layout dasar.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Layout Flexbox dan Grid",
+									"content": "<h2>Layout Flexbox dan Grid</h2><p>Flexbox cocok untuk pengaturan satu dimensi, sedangkan Grid mengatur layout dua dimensi. Gunakan media query dan unit relatif untuk menyesuaikan tampilan pada berbagai ukuran layar.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial MySQL Database",
+											"url": "https://www.youtube.com/watch?v=xYBclb-sYQ4"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Interaktivitas dan Publikasi",
+					"description": "Menambahkan perilaku interaktif dan memahami alur publikasi website.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 JavaScript Dasar",
+							"description": "Sub-fase untuk mempelajari javascript dasar secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Variabel, Kondisi, dan Fungsi JavaScript",
+									"content": "<h2>Variabel, Kondisi, dan Fungsi JavaScript</h2><p>JavaScript menambahkan logika pada halaman web. Pelajari const dan let, tipe data, operator, percabangan, perulangan, serta fungsi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "DOM dan Event",
+									"content": "<h2>DOM dan Event</h2><p>DOM merepresentasikan dokumen sebagai struktur objek. JavaScript dapat memilih elemen, mengubah konten, dan merespons event seperti click, input, dan submit.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Integrasi dan Deployment",
+							"description": "Sub-fase untuk mempelajari integrasi dan deployment secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Pengenalan HTTP dan API",
+									"content": "<h2>Pengenalan HTTP dan API</h2><p>HTTP mengatur komunikasi request-response antara client dan server. API menyediakan kontrak pertukaran data; JSON umum digunakan sebagai format payload.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Publikasi Website dan Pemeliharaan",
+									"content": "<h2>Publikasi Website dan Pemeliharaan</h2><p>Sebelum publikasi, periksa tautan, aset, tampilan responsif, dan konsol browser. Hosting menyajikan file aplikasi melalui server; catat domain, konfigurasi, dan proses pembaruan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial PostgreSQL Database",
+											"url": "https://www.youtube.com/watch?v=iEeveYoD0SA"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Manajemen Basis Data SQL",
+			"description": "Memahami basis data relasional, perancangan tabel, query SQL, relasi, transaksi, dan pencadangan data.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Konsep dan Query SQL",
+					"description": "Mengenali model relasional dan melakukan operasi data dasar.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Konsep Basis Data",
+							"description": "Sub-fase untuk mempelajari konsep basis data secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Pengenalan Database Relasional",
+									"content": "<h2>Pengenalan Database Relasional</h2><p>Basis data relasional menyimpan data dalam tabel yang memiliki kolom dan baris. Primary key mengidentifikasi baris secara unik, sedangkan foreign key menjaga hubungan antartabel.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial MySQL Database",
+											"url": "https://www.youtube.com/watch?v=xYBclb-sYQ4"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Perancangan Tabel dan Tipe Data",
+									"content": "<h2>Perancangan Tabel dan Tipe Data</h2><p>Tentukan entitas, atribut, tipe data, primary key, dan constraint berdasarkan kebutuhan. Hindari duplikasi yang tidak perlu dan gunakan tipe data yang sesuai.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Operasi Data",
+							"description": "Sub-fase untuk mempelajari operasi data secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "SELECT, INSERT, UPDATE, dan DELETE",
+									"content": "<h2>SELECT, INSERT, UPDATE, dan DELETE</h2><p>SELECT membaca data, INSERT menambahkan baris, UPDATE mengubah data, dan DELETE menghapus baris. Gunakan WHERE secara hati-hati pada operasi perubahan data.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial MySQL Database",
+											"url": "https://www.youtube.com/watch?v=xYBclb-sYQ4"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Filter, Sorting, dan Agregasi",
+									"content": "<h2>Filter, Sorting, dan Agregasi</h2><p>WHERE memfilter baris, ORDER BY mengurutkan hasil, sedangkan COUNT, SUM, AVG, MIN, dan MAX merangkum data. GROUP BY mengelompokkan baris berdasarkan atribut.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Relasi dan Administrasi Database",
+					"description": "Menghubungkan tabel serta menjaga konsistensi dan ketersediaan data.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Relasi dan Query Lanjutan",
+							"description": "Sub-fase untuk mempelajari relasi dan query lanjutan secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "JOIN dan Relasi Antartabel",
+									"content": "<h2>JOIN dan Relasi Antartabel</h2><p>JOIN menggabungkan data dari beberapa tabel berdasarkan kondisi relasi. Pahami INNER JOIN, LEFT JOIN, one-to-one, one-to-many, dan many-to-many.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Index dan Normalisasi",
+									"content": "<h2>Index dan Normalisasi</h2><p>Normalisasi membantu mengurangi redundansi dan anomali data. Index dapat mempercepat pencarian, tetapi menambah biaya penyimpanan dan operasi tulis.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Transaksi dan Backup",
+							"description": "Sub-fase untuk mempelajari transaksi dan backup secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Transaksi dan Integritas Data",
+									"content": "<h2>Transaksi dan Integritas Data</h2><p>Transaksi mengelompokkan operasi agar konsisten. Konsep ACID meliputi atomicity, consistency, isolation, dan durability; gunakan COMMIT dan ROLLBACK sesuai kebutuhan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial PostgreSQL Database",
+											"url": "https://www.youtube.com/watch?v=iEeveYoD0SA"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Backup, Restore, dan Hak Akses",
+									"content": "<h2>Backup, Restore, dan Hak Akses</h2><p>Backup menyediakan salinan pemulihan data. Batasi hak akses berdasarkan kebutuhan, simpan backup secara aman, dan lakukan uji restore secara berkala.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial PostgreSQL Database",
+											"url": "https://www.youtube.com/watch?v=iEeveYoD0SA"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Git dan Kolaborasi Pengembangan Perangkat Lunak",
+			"description": "Menggunakan version control untuk mencatat perubahan, bekerja dengan branch, dan berkolaborasi melalui repository remote.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Dasar Version Control",
+					"description": "Memahami repository, commit, dan pengelolaan perubahan lokal.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Pengenalan Git",
+							"description": "Sub-fase untuk mempelajari pengenalan git secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Konsep Version Control dan Repository",
+									"content": "<h2>Konsep Version Control dan Repository</h2><p>Version control mencatat perubahan file dari waktu ke waktu. Git menyimpan riwayat proyek dalam repository sehingga perubahan dapat ditinjau dan dipulihkan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pencarian tutorial Git dan GitHub (YouTube)",
+											"url": "https://www.youtube.com/results?search_query=tutorial+Git+dan+GitHub+untuk+pemula+bahasa+Indonesia"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Konfigurasi Git dan Commit",
+									"content": "<h2>Konfigurasi Git dan Commit</h2><p>Atur identitas pengguna Git, inisialisasi repository, periksa status, stage perubahan, lalu buat commit dengan pesan yang menjelaskan perubahan secara ringkas.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial PostgreSQL Database",
+											"url": "https://www.youtube.com/watch?v=iEeveYoD0SA"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Branch dan Merge",
+							"description": "Sub-fase untuk mempelajari branch dan merge secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Branch untuk Pengembangan Fitur",
+									"content": "<h2>Branch untuk Pengembangan Fitur</h2><p>Branch memungkinkan pengembangan fitur secara terisolasi dari branch utama. Buat branch dengan nama yang jelas dan sinkronkan dengan perubahan terbaru sebelum integrasi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Merge dan Penyelesaian Conflict",
+									"content": "<h2>Merge dan Penyelesaian Conflict</h2><p>Merge menggabungkan riwayat perubahan. Conflict terjadi ketika perubahan tidak dapat digabungkan otomatis; tinjau bagian konflik, tentukan hasil yang benar, lalu commit penyelesaiannya.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Kolaborasi Remote",
+					"description": "Mengelola repository remote dan alur kerja kolaboratif.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 GitHub dan Pull Request",
+							"description": "Sub-fase untuk mempelajari github dan pull request secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Remote Repository: Push dan Pull",
+									"content": "<h2>Remote Repository: Push dan Pull</h2><p>Remote menghubungkan repository lokal dengan server seperti GitHub. Push mengirim commit, fetch mengambil referensi terbaru, dan pull mengambil sekaligus mengintegrasikan perubahan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Pull Request dan Code Review",
+									"content": "<h2>Pull Request dan Code Review</h2><p>Pull request mengusulkan perubahan untuk ditinjau sebelum digabungkan. Jelaskan tujuan, ruang lingkup, cara pengujian, dan tanggapi komentar reviewer secara terstruktur.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial HTML Dasar",
+											"url": "https://www.youtube.com/watch?v=hMDJyb7VkYw"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Praktik Repository",
+							"description": "Sub-fase untuk mempelajari praktik repository secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "README, .gitignore, dan Release",
+									"content": "<h2>README, .gitignore, dan Release</h2><p>README menjelaskan tujuan dan cara penggunaan proyek. .gitignore mengecualikan file yang tidak perlu dilacak; release menandai versi yang siap digunakan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Workflow Kolaborasi Tim",
+									"content": "<h2>Workflow Kolaborasi Tim</h2><p>Gunakan branch terpisah, commit terukur, pull request kecil, dan review sebelum merge. Jangan memasukkan credential, token, atau file rahasia ke repository.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Dasar Keamanan Siber dan Jaringan",
+			"description": "Mengenali ancaman keamanan, prinsip perlindungan akun dan perangkat, keamanan jaringan, serta respons insiden dasar.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Prinsip Keamanan Informasi",
+					"description": "Memahami aset, ancaman, kerentanan, dan kontrol keamanan.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Konsep Keamanan",
+							"description": "Sub-fase untuk mempelajari konsep keamanan secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "CIA Triad dan Risiko Keamanan",
+									"content": "<h2>CIA Triad dan Risiko Keamanan</h2><p>Confidentiality, Integrity, dan Availability merupakan tiga tujuan utama keamanan informasi. Risiko dianalisis melalui aset, ancaman, kerentanan, kemungkinan, dan dampak.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pengenalan keamanan jaringan",
+											"url": "https://www.youtube.com/watch?v=HXbkhiT1XIE"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Ancaman, Malware, dan Social Engineering",
+									"content": "<h2>Ancaman, Malware, dan Social Engineering</h2><p>Ancaman dapat berupa malware, phishing, pencurian kredensial, dan penyalahgunaan hak akses. Verifikasi sumber, hindari lampiran mencurigakan, dan jangan membagikan kode autentikasi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Proteksi Akun dan Perangkat",
+							"description": "Sub-fase untuk mempelajari proteksi akun dan perangkat secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Password dan Multi-Factor Authentication",
+									"content": "<h2>Password dan Multi-Factor Authentication</h2><p>Gunakan password unik dan panjang, pengelola password, serta MFA. Jangan menggunakan satu password untuk banyak layanan dan segera ganti kredensial yang terindikasi bocor.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Update, Antivirus, dan Backup",
+									"content": "<h2>Update, Antivirus, dan Backup</h2><p>Pembaruan memperbaiki celah keamanan. Proteksi endpoint membantu mendeteksi ancaman, sementara backup teruji mendukung pemulihan setelah kerusakan atau insiden.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Keamanan Jaringan dan Respons",
+					"description": "Mengenali kontrol jaringan dan prosedur penanganan insiden dasar.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Kontrol Keamanan Jaringan",
+							"description": "Sub-fase untuk mempelajari kontrol keamanan jaringan secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Firewall dan Segmentasi Jaringan",
+									"content": "<h2>Firewall dan Segmentasi Jaringan</h2><p>Firewall menerapkan aturan lalu lintas berdasarkan alamat, port, protokol, atau konteks. Segmentasi membatasi pergerakan antarbagian jaringan dan mengurangi dampak kompromi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial HTML Dasar",
+											"url": "https://www.youtube.com/watch?v=hMDJyb7VkYw"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Keamanan Wi-Fi dan Akses Jarak Jauh",
+									"content": "<h2>Keamanan Wi-Fi dan Akses Jarak Jauh</h2><p>Gunakan enkripsi Wi-Fi modern, ubah kredensial bawaan, perbarui firmware, dan batasi administrasi jarak jauh. VPN dapat melindungi koneksi melalui jaringan yang tidak tepercaya.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Monitoring dan Insiden",
+							"description": "Sub-fase untuk mempelajari monitoring dan insiden secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Log dan Indikasi Insiden",
+									"content": "<h2>Log dan Indikasi Insiden</h2><p>Log autentikasi, firewall, dan sistem membantu mengidentifikasi aktivitas tidak biasa. Jaga waktu sistem konsisten dan lindungi log dari perubahan yang tidak sah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Prosedur Respons Insiden Dasar",
+									"content": "<h2>Prosedur Respons Insiden Dasar</h2><p>Catat waktu, gejala, sistem terdampak, dan tindakan yang telah dilakukan. Eskalasi sesuai prosedur organisasi; jangan menghapus bukti atau melakukan tindakan di luar kewenangan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Docker dan Dasar DevOps",
+			"description": "Mempelajari container, image, volume, network, serta alur kerja sederhana untuk menjalankan aplikasi secara konsisten.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Konsep Container",
+					"description": "Memahami container dan komponen utama Docker.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Pengenalan Docker",
+							"description": "Sub-fase untuk mempelajari pengenalan docker secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Container dan Virtualisasi",
+									"content": "<h2>Container dan Virtualisasi</h2><p>Container mengemas aplikasi beserta dependensinya dengan isolasi proses, sedangkan virtual machine menjalankan sistem operasi tamu. Keduanya memiliki trade-off pada isolasi dan penggunaan resource.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Tutorial Docker Dasar",
+											"url": "https://www.youtube.com/watch?v=3_yxVjV88Zk"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Docker Engine, Image, dan Container",
+									"content": "<h2>Docker Engine, Image, dan Container</h2><p>Docker Engine menjalankan container. Image adalah template read-only, sedangkan container merupakan instance yang berjalan dari image.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Operasi Container",
+							"description": "Sub-fase untuk mempelajari operasi container secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Menjalankan dan Mengelola Container",
+									"content": "<h2>Menjalankan dan Mengelola Container</h2><p>Pelajari perintah untuk menjalankan, melihat, menghentikan, menghapus container, serta membaca log. Beri nama container agar pengelolaan lebih mudah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Port, Environment Variable, dan Volume",
+									"content": "<h2>Port, Environment Variable, dan Volume</h2><p>Port mapping menghubungkan port host dengan container. Environment variable mengatur konfigurasi runtime, sedangkan volume menyimpan data di luar lifecycle container.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pengenalan keamanan jaringan",
+											"url": "https://www.youtube.com/watch?v=HXbkhiT1XIE"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Aplikasi dan Operasional",
+					"description": "Membangun image dan memahami jaringan serta pemeliharaan container.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Dockerfile dan Build",
+							"description": "Sub-fase untuk mempelajari dockerfile dan build secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Membuat Dockerfile",
+									"content": "<h2>Membuat Dockerfile</h2><p>Dockerfile berisi instruksi membangun image seperti FROM, WORKDIR, COPY, RUN, dan CMD. Gunakan base image tepercaya dan hindari menyalin file rahasia ke image.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Build dan Tag Image",
+									"content": "<h2>Build dan Tag Image</h2><p>Build menghasilkan image dari Dockerfile. Tag memberi identitas versi pada image; gunakan penamaan konsisten agar proses rilis dan rollback lebih mudah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Network dan Praktik Operasional",
+							"description": "Sub-fase untuk mempelajari network dan praktik operasional secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Docker Network",
+									"content": "<h2>Docker Network</h2><p>Docker network memungkinkan container berkomunikasi. Pilih network yang sesuai dan hindari mengekspos port layanan internal tanpa kebutuhan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Pemeliharaan dan Deployment Sederhana",
+									"content": "<h2>Pemeliharaan dan Deployment Sederhana</h2><p>Periksa log, status, penggunaan resource, dan versi image. Dokumentasikan konfigurasi, persistensi data, serta langkah pembaruan dan pemulihan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python Bahasa Indonesia",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "IT Support dan Helpdesk",
+			"description": "Membangun keterampilan layanan dukungan TI, diagnosis perangkat, instalasi aplikasi, pencatatan tiket, dan komunikasi dengan pengguna.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Dasar Layanan TI",
+					"description": "Memahami proses helpdesk dan diagnosis perangkat pengguna.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Proses Helpdesk",
+							"description": "Sub-fase untuk mempelajari proses helpdesk secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Peran IT Support dan Alur Tiket",
+									"content": "<h2>Peran IT Support dan Alur Tiket</h2><p>IT Support membantu menjaga perangkat dan layanan TI tetap berfungsi. Tiket mencatat pelapor, dampak, urgensi, gejala, tindakan, status, dan hasil penyelesaian.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Komunikasi dan Penggalian Masalah",
+									"content": "<h2>Komunikasi dan Penggalian Masalah</h2><p>Tanyakan gejala, waktu mulai, perubahan terakhir, pesan error, dan ruang lingkup dampak. Gunakan bahasa yang mudah dipahami serta konfirmasi kembali pemahaman masalah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Perangkat dan Sistem Operasi",
+							"description": "Sub-fase untuk mempelajari perangkat dan sistem operasi secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Pemeriksaan Hardware Dasar",
+									"content": "<h2>Pemeriksaan Hardware Dasar</h2><p>Pemeriksaan meliputi daya, kabel, konektor, monitor, periferal, suhu, dan indikator perangkat. Lakukan pemeriksaan sesuai prosedur keselamatan dan kewenangan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pengenalan keamanan jaringan",
+											"url": "https://www.youtube.com/watch?v=HXbkhiT1XIE"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Instalasi dan Pemeliharaan Software",
+									"content": "<h2>Instalasi dan Pemeliharaan Software</h2><p>Pastikan kompatibilitas, sumber installer, lisensi, dan kebutuhan sistem. Buat catatan versi serta konfigurasi agar pemeliharaan berikutnya konsisten.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Diagnosis dan Dokumentasi",
+					"description": "Menerapkan troubleshooting terstruktur dan mendokumentasikan penyelesaian.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Troubleshooting",
+							"description": "Sub-fase untuk mempelajari troubleshooting secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Metode Diagnosis Sistematis",
+									"content": "<h2>Metode Diagnosis Sistematis</h2><p>Identifikasi masalah, kumpulkan bukti, buat hipotesis, uji satu perubahan pada satu waktu, evaluasi hasil, dan dokumentasikan solusi. Hindari perubahan acak yang menyulitkan pelacakan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Masalah Umum Perangkat dan Koneksi",
+									"content": "<h2>Masalah Umum Perangkat dan Koneksi</h2><p>Periksa daya, kapasitas penyimpanan, proses yang berjalan, konfigurasi jaringan, DNS, dan konektivitas. Bandingkan dengan perangkat lain untuk mempersempit sumber masalah.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Layanan dan Pelaporan",
+							"description": "Sub-fase untuk mempelajari layanan dan pelaporan secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Prioritas, Eskalasi, dan SLA",
+									"content": "<h2>Prioritas, Eskalasi, dan SLA</h2><p>Prioritaskan tiket berdasarkan dampak dan urgensi. Eskalasi jika masalah melampaui kewenangan atau target layanan; sertakan bukti dan langkah yang telah dicoba.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python Bahasa Indonesia",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 1
+								},
+								{
+									"title": "Menyusun Laporan Pekerjaan IT Support",
+									"content": "<h2>Menyusun Laporan Pekerjaan IT Support</h2><p>Laporan memuat ringkasan masalah, analisis, tindakan, hasil, waktu pengerjaan, dan rekomendasi pencegahan. Hindari mencantumkan password atau data sensitif pengguna.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Administrasi Perkantoran Digital dan Dokumentasi TI",
+			"description": "Mengembangkan keterampilan produktivitas digital, pengelolaan dokumen, spreadsheet, presentasi, dan dokumentasi pekerjaan PKL.",
+			"school_id": null,
+			"major_id": null,
+			"is_published": true,
+			"phases": [
+				{
+					"title": "Fase 1: Produktivitas Digital",
+					"description": "Mengelola dokumen dan data kerja secara rapi dan konsisten.",
+					"sort_order": 1,
+					"sub_phases": [
+						{
+							"title": "1.1 Dokumen Digital",
+							"description": "Sub-fase untuk mempelajari dokumen digital secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Standar Dokumen dan Tata Naskah",
+									"content": "<h2>Standar Dokumen dan Tata Naskah</h2><p>Dokumen kerja perlu memiliki judul, identitas, tanggal, struktur heading, penomoran, dan format yang konsisten. Gunakan template organisasi jika tersedia.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Pengelolaan File dan Folder",
+									"content": "<h2>Pengelolaan File dan Folder</h2><p>Gunakan struktur folder berdasarkan proyek atau periode, nama file deskriptif, dan aturan versi. Hindari nama ambigu seperti final-baru atau revisi-terakhir.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Belajar Python Bahasa Indonesia",
+											"url": "https://www.youtube.com/playlist?list=PLZS-MHyEIRo59lUBwU-XHH7Ymmb04ffOY"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "1.2 Spreadsheet",
+							"description": "Sub-fase untuk mempelajari spreadsheet secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Dasar Spreadsheet dan Formula",
+									"content": "<h2>Dasar Spreadsheet dan Formula</h2><p>Spreadsheet menyusun data dalam baris dan kolom. Pelajari referensi sel, formula dasar, SUM, AVERAGE, COUNT, IF, dan pengurutan data.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Validasi dan Visualisasi Data",
+									"content": "<h2>Validasi dan Visualisasi Data</h2><p>Gunakan validasi input untuk mengurangi kesalahan. Filter, format tabel, dan grafik membantu membaca pola; pastikan label, satuan, dan sumber data jelas.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				},
+				{
+					"title": "Fase 2: Pelaporan dan Kolaborasi",
+					"description": "Menyajikan informasi kerja dan menjaga kolaborasi dokumen.",
+					"sort_order": 2,
+					"sub_phases": [
+						{
+							"title": "2.1 Presentasi dan Pelaporan",
+							"description": "Sub-fase untuk mempelajari presentasi dan pelaporan secara bertahap melalui materi dan praktik.",
+							"sort_order": 1,
+							"materials": [
+								{
+									"title": "Menyusun Presentasi Teknis",
+									"content": "<h2>Menyusun Presentasi Teknis</h2><p>Presentasi teknis sebaiknya memiliki tujuan, konteks, proses, hasil, dan kesimpulan. Gunakan diagram atau tangkapan layar yang relevan dan hindari slide yang terlalu padat.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Membuat Laporan Kegiatan PKL",
+									"content": "<h2>Membuat Laporan Kegiatan PKL</h2><p>Laporan kegiatan mencatat tujuan pekerjaan, langkah pelaksanaan, hasil, kendala, dan pembelajaran. Bedakan fakta, analisis, dan rekomendasi.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [
+										{
+											"title": "Pencarian tutorial Git dan GitHub (YouTube)",
+											"url": "https://www.youtube.com/results?search_query=tutorial+Git+dan+GitHub+untuk+pemula+bahasa+Indonesia"
+										}
+									],
+									"sort_order": 2
+								}
+							]
+						},
+						{
+							"title": "2.2 Kolaborasi dan Arsip",
+							"description": "Sub-fase untuk mempelajari kolaborasi dan arsip secara bertahap melalui materi dan praktik.",
+							"sort_order": 2,
+							"materials": [
+								{
+									"title": "Kolaborasi Dokumen dan Versioning",
+									"content": "<h2>Kolaborasi Dokumen dan Versioning</h2><p>Gunakan komentar, riwayat versi, dan hak akses sesuai kebutuhan. Tentukan dokumen sumber utama agar tim tidak mengedit salinan yang berbeda.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 1
+								},
+								{
+									"title": "Etika Digital dan Pengelolaan Arsip",
+									"content": "<h2>Etika Digital dan Pengelolaan Arsip</h2><p>Jaga kerahasiaan data organisasi, gunakan akun resmi, dan bagikan dokumen hanya kepada pihak berwenang. Terapkan penamaan, retensi, serta backup arsip sesuai kebijakan.</p><h3>Tujuan Pembelajaran</h3><ul><li>Memahami konsep dan istilah utama pada materi.</li><li>Mampu menjelaskan fungsi atau alur kerja komponen terkait.</li><li>Mampu menerapkan materi melalui latihan sederhana dan mendokumentasikan hasilnya.</li></ul><h3>Aktivitas Praktik</h3><p>Pelajari konsep, lakukan demonstrasi atau simulasi pada lingkungan latihan, catat hasil pengamatan, lalu simpulkan hal yang perlu diperhatikan saat diterapkan di lingkungan kerja.</p><h3>Evaluasi</h3><p>Jelaskan kembali konsep utama, kerjakan satu studi kasus sederhana, dan tuliskan langkah pemeriksaan apabila hasil praktik tidak sesuai harapan.</p>",
+									"attachments": [],
+									"video_recommendations": [],
+									"sort_order": 2
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}
