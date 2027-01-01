@@ -25,7 +25,7 @@
 			<nav class="header-breadcrumb" aria-label="Breadcrumb">
 				{#each breadcrumbs as item, idx}
 					{#if idx > 0}
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-sep" aria-hidden="true">
+						<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-sep" aria-hidden="true">
 							<polyline points="9 18 15 12 9 6" />
 						</svg>
 					{/if}
@@ -71,11 +71,11 @@
 
 <style>
 	.page-header-card {
-		background: #ffffff;
-		border: 1px solid var(--border-hard, #e2e8f0);
-		border-radius: 14px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
 		padding: 16px 20px;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+		box-shadow: none;
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
@@ -101,29 +101,34 @@
 	.header-breadcrumb {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 4px;
+	}
+
+	.bc-link,
+	.bc-current {
+		font-family: var(--font-body);
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color var(--motion-state);
 	}
 
 	.bc-link {
-		font-family: var(--font-mono, monospace);
-		font-size: 11px;
-		color: var(--text-muted, #64748b);
-		text-decoration: none;
-		transition: color 150ms ease;
+		color: var(--muted);
 	}
+
 	.bc-link:hover {
-		color: var(--primary, #2563eb);
+		color: var(--on-surface);
 	}
 
 	.bc-current {
-		font-family: var(--font-mono, monospace);
-		font-size: 11px;
-		color: var(--primary, #2563eb);
-		font-weight: 700;
+		color: var(--on-surface-subtle);
 	}
 
 	.bc-sep {
-		color: var(--text-sub, #94a3b8);
+		color: var(--muted);
+		flex-shrink: 0;
 	}
 
 	.header-badges {
@@ -178,25 +183,27 @@
 	}
 
 	.page-header-title {
-		font-family: var(--font-macro, system-ui, sans-serif);
-		font-size: 1.45rem;
-		font-weight: 800;
-		color: var(--text-primary, #0f172a);
-		line-height: 1.25;
+		font-family: var(--font-body);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 32px;
+		letter-spacing: -0.4px;
+		color: var(--on-surface);
 		margin: 0;
-		letter-spacing: -0.01em;
 	}
 
 	.page-header-sub {
-		font-size: 13.5px;
-		color: var(--text-secondary, #475569);
+		font-family: var(--font-body);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--muted);
 		margin: 0;
-		line-height: 1.4;
 	}
 
 	@media (max-width: 640px) {
 		.page-header-title {
-			font-size: 1.25rem;
+			font-size: 20px;
+			line-height: 28px;
 		}
 	}
 

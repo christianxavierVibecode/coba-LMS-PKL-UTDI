@@ -42,11 +42,11 @@
 
 <style>
 	.filter-panel {
-		background: #ffffff;
-		border: 1px solid var(--border-hard);
-		border-radius: var(--radius-lg);
-		padding: 14px 16px;
-		box-shadow: var(--shadow-sm);
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 12px 16px;
+		box-shadow: none;
 	}
 
 	.filter-grid {
@@ -90,6 +90,9 @@
 	}
 
 	@media (max-width: 640px) {
+		.filter-panel {
+			padding: 12px;
+		}
 		.filter-grid {
 			grid-template-columns: 1fr;
 		}

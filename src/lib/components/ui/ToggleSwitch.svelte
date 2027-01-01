@@ -68,41 +68,45 @@
 	}
 
 	.toggle-track {
-		width: 44px;
-		height: 24px;
+		width: 36px;
+		height: 20px;
 		border-radius: 9999px;
-		background: #cbd5e1;
+		background: var(--border-hover);
 		border: none;
 		cursor: pointer;
 		position: relative;
 		padding: 2px;
-		transition: background 200ms ease;
+		transition: background-color var(--motion-state);
 		flex-shrink: 0;
 		outline: none;
-		margin-top: 2px;
+		margin-top: 1px;
 	}
 
 	.toggle-track:hover:not(:disabled) {
-		background: #94a3b8;
+		background: #A1A1AA;
 	}
 
 	.toggle-track--checked {
-		background: #059669 !important;
+		background: var(--primary) !important;
+	}
+
+	.toggle-track:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
 	}
 
 	.toggle-thumb {
-		width: 20px;
-		height: 20px;
+		width: 16px;
+		height: 16px;
 		border-radius: 50%;
-		background: #ffffff;
+		background: #FFFFFF;
 		display: block;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-		transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+		transition: transform var(--motion-state);
 		transform: translateX(0);
 	}
 
 	.toggle-thumb--checked {
-		transform: translateX(20px);
+		transform: translateX(16px);
 	}
 
 	.toggle-info {
@@ -112,25 +116,30 @@
 	}
 
 	.toggle-label {
-		font-family: var(--font-macro);
+		font-family: var(--font-body);
 		font-size: 13px;
-		font-weight: 700;
-		color: var(--text-primary);
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--on-surface);
 	}
 
 	.toggle-status {
-		font-family: var(--font-mono);
-		font-size: 11px;
-		font-weight: 700;
-		color: var(--text-muted);
+		font-family: var(--font-body);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 16px;
+		color: var(--muted);
 	}
 
 	.toggle-status--on {
-		color: #059669;
+		color: var(--emerald-text);
 	}
 
 	.toggle-desc {
+		font-family: var(--font-body);
 		font-size: 12px;
-		color: var(--text-muted);
+		line-height: 16px;
+		color: var(--muted);
+		margin: 0;
 	}
 </style>

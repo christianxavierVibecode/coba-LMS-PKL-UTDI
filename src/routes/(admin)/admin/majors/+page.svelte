@@ -57,7 +57,7 @@
 	breadcrumbs={[{ label: 'Admin', href: '/admin/tracks' }, { label: 'Jurusan' }]}
 >
 	{#snippet actions()}
-		<button type="button" class="btn-primary-gradient" onclick={openCreate}>+ Jurusan Baru</button>
+		<button type="button" class="btn-primary" onclick={openCreate}>Tambah jurusan</button>
 	{/snippet}
 </PageHeaderCard>
 
@@ -66,7 +66,7 @@
 		<CustomSelect
 			options={schoolOptions}
 			value={filterSchool}
-			placeholder="Semua Sekolah"
+			placeholder="Semua sekolah"
 			searchable={false}
 			onchange={(v) => {
 				filterSchool = v;
@@ -85,7 +85,7 @@
 				<tr>
 					<th>Sekolah</th>
 					<th>Kode</th>
-					<th>Nama Jurusan</th>
+					<th>Nama jurusan</th>
 					<th>Status</th>
 					<th>Aksi</th>
 				</tr>
@@ -109,7 +109,7 @@
 	</div>
 {/if}
 
-<FormDrawer bind:open={drawerOpen} title={editId ? 'Edit Jurusan' : 'Jurusan Baru'} size="sm">
+<FormDrawer bind:open={drawerOpen} title={editId ? 'Edit jurusan' : 'Tambah jurusan'} size="sm">
 	<form
 		method="POST"
 		action={editId ? '?/update' : '?/create'}
@@ -139,10 +139,10 @@
 				placeholder="Pilih sekolah"
 			/>
 		{/if}
-		<TextInput name="kode" label="Kode Jurusan" required bind:value={kode} placeholder="TKJ" />
-		<TextInput name="nama" label="Nama Jurusan" required bind:value={nama} />
-		<ToggleSwitch name="isActive" label="Status Aktif" bind:checked={isActive} onLabel="Aktif" offLabel="Nonaktif" />
-		<button type="submit" class="btn-primary-gradient">Simpan</button>
+		<TextInput name="kode" label="Kode jurusan" required bind:value={kode} placeholder="TKJ" />
+		<TextInput name="nama" label="Nama jurusan" required bind:value={nama} />
+		<ToggleSwitch name="isActive" label="Status aktif" bind:checked={isActive} onLabel="Aktif" offLabel="Nonaktif" />
+		<button type="submit" class="btn-primary">Simpan</button>
 	</form>
 </FormDrawer>
 

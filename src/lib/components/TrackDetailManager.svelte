@@ -43,6 +43,11 @@
 		description: '',
 		parentId: ''
 	});
+	let materialDrawer = $state({
+		open: false,
+		subPhaseId: '',
+		title: ''
+	});
 
 	let confirmState = $state<{
 		open: boolean;
@@ -111,6 +116,10 @@
 		};
 	}
 
+	function openMaterialDrawer(subPhaseId: string) {
+		materialDrawer = { open: true, subPhaseId, title: '' };
+	}
+
 	function askDelete(action: string, title: string, message: string, payload: Record<string, string>) {
 		confirmState = { open: true, action, title, message, payload };
 	}
@@ -136,11 +145,11 @@
 		<span class="badge badge-neutral">{trackData.majorName ?? 'Semua Jurusan'}</span>
 	{/snippet}
 	{#snippet actions()}
-		<button type="button" class="btn-primary-gradient" onclick={openEditTrack}>Edit Track</button>
+		<button type="button" class="btn-primary" onclick={openEditTrack}>Edit track</button>
 		<form method="POST" action="?/togglePublish" use:enhance={enhanceHandler()}>
 			<input type="hidden" name="publish" value={track.isPublished ? 'false' : 'true'} />
 			<button type="submit" class="btn-ghost">
-				{track.isPublished ? 'Jadikan Draft' : 'Publikasikan'}
+				{track.isPublished ? 'Jadikan draft' : 'Publikasikan'}
 			</button>
 		</form>
 		<button
@@ -154,7 +163,7 @@
 					{}
 				)}
 		>
-			Hapus Track
+			Hapus track
 		</button>
 	{/snippet}
 </PageHeaderCard>
@@ -166,7 +175,7 @@
 {#each phases as phase, pIdx (phase.id)}
 	<section class="phase-block">
 		<header class="phase-head">
-			<div>
+			<div class="phase-title">
 				<span class="phase-label">Fase {pIdx + 1}</span>
 				<h2>{phase.title}</h2>
 				{#if phase.description}<p>{phase.description}</p>{/if}
@@ -175,21 +184,25 @@
 				{#if swappedIds(phases, pIdx, -1)}
 					<form method="POST" action="?/reorderPhases" use:enhance={enhanceHandler()}>
 						<input type="hidden" name="ids" value={swappedIds(phases, pIdx, -1)} />
-						<button class="btn-icon" title="Naik" aria-label="Naikkan fase">&#9650;</button>
+						<button class="btn-icon" title="Naikkan fase" aria-label="Naikkan fase">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+						</button>
 					</form>
 				{/if}
 				{#if swappedIds(phases, pIdx, 1)}
 					<form method="POST" action="?/reorderPhases" use:enhance={enhanceHandler()}>
 						<input type="hidden" name="ids" value={swappedIds(phases, pIdx, 1)} />
-						<button class="btn-icon" title="Turun" aria-label="Turunkan fase">&#9660;</button>
+						<button class="btn-icon" title="Turunkan fase" aria-label="Turunkan fase">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+						</button>
 					</form>
 				{/if}
-				<button class="btn-ghost" type="button" onclick={() => openPhaseDrawer('edit', phase)}>Edit</button>
-				<button class="btn-ghost" type="button" onclick={() => openSubDrawer('create', phase.id)}>
-					+ Sub-Fase
+				<button class="btn-ghost btn-sm" type="button" onclick={() => openPhaseDrawer('edit', phase)}>Edit</button>
+				<button class="btn-ghost btn-sm" type="button" onclick={() => openSubDrawer('create', phase.id)}>
+					Tambah sub-fase
 				</button>
 				<button
-					class="btn-ghost danger"
+					class="btn-ghost btn-sm danger"
 					type="button"
 					onclick={() =>
 						askDelete(
@@ -207,7 +220,7 @@
 		{#each phase.subPhases as sub, sIdx (sub.id)}
 			<div class="sub-block">
 				<div class="sub-head">
-					<div>
+					<div class="sub-title">
 						<h3>{sub.title}</h3>
 						{#if sub.description}<p>{sub.description}</p>{/if}
 					</div>
@@ -216,19 +229,26 @@
 							<form method="POST" action="?/reorderSubPhases" use:enhance={enhanceHandler()}>
 								<input type="hidden" name="ids" value={swappedIds(phase.subPhases, sIdx, -1)} />
 								<input type="hidden" name="phaseId" value={phase.id} />
-								<button class="btn-icon" title="Naik" aria-label="Naikkan sub-fase">&#9650;</button>
+								<button class="btn-icon" title="Naikkan sub-fase" aria-label="Naikkan sub-fase">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+								</button>
 							</form>
 						{/if}
 						{#if swappedIds(phase.subPhases, sIdx, 1)}
 							<form method="POST" action="?/reorderSubPhases" use:enhance={enhanceHandler()}>
 								<input type="hidden" name="ids" value={swappedIds(phase.subPhases, sIdx, 1)} />
 								<input type="hidden" name="phaseId" value={phase.id} />
-								<button class="btn-icon" title="Turun" aria-label="Turunkan sub-fase">&#9660;</button>
+								<button class="btn-icon" title="Turunkan sub-fase" aria-label="Turunkan sub-fase">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+								</button>
 							</form>
 						{/if}
-						<button class="btn-ghost" type="button" onclick={() => openSubDrawer('edit', phase.id, sub)}>Edit</button>
+						<button class="btn-ghost btn-sm" type="button" onclick={() => openSubDrawer('edit', phase.id, sub)}>Edit</button>
+						<button class="btn-ghost btn-sm" type="button" onclick={() => openMaterialDrawer(sub.id)}>
+							Tambah materi
+						</button>
 						<button
-							class="btn-ghost danger"
+							class="btn-ghost btn-sm danger"
 							type="button"
 							onclick={() =>
 								askDelete(
@@ -253,19 +273,23 @@
 								<form method="POST" action="?/reorderMaterials" use:enhance={enhanceHandler()}>
 									<input type="hidden" name="ids" value={swappedIds(sub.materials, mIdx, -1)} />
 									<input type="hidden" name="subPhaseId" value={sub.id} />
-									<button class="btn-icon" title="Naik" aria-label="Naikkan materi">&#9650;</button>
+									<button class="btn-icon" title="Naikkan materi" aria-label="Naikkan materi">
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
+									</button>
 								</form>
 							{/if}
 							{#if swappedIds(sub.materials, mIdx, 1)}
 								<form method="POST" action="?/reorderMaterials" use:enhance={enhanceHandler()}>
 									<input type="hidden" name="ids" value={swappedIds(sub.materials, mIdx, 1)} />
 									<input type="hidden" name="subPhaseId" value={sub.id} />
-									<button class="btn-icon" title="Turun" aria-label="Turunkan materi">&#9660;</button>
+									<button class="btn-icon" title="Turunkan materi" aria-label="Turunkan materi">
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+									</button>
 								</form>
 							{/if}
-							<a class="btn-ghost" href="{basePath}/{track.id}/materials/{material.id}">Buka</a>
+							<a class="btn-ghost btn-sm" href="{basePath}/{track.id}/materials/{material.id}">Buka</a>
 							<button
-								class="btn-ghost danger"
+								class="btn-ghost btn-sm danger"
 								type="button"
 								onclick={() =>
 									askDelete(
@@ -281,38 +305,31 @@
 					</div>
 				{/each}
 
-				<form method="POST" action="?/createMaterial" class="inline-add" use:enhance={enhanceHandler()}>
-					<input type="hidden" name="subPhaseId" value={sub.id} />
-					<input type="text" name="title" placeholder="Judul materi baru..." required class="mini-input" />
-					<button type="submit" class="btn-primary-gradient mini-btn">+ Materi</button>
-				</form>
+				{#if sub.materials.length === 0}
+					<p class="sub-empty">Belum ada materi pada sub-fase ini.</p>
+				{/if}
 			</div>
 		{/each}
-
-		<form method="POST" action="?/createSubPhase" class="inline-add" use:enhance={enhanceHandler()}>
-			<input type="hidden" name="phaseId" value={phase.id} />
-			<input type="text" name="title" placeholder="Tambah sub-fase..." required class="mini-input" />
-			<button type="submit" class="btn-primary-gradient mini-btn">+ Sub-Fase</button>
-		</form>
 	</section>
 {/each}
 
-<button type="button" class="btn-primary-gradient add-phase-btn" onclick={() => openPhaseDrawer('create')}>
-	+ Tambah Fase
+<button type="button" class="btn-primary add-phase-btn" onclick={() => openPhaseDrawer('create')}>
+	Tambah fase
 </button>
 
 <FormDrawer
 	bind:open={editOpen}
-	title="Edit Track"
+	title="Edit track"
 	subtitle="Perbarui informasi track pembelajaran"
 >
 	<form
+		id="edit-track-form"
 		method="POST"
 		action="?/updateTrack"
 		class="form-stack"
 		use:enhance={enhanceHandler(() => (editOpen = false))}
 	>
-		<TextInput name="title" label="Judul Track" required bind:value={editTitle} />
+		<TextInput name="title" label="Judul track" required bind:value={editTitle} />
 		<TextArea name="description" label="Deskripsi" bind:value={editDesc} />
 		<CustomSelect
 			name="majorId"
@@ -321,16 +338,20 @@
 			bind:value={editMajorId}
 			placeholder="Semua jurusan"
 		/>
-		<button type="submit" class="btn-primary-gradient">Simpan Perubahan</button>
 	</form>
+	{#snippet footer()}
+		<button type="button" class="btn-ghost" onclick={() => (editOpen = false)}>Batal</button>
+		<button type="submit" form="edit-track-form" class="btn-primary">Simpan perubahan</button>
+	{/snippet}
 </FormDrawer>
 
 <FormDrawer
 	bind:open={phaseDrawer.open}
-	title={phaseDrawer.mode === 'edit' ? 'Edit Fase' : 'Tambah Fase'}
+	title={phaseDrawer.mode === 'edit' ? 'Edit fase' : 'Tambah fase'}
 	size="sm"
 >
 	<form
+		id="phase-form"
 		method="POST"
 		action={phaseDrawer.mode === 'edit' ? '?/updatePhase' : '?/createPhase'}
 		class="form-stack"
@@ -339,18 +360,22 @@
 		{#if phaseDrawer.mode === 'edit'}
 			<input type="hidden" name="phaseId" value={phaseDrawer.id} />
 		{/if}
-		<TextInput name="title" label="Judul Fase" required bind:value={phaseDrawer.title} />
+		<TextInput name="title" label="Judul fase" required bind:value={phaseDrawer.title} />
 		<TextArea name="description" label="Deskripsi" bind:value={phaseDrawer.description} />
-		<button type="submit" class="btn-primary-gradient">Simpan</button>
 	</form>
+	{#snippet footer()}
+		<button type="button" class="btn-ghost" onclick={() => (phaseDrawer.open = false)}>Batal</button>
+		<button type="submit" form="phase-form" class="btn-primary">Simpan</button>
+	{/snippet}
 </FormDrawer>
 
 <FormDrawer
 	bind:open={subDrawer.open}
-	title={subDrawer.mode === 'edit' ? 'Edit Sub-Fase' : 'Tambah Sub-Fase'}
+	title={subDrawer.mode === 'edit' ? 'Edit sub-fase' : 'Tambah sub-fase'}
 	size="sm"
 >
 	<form
+		id="sub-form"
 		method="POST"
 		action={subDrawer.mode === 'edit' ? '?/updateSubPhase' : '?/createSubPhase'}
 		class="form-stack"
@@ -360,10 +385,35 @@
 		{#if subDrawer.mode === 'edit'}
 			<input type="hidden" name="subPhaseId" value={subDrawer.id} />
 		{/if}
-		<TextInput name="title" label="Judul Sub-Fase" required bind:value={subDrawer.title} />
+		<TextInput name="title" label="Judul sub-fase" required bind:value={subDrawer.title} />
 		<TextArea name="description" label="Deskripsi" bind:value={subDrawer.description} />
-		<button type="submit" class="btn-primary-gradient">Simpan</button>
 	</form>
+	{#snippet footer()}
+		<button type="button" class="btn-ghost" onclick={() => (subDrawer.open = false)}>Batal</button>
+		<button type="submit" form="sub-form" class="btn-primary">Simpan</button>
+	{/snippet}
+</FormDrawer>
+
+<FormDrawer
+	bind:open={materialDrawer.open}
+	title="Tambah materi"
+	subtitle="Materi baru akan ditambahkan ke sub-fase terpilih"
+	size="sm"
+>
+	<form
+		id="material-create-form"
+		method="POST"
+		action="?/createMaterial"
+		class="form-stack"
+		use:enhance={enhanceHandler(() => (materialDrawer.open = false))}
+	>
+		<input type="hidden" name="subPhaseId" value={materialDrawer.subPhaseId} />
+		<TextInput name="title" label="Judul materi" required bind:value={materialDrawer.title} />
+	</form>
+	{#snippet footer()}
+		<button type="button" class="btn-ghost" onclick={() => (materialDrawer.open = false)}>Batal</button>
+		<button type="submit" form="material-create-form" class="btn-primary">Tambah materi</button>
+	{/snippet}
 </FormDrawer>
 
 <form
@@ -383,30 +433,32 @@
 	open={confirmState.open}
 	title={confirmState.title}
 	message={confirmState.message}
-	confirmText="Ya, Hapus"
+	confirmText="Hapus"
 	oncancel={() => (confirmState = { ...confirmState, open: false })}
 	onconfirm={submitConfirm}
 />
 
 <style>
 	.empty-box {
-		background: #ffffff;
-		border: 1px dashed #cbd5e1;
-		border-radius: 12px;
-		padding: 24px;
+		background: var(--surface);
+		border: 1px dashed var(--border-hover);
+		border-radius: 8px;
+		padding: 32px 24px;
 		text-align: center;
+		font-family: var(--font-body);
 		font-size: 13px;
-		color: #64748b;
+		line-height: 18px;
+		color: var(--muted);
 	}
 
 	.phase-block {
-		background: #ffffff;
-		border: 1px solid #e2e8f0;
-		border-radius: 14px;
-		padding: 14px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 16px;
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 16px;
 	}
 
 	.phase-head,
@@ -414,35 +466,50 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
-		gap: 10px;
+		gap: 12px;
 		flex-wrap: wrap;
 	}
 
+	.phase-title,
+	.sub-title {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
 	.phase-label {
-		font-family: var(--font-mono, monospace);
-		font-size: 10px;
+		font-family: var(--font-body);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.4px;
 		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: #4338ca;
+		color: var(--muted);
 	}
 
 	.phase-head h2 {
-		font-family: var(--font-macro, sans-serif);
-		font-size: 15.5px;
-		color: #0f172a;
+		font-family: var(--font-body);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 24px;
+		letter-spacing: -0.2px;
+		color: var(--on-surface);
+		margin: 0;
 	}
 
 	.phase-head p,
 	.sub-head p {
-		font-size: 12px;
-		color: #64748b;
-		margin-top: 2px;
+		font-family: var(--font-body);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--muted);
+		margin: 0;
 	}
 
 	.row-actions {
 		display: flex;
 		align-items: center;
-		gap: 5px;
+		gap: 6px;
 		flex-wrap: wrap;
 	}
 
@@ -451,37 +518,51 @@
 	}
 
 	.btn-icon {
-		border: 1px solid #e2e8f0;
-		background: #ffffff;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid var(--border);
+		background: var(--surface);
 		border-radius: 6px;
 		width: 28px;
 		height: 28px;
-		font-size: 10px;
-		color: #475569;
+		color: var(--on-surface-subtle);
 		cursor: pointer;
+		transition: background-color var(--motion-state), border-color var(--motion-state), color var(--motion-state);
 	}
 
 	.btn-icon:hover {
-		background: #f1f5f9;
+		background: var(--surface-sidebar);
+		border-color: var(--border-hover);
+		color: var(--on-surface);
+	}
+
+	.btn-sm {
+		height: 28px;
+		padding: 0 8px;
+		font-size: 12px;
 	}
 
 	.btn-ghost.danger {
-		color: #b91c1c;
-		border-color: #fecaca;
+		color: var(--rose-text);
+		border-color: var(--rose-border);
 	}
 
 	.sub-block {
-		border-left: 3px solid #c7d2fe;
-		padding-left: 10px;
+		border-left: 2px solid var(--border);
+		padding-left: 14px;
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: 10px;
 	}
 
 	.sub-head h3 {
-		font-family: var(--font-macro, sans-serif);
-		font-size: 13.5px;
-		color: #1e293b;
+		font-family: var(--font-body);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+		color: var(--on-surface);
+		margin: 0;
 	}
 
 	.material-row {
@@ -490,55 +571,36 @@
 		align-items: center;
 		gap: 8px;
 		flex-wrap: wrap;
-		background: #f8fafc;
-		border: 1px solid #e2e8f0;
-		border-radius: 8px;
-		padding: 7px 10px;
+		background: var(--surface-sidebar);
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		padding: 8px 10px;
 	}
 
 	.material-title {
-		font-size: 12.5px;
-		font-weight: 600;
-		color: #0f172a;
+		font-family: var(--font-body);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--on-surface);
 		text-decoration: none;
 	}
 
 	.material-title:hover {
-		color: #4338ca;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
-	.inline-add {
-		display: flex;
-		gap: 6px;
-	}
-
-	.mini-input {
-		flex: 1;
-		min-width: 0;
-		padding: 7px 10px;
-		border: 1px solid #cbd5e1;
-		border-radius: 8px;
-		font-size: 12.5px;
-	}
-
-	.mini-btn {
-		border: none;
-		border-radius: 8px;
-		padding: 0 12px;
+	.sub-empty {
+		font-family: var(--font-body);
 		font-size: 12px;
-		font-weight: 700;
-		cursor: pointer;
-		white-space: nowrap;
+		line-height: 16px;
+		color: var(--muted);
+		margin: 0;
 	}
 
 	.add-phase-btn {
 		align-self: flex-start;
-		border: none;
-		border-radius: 9px;
-		padding: 9px 14px;
-		font-size: 12.5px;
-		font-weight: 700;
-		cursor: pointer;
 	}
 
 	.form-stack {

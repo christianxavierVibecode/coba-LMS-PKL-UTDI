@@ -45,34 +45,37 @@
 <div class="shell">
 	<aside class="sidebar">
 		<a href="/" class="brand">
-			<span class="brand-mark">NLC</span>
+			<span class="brand-mark" aria-hidden="true">N</span>
 			<span class="brand-text">
 				<strong>Nesaga Learning</strong>
 				<small>Platform PKL</small>
 			</span>
 		</a>
 
-		<nav class="nav" aria-label="Navigasi utama">
-			{#each navItems as item}
-				<a href={item.href} class="nav-item" class:active={isActive(item.href)}>
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d={item.icon} />
-					</svg>
-					<span>{item.label}</span>
-				</a>
-			{/each}
-		</nav>
+		<div class="nav-group">
+			<span class="nav-label">Menu</span>
+			<nav class="nav" aria-label="Navigasi utama">
+				{#each navItems as item}
+					<a href={item.href} class="nav-item" class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d={item.icon} />
+						</svg>
+						<span>{item.label}</span>
+					</a>
+				{/each}
+			</nav>
+		</div>
 
 		<div class="sidebar-footer">
 			<div class="user-card">
-				<div class="avatar">{user.nama.slice(0, 1).toUpperCase()}</div>
+				<div class="avatar" aria-hidden="true">{user.nama.slice(0, 1).toUpperCase()}</div>
 				<div class="user-meta">
 					<strong>{user.nama}</strong>
-					<span>{roleLabel[user.role] ?? user.role}</span>
+					<span class="role-label">{roleLabel[user.role] ?? user.role}</span>
 				</div>
 			</div>
 			<button type="button" class="logout-btn" onclick={() => (confirmLogout = true)}>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
 				</svg>
 				Keluar
@@ -82,10 +85,12 @@
 
 	<div class="main-wrap">
 		<header class="mobile-topbar">
-			<a href="/" class="brand-mark">NLC</a>
-			<span class="mobile-title">Nesaga Learning</span>
+			<div class="mobile-brand">
+				<span class="brand-mark brand-mark--sm" aria-hidden="true">N</span>
+				<span class="mobile-title">Nesaga Learning</span>
+			</div>
 			<button type="button" class="mobile-logout" onclick={() => (confirmLogout = true)} aria-label="Keluar">
-				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
 				</svg>
 			</button>
@@ -97,8 +102,8 @@
 
 		<nav class="bottom-nav" aria-label="Navigasi bawah">
 			{#each navItems as item}
-				<a href={item.href} class="bottom-item" class:active={isActive(item.href)}>
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<a href={item.href} class="bottom-item" class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 						<path d={item.icon} />
 					</svg>
 					<span>{item.label}</span>
@@ -112,12 +117,12 @@
 	bind:open={confirmLogout}
 	title="Keluar dari portal?"
 	message="Sesi Anda akan diakhiri dan Anda perlu masuk kembali untuk mengakses portal."
-	confirmText="Ya, Keluar"
+	confirmText="Keluar"
+	oncancel={() => (confirmLogout = false)}
 	onconfirm={() => {
 		const form = document.getElementById('logout-form') as HTMLFormElement | null;
 		form?.requestSubmit();
 	}}
-	oncancel={() => (confirmLogout = false)}
 >
 	{#snippet children()}
 		<form method="POST" action="/logout" id="logout-form"></form>
@@ -128,21 +133,22 @@
 	.shell {
 		display: flex;
 		min-height: 100vh;
-		background: var(--bg-base, #f8fafc);
+		background: var(--surface);
 	}
 
 	.sidebar {
-		width: 248px;
+		width: 240px;
 		flex-shrink: 0;
-		background: #ffffff;
-		border-right: 1px solid #e2e8f0;
-		padding: 18px 14px;
+		background: var(--surface-sidebar);
+		border-right: 1px solid var(--border);
+		padding: 16px 12px;
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		gap: 24px;
 		position: sticky;
 		top: 0;
 		height: 100vh;
+		box-sizing: border-box;
 	}
 
 	.brand {
@@ -151,46 +157,70 @@
 		gap: 10px;
 		text-decoration: none;
 		color: inherit;
-		padding: 4px 6px;
+		padding: 4px 6px 0;
 	}
 
 	.brand-mark {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 38px;
-		height: 38px;
-		border-radius: 10px;
-		background: linear-gradient(135deg, #4f46e5, #06b6d4);
-		color: white;
-		font-family: var(--font-macro, sans-serif);
-		font-weight: 800;
-		font-size: 12px;
-		letter-spacing: 0.04em;
+		width: 28px;
+		height: 28px;
+		border-radius: 6px;
+		background: var(--primary);
+		color: var(--on-primary);
+		font-family: var(--font-body);
+		font-weight: 600;
+		font-size: 13px;
 		flex-shrink: 0;
+	}
+
+	.brand-mark--sm {
+		width: 24px;
+		height: 24px;
+		font-size: 12px;
 	}
 
 	.brand-text {
 		display: flex;
 		flex-direction: column;
-		line-height: 1.15;
+		line-height: 1.2;
+		gap: 1px;
 	}
 
 	.brand-text strong {
-		font-family: var(--font-macro, sans-serif);
+		font-family: var(--font-body);
 		font-size: 13px;
-		color: #0f172a;
+		font-weight: 600;
+		color: var(--on-surface);
 	}
 
 	.brand-text small {
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.nav-group {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		flex: 1;
+	}
+
+	.nav-label {
+		font-family: var(--font-body);
 		font-size: 11px;
-		color: #64748b;
+		font-weight: 600;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+		color: var(--muted);
+		padding: 0 8px;
 	}
 
 	.nav {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		gap: 2px;
 		flex: 1;
 	}
 
@@ -198,51 +228,56 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		padding: 9px 10px;
-		border-radius: 9px;
-		color: #475569;
+		padding: 8px 10px;
+		border-radius: 6px;
+		color: var(--on-surface-subtle);
 		text-decoration: none;
+		font-family: var(--font-body);
 		font-size: 13px;
-		font-weight: 600;
-		transition: background 140ms ease, color 140ms ease;
+		font-weight: 500;
+		line-height: 18px;
+		transition: background-color var(--motion-state), color var(--motion-state);
 	}
 
 	.nav-item:hover {
-		background: #f1f5f9;
-		color: #0f172a;
+		background: var(--surface-subtle);
+		color: var(--on-surface);
 	}
 
 	.nav-item.active {
-		background: #eef2ff;
-		color: #4338ca;
+		background: var(--surface-subtle);
+		color: var(--on-surface);
+		font-weight: 600;
 	}
 
 	.sidebar-footer {
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
-		border-top: 1px solid #e2e8f0;
+		gap: 8px;
+		border-top: 1px solid var(--border);
 		padding-top: 12px;
 	}
 
 	.user-card {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: 8px;
 		min-width: 0;
+		padding: 0 2px;
 	}
 
 	.avatar {
-		width: 34px;
-		height: 34px;
-		border-radius: 50%;
-		background: #e0e7ff;
-		color: #3730a3;
+		width: 28px;
+		height: 28px;
+		border-radius: 6px;
+		background: var(--surface-subtle);
+		color: var(--on-surface);
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-weight: 800;
-		font-size: 13px;
+		font-family: var(--font-body);
+		font-weight: 600;
+		font-size: 12px;
 		flex-shrink: 0;
 	}
 
@@ -250,20 +285,27 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
+		gap: 1px;
 		line-height: 1.25;
 	}
 
 	.user-meta strong {
-		font-size: 12.5px;
-		color: #0f172a;
+		font-family: var(--font-body);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--on-surface);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
-	.user-meta span {
+	.role-label {
+		font-family: var(--font-body);
 		font-size: 11px;
-		color: #64748b;
+		font-weight: 600;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+		color: var(--muted);
 	}
 
 	.logout-btn,
@@ -271,21 +313,25 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 7px;
-		border: 1px solid #e2e8f0;
-		background: #ffffff;
-		color: #b91c1c;
+		gap: 6px;
+		border: 1px solid var(--border);
+		background: var(--surface);
+		color: var(--on-surface-subtle);
+		font-family: var(--font-body);
 		font-size: 12px;
-		font-weight: 700;
-		padding: 8px 10px;
-		border-radius: 8px;
+		font-weight: 500;
+		line-height: 16px;
+		padding: 7px 10px;
+		border-radius: 6px;
 		cursor: pointer;
+		transition: background-color var(--motion-state), border-color var(--motion-state), color var(--motion-state);
 	}
 
 	.logout-btn:hover,
 	.mobile-logout:hover {
-		background: #fef2f2;
-		border-color: #fecaca;
+		background: var(--surface-subtle);
+		border-color: var(--border-hover);
+		color: var(--on-surface);
 	}
 
 	.main-wrap {
@@ -293,13 +339,14 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
+		background: var(--surface);
 	}
 
 	.content {
 		width: 100%;
-		max-width: 1220px;
+		max-width: 1200px;
 		margin: 0 auto;
-		padding: 20px 22px 32px;
+		padding: 24px 32px 48px;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
@@ -321,23 +368,33 @@
 			align-items: center;
 			justify-content: space-between;
 			gap: 10px;
-			background: #ffffff;
-			border-bottom: 1px solid #e2e8f0;
-			padding: 10px 14px;
+			background: var(--surface);
+			border-bottom: 1px solid var(--border);
+			padding: 10px 16px;
 			position: sticky;
 			top: 0;
 			z-index: 40;
 		}
 
+		.mobile-brand {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
 		.mobile-title {
-			font-family: var(--font-macro, sans-serif);
-			font-weight: 700;
+			font-family: var(--font-body);
+			font-weight: 600;
 			font-size: 13px;
-			color: #0f172a;
+			color: var(--on-surface);
+		}
+
+		.mobile-logout {
+			padding: 7px;
 		}
 
 		.content {
-			padding: 14px 12px 96px;
+			padding: 16px 16px calc(100px + env(safe-area-inset-bottom, 0px));
 		}
 
 		.bottom-nav {
@@ -346,8 +403,8 @@
 			left: 0;
 			right: 0;
 			bottom: 0;
-			background: #ffffff;
-			border-top: 1px solid #e2e8f0;
+			background: var(--surface);
+			border-top: 1px solid var(--border);
 			padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
 			z-index: 50;
 			justify-content: space-around;
@@ -359,18 +416,21 @@
 			flex-direction: column;
 			align-items: center;
 			gap: 3px;
-			padding: 5px 10px;
-			border-radius: 8px;
-			color: #64748b;
+			padding: 6px 10px;
+			border-radius: 6px;
+			color: var(--muted);
 			text-decoration: none;
-			font-size: 10.5px;
-			font-weight: 600;
+			font-family: var(--font-body);
+			font-size: 11px;
+			font-weight: 500;
 			min-width: 60px;
+			transition: color var(--motion-state), background-color var(--motion-state);
 		}
 
 		.bottom-item.active {
-			color: #4338ca;
-			background: #eef2ff;
+			color: var(--on-surface);
+			background: var(--surface-subtle);
+			font-weight: 600;
 		}
 	}
 </style>

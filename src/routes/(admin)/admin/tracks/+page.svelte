@@ -62,8 +62,8 @@
 	breadcrumbs={[{ label: 'Admin', href: '/admin/tracks' }, { label: 'Track Belajar' }]}
 >
 	{#snippet actions()}
-		<button type="button" class="btn-primary-gradient" onclick={() => (drawerOpen = true)}>
-			+ Track Baru
+		<button type="button" class="btn-primary" onclick={() => (drawerOpen = true)}>
+			Tambah track
 		</button>
 	{/snippet}
 </PageHeaderCard>
@@ -82,7 +82,7 @@
 		<CustomSelect
 			options={schoolOptions}
 			value={schoolFilter}
-			placeholder="Semua Sekolah"
+			placeholder="Semua sekolah"
 			searchable={false}
 			onchange={(v) => {
 				schoolFilter = v;
@@ -92,16 +92,16 @@
 		<CustomSelect
 			options={filterMajorOptions}
 			value={majorFilter}
-			placeholder="Semua Jurusan"
+			placeholder="Semua jurusan"
 			searchable={false}
 			onchange={(v) => (majorFilter = v)}
 		/>
 		<select class="field-input" bind:value={statusFilter} aria-label="Status">
-			<option value="all">Semua Status</option>
+			<option value="all">Semua status</option>
 			<option value="published">Dipublikasikan</option>
 			<option value="draft">Draft</option>
 		</select>
-		<button type="button" class="btn-primary-gradient" onclick={() => applyFilters()}>Terapkan</button>
+		<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>
 
@@ -109,7 +109,7 @@
 	<EmptyState
 		title="Belum ada track"
 		description="Buat track pertama untuk mulai menyusun fase dan materi pembelajaran."
-		actionText="Buat Track"
+		actionText="Tambah track"
 		onAction={() => (drawerOpen = true)}
 	/>
 {:else}
@@ -123,7 +123,7 @@
 					<span class="badge badge-neutral">{track.schoolName ?? '-'}</span>
 				</div>
 				<a href="/admin/tracks/{track.id}" class="track-link">{track.title}</a>
-				<p class="track-meta">{track.majorName ?? 'Semua Jurusan'}</p>
+				<p class="track-meta">{track.majorName ?? 'Semua jurusan'}</p>
 				{#if track.description}
 					<p class="track-desc">{track.description}</p>
 				{/if}
@@ -142,7 +142,7 @@
 						<input type="hidden" name="trackId" value={track.id} />
 						<input type="hidden" name="publish" value={track.isPublished ? 'false' : 'true'} />
 						<button type="submit" class="btn-ghost">
-							{track.isPublished ? 'Jadikan Draft' : 'Publikasikan'}
+							{track.isPublished ? 'Jadikan draft' : 'Publikasikan'}
 						</button>
 					</form>
 					<button
@@ -173,7 +173,7 @@
 	/>
 {/if}
 
-<FormDrawer bind:open={drawerOpen} title="Track Baru" subtitle="Buat track pembelajaran baru">
+<FormDrawer bind:open={drawerOpen} title="Tambah track" subtitle="Buat track pembelajaran baru">
 	<form
 		method="POST"
 		action="?/create"
@@ -215,10 +215,10 @@
 			bind:value={createMajorId}
 			placeholder="Semua jurusan"
 		/>
-		<TextInput name="title" label="Judul Track" required bind:value={createTitle} />
+		<TextInput name="title" label="Judul track" required bind:value={createTitle} />
 		<TextArea name="description" label="Deskripsi" bind:value={createDesc} />
-		<button type="submit" class="btn-primary-gradient" disabled={creating}>
-			{creating ? 'Menyimpan...' : 'Simpan Track'}
+		<button type="submit" class="btn-primary" disabled={creating}>
+			{creating ? 'Menyimpan...' : 'Simpan track'}
 		</button>
 	</form>
 </FormDrawer>
@@ -227,7 +227,7 @@
 	open={!!deleteTarget}
 	title="Hapus track?"
 	message={`Track "${deleteTarget?.title ?? ''}" beserta seluruh fase, sub-fase, dan materinya akan dihapus permanen.`}
-	confirmText="Ya, Hapus"
+	confirmText="Hapus"
 	oncancel={() => (deleteTarget = null)}
 	onconfirm={() => {
 		deleteForm?.requestSubmit();

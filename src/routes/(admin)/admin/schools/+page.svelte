@@ -41,7 +41,7 @@
 >
 	{#snippet actions()}
 		{#if data.isPlatformAdmin}
-			<button type="button" class="btn-primary-gradient" onclick={openCreate}>+ Sekolah Baru</button>
+			<button type="button" class="btn-primary" onclick={openCreate}>Tambah sekolah</button>
 		{/if}
 	{/snippet}
 </PageHeaderCard>
@@ -53,7 +53,7 @@
 		<table class="data-table">
 			<thead>
 				<tr>
-					<th>Nama Sekolah</th>
+					<th>Nama sekolah</th>
 					<th>NPSN</th>
 					<th>Kota</th>
 					<th>Aksi</th>
@@ -77,7 +77,7 @@
 
 <FormDrawer
 	bind:open={drawerOpen}
-	title={editId ? 'Edit Sekolah' : 'Sekolah Baru'}
+	title={editId ? 'Edit sekolah' : 'Tambah sekolah'}
 	size="sm"
 >
 	<form
@@ -96,10 +96,10 @@
 			}}
 	>
 		{#if editId}<input type="hidden" name="id" value={editId} />{/if}
-		<TextInput name="nama" label="Nama Sekolah" required bind:value={nama} />
+		<TextInput name="nama" label="Nama sekolah" required bind:value={nama} />
 		<TextInput name="npsn" label="NPSN (opsional)" bind:value={npsn} />
 		<TextInput name="kota" label="Kota (opsional)" bind:value={kota} />
-		<button type="submit" class="btn-primary-gradient">Simpan</button>
+		<button type="submit" class="btn-primary">Simpan</button>
 	</form>
 </FormDrawer>
 

@@ -41,10 +41,9 @@
 	.top-nav-loader__bar {
 		height: 100%;
 		width: 45%;
-		background: linear-gradient(90deg, #4338ca 0%, #4f46e5 50%, #06b6d4 100%);
+		background: var(--primary);
 		position: absolute;
 		border-radius: 9999px;
-		box-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
 		animation: top-bar-scan 0.9s infinite ease-in-out;
 	}
 

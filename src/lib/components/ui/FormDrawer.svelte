@@ -57,9 +57,8 @@
 			aria-modal="true"
 			aria-labelledby="drawer-title"
 		>
-			<div class="drawer-handle-bar" aria-hidden="true"></div>
 			<div class="form-drawer__header">
-				<div>
+				<div class="drawer-heading">
 					<h3 id="drawer-title" class="drawer-title">{title}</h3>
 					{#if subtitle}
 						<p class="drawer-subtitle">{subtitle}</p>
@@ -69,9 +68,12 @@
 					type="button"
 					onclick={handleOverlayClick}
 					class="btn-close-drawer"
-					title="Tutup Modal"
+					aria-label="Tutup panel"
 				>
-					&times;
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<line x1="18" y1="6" x2="6" y2="18" />
+						<line x1="6" y1="6" x2="18" y2="18" />
+					</svg>
 				</button>
 			</div>
 
@@ -94,92 +96,101 @@
 	.drawer-overlay {
 		position: fixed;
 		inset: 0;
-		background: rgba(15, 23, 42, 0.45);
-		backdrop-filter: blur(4px);
+		background: rgba(24, 24, 27, 0.2);
 		z-index: 999;
 		display: flex;
 		justify-content: flex-end;
-		animation: fadeIn 200ms ease;
+		animation: fadeIn 100ms ease-out;
 		overscroll-behavior: contain;
 	}
 
 	.form-drawer {
 		width: 100%;
-		max-width: 580px;
+		max-width: 560px;
 		height: 100vh;
-		background: #ffffff;
-		box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+		min-height: 100vh;
+		background: var(--surface);
+		border-left: 1px solid var(--border);
 		display: flex;
 		flex-direction: column;
-		animation: slideInRight 250ms cubic-bezier(0.16, 1, 0.3, 1);
+		animation: slideInRight 180ms cubic-bezier(0.2, 0, 0, 1);
 		position: relative;
+		box-sizing: border-box;
 	}
 
 	.form-drawer--sm { max-width: 440px; }
-	.form-drawer--md { max-width: 580px; }
-	.form-drawer--lg { max-width: 780px; }
+	.form-drawer--md { max-width: 560px; }
+	.form-drawer--lg { max-width: 760px; }
 	.form-drawer--xl { max-width: 960px; }
-	.form-drawer--full { max-width: 100vw; }
-
-	.drawer-handle-bar {
-		display: none;
-	}
+	.form-drawer--full { max-width: 100vw; border-left: none; }
 
 	@keyframes fadeIn {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
+		from { opacity: 0; }
+		to { opacity: 1; }
 	}
 
 	@keyframes slideInRight {
-		from {
-			transform: translateX(100%);
-		}
-		to {
-			transform: translateX(0);
-		}
+		from { transform: translateX(100%); }
+		to { transform: translateX(0); }
 	}
 
 	.form-drawer__header {
-		padding: 20px 24px;
-		border-bottom: 1px solid var(--border-subtle);
+		padding: 16px 24px;
+		border-bottom: 1px solid var(--border);
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
-		background: var(--bg-inset);
+		gap: 16px;
+		background: var(--surface);
+		position: sticky;
+		top: 0;
+		z-index: 2;
+	}
+
+	.drawer-heading {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
 	}
 
 	.drawer-title {
-		font-family: var(--font-macro);
-		font-size: 1.15rem;
-		font-weight: 800;
-		color: var(--text-primary);
+		font-family: var(--font-body);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 24px;
+		letter-spacing: -0.2px;
+		color: var(--on-surface);
+		margin: 0;
 	}
 
 	.drawer-subtitle {
-		font-size: 0.8rem;
-		color: var(--text-muted);
-		margin-top: 2px;
+		font-family: var(--font-body);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--muted);
+		margin: 0;
 	}
 
 	.btn-close-drawer {
-		font-size: 24px;
-		line-height: 1;
-		color: var(--text-muted);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		flex-shrink: 0;
+		color: var(--muted);
 		background: transparent;
-		border: none;
+		border: 1px solid transparent;
+		border-radius: 6px;
 		cursor: pointer;
-		padding: 4px 8px;
-		border-radius: var(--radius-sm);
-		transition: all 150ms ease;
+		transition: background-color var(--motion-state), color var(--motion-state), border-color var(--motion-state);
 	}
 
 	.btn-close-drawer:hover {
-		color: var(--text-primary);
-		background: var(--border-subtle);
+		color: var(--on-surface);
+		background: var(--surface-subtle);
+		border-color: var(--border);
 	}
 
 	.form-drawer__body {
@@ -190,52 +201,33 @@
 	}
 
 	.form-drawer__footer {
+		position: sticky;
+		bottom: 0;
 		padding: 16px 24px;
-		border-top: 1px solid var(--border-subtle);
-		background: #ffffff;
+		border-top: 1px solid var(--border);
+		background: var(--surface);
 		display: flex;
 		align-items: center;
-		gap: 12px;
+		justify-content: flex-end;
+		gap: 8px;
+		z-index: 2;
 	}
 
 	@media (max-width: 640px) {
-		.drawer-overlay {
-			align-items: flex-end;
-			justify-content: center;
-		}
-
 		.form-drawer {
 			max-width: 100%;
-			height: auto;
-			max-height: 88vh;
-			border-radius: 20px 20px 0 0;
-			animation: slideInUp 250ms cubic-bezier(0.16, 1, 0.3, 1);
-		}
-
-		@keyframes slideInUp {
-			from {
-				transform: translateY(100%);
-			}
-			to {
-				transform: translateY(0);
-			}
-		}
-
-		.drawer-handle-bar {
-			display: block;
-			width: 38px;
-			height: 4.5px;
-			background: #cbd5e1;
-			border-radius: 9999px;
-			margin: 10px auto 4px;
 		}
 
 		.form-drawer__header {
-			padding: 14px 20px;
+			padding: 14px 16px;
 		}
 
 		.form-drawer__body {
-			padding: 16px 20px 24px;
+			padding: 16px;
+		}
+
+		.form-drawer__footer {
+			padding: 12px 16px;
 		}
 	}
 </style>

@@ -101,16 +101,19 @@
 </script>
 
 <PageHeaderCard
-	title={isNew ? 'Materi Baru' : material?.title || 'Edit Materi'}
+	title={isNew ? 'Materi baru' : material?.title || 'Edit materi'}
 	subtitle={'Sub-fase: ' + subPhase.title}
 	breadcrumbs={[
 		{ label: 'Track Belajar', href: basePath },
 		{ label: trackTitle, href: `${basePath}/${trackId}` },
-		{ label: isNew ? 'Materi Baru' : 'Edit Materi' }
+		{ label: isNew ? 'Materi baru' : 'Edit materi' }
 	]}
 >
 	{#snippet actions()}
-		<a href="{basePath}/{trackId}" class="btn-ghost">&larr; Kembali ke Track</a>
+		<a href="{basePath}/{trackId}" class="btn-ghost">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
+			Kembali ke track
+		</a>
 	{/snippet}
 </PageHeaderCard>
 
@@ -134,37 +137,40 @@
 	<input type="hidden" name="videosJson" value={JSON.stringify(videos)} />
 
 	<div class="field-block">
-		<TextInput name="title" label="Judul Materi" required bind:value={title} />
+		<TextInput name="title" label="Judul materi" required bind:value={title} />
 	</div>
 
 	<div class="field-block">
-		<span class="block-label">Isi Materi</span>
+		<span class="block-label">Isi materi</span>
 		<TiptapEditor bind:value={content} placeholder="Tulis isi materi pembelajaran di sini..." />
 	</div>
 
 	<div class="field-block card-box">
-		<span class="block-label">Lampiran File</span>
-		<div class="attach-list">
-			{#each attachments as att, i}
-				<span class="attach-chip">
-					<a href={att.url} target="_blank" rel="noopener">{att.name}</a>
-					<button type="button" onclick={() => removeAttachment(i)} aria-label="Hapus lampiran">&times;</button>
-				</span>
-			{/each}
-		</div>
+		<span class="block-label">Lampiran file</span>
+		{#if attachments.length > 0}
+			<div class="attach-list">
+				{#each attachments as att, i}
+					<span class="attach-chip">
+						<a href={att.url} target="_blank" rel="noopener">{att.name}</a>
+						<button type="button" onclick={() => removeAttachment(i)} aria-label="Hapus lampiran">&times;</button>
+					</span>
+				{/each}
+			</div>
+		{/if}
 		<label class="btn-ghost upload-label">
 			<input type="file" onchange={handleUpload} disabled={uploading} class="sr-only" />
-			{uploading ? 'Mengunggah...' : '+ Unggah Lampiran'}
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+			{uploading ? 'Mengunggah...' : 'Unggah lampiran'}
 		</label>
 	</div>
 
 	<div class="field-block card-box">
-		<span class="block-label">Rekomendasi Video</span>
+		<span class="block-label">Rekomendasi video</span>
 		{#if videos.length > 0}
 			<div class="attach-list">
 				{#each videos as v}
 					<span class="attach-chip">
-						<a href={v.url} target="_blank" rel="noopener">▶ {v.title}</a>
+						<a href={v.url} target="_blank" rel="noopener">{v.title}</a>
 						<button type="button" onclick={() => removeVideo(v.id)} aria-label="Hapus video">&times;</button>
 					</span>
 				{/each}
@@ -173,14 +179,14 @@
 		<div class="video-row">
 			<input type="text" class="mini-input" placeholder="Judul video" bind:value={videoTitle} />
 			<input type="url" class="mini-input" placeholder="https://youtube.com/watch?v=..." bind:value={videoUrl} />
-			<button type="button" class="btn-ghost" onclick={addVideo}>+ Video</button>
+			<button type="button" class="btn-ghost" onclick={addVideo}>Tambah video</button>
 		</div>
 	</div>
 
 	<div class="form-actions">
 		<a href="{basePath}/{trackId}" class="btn-ghost">Batal</a>
-		<button type="submit" class="btn-primary-gradient" disabled={saving || uploading}>
-			{saving ? 'Menyimpan...' : 'Simpan Materi'}
+		<button type="submit" class="btn-primary" disabled={saving || uploading}>
+			{saving ? 'Menyimpan...' : 'Simpan materi'}
 		</button>
 	</div>
 </form>
@@ -189,7 +195,7 @@
 	.editor-form {
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 16px;
 	}
 
 	.field-block {
@@ -199,19 +205,18 @@
 	}
 
 	.card-box {
-		background: #ffffff;
-		border: 1px solid #e2e8f0;
-		border-radius: 12px;
-		padding: 14px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 16px;
 	}
 
 	.block-label {
-		font-family: var(--font-macro, sans-serif);
-		font-size: 11.5px;
-		font-weight: 700;
-		color: #475569;
-		text-transform: uppercase;
-		letter-spacing: 0.03em;
+		font-family: var(--font-body);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--on-surface);
 	}
 
 	.attach-list {
@@ -224,27 +229,40 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		background: #eef2ff;
+		background: var(--surface-subtle);
+		border: 1px solid var(--border);
 		border-radius: 6px;
 		padding: 4px 8px;
+		font-family: var(--font-body);
 		font-size: 12px;
+		line-height: 16px;
 		max-width: 100%;
 	}
 
 	.attach-chip a {
-		color: #4338ca;
+		color: var(--on-surface);
 		text-decoration: none;
 		word-break: break-word;
-		font-weight: 600;
+		font-weight: 500;
+	}
+
+	.attach-chip a:hover {
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.attach-chip button {
 		border: none;
 		background: transparent;
-		color: #b91c1c;
+		color: var(--muted);
 		font-size: 15px;
 		cursor: pointer;
 		line-height: 1;
+		padding: 0 2px;
+	}
+
+	.attach-chip button:hover {
+		color: var(--rose-text);
 	}
 
 	.upload-label {
@@ -254,17 +272,28 @@
 
 	.video-row {
 		display: flex;
-		gap: 6px;
+		gap: 8px;
 		flex-wrap: wrap;
 	}
 
 	.mini-input {
 		flex: 1;
 		min-width: 160px;
-		padding: 8px 10px;
-		border: 1px solid #cbd5e1;
-		border-radius: 8px;
-		font-size: 12.5px;
+		height: 36px;
+		padding: 0 10px;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		font-family: var(--font-body);
+		font-size: 13px;
+		color: var(--on-surface);
+		background: var(--surface);
+		outline: none;
+		transition: border-color var(--motion-state), box-shadow var(--motion-state);
+	}
+
+	.mini-input:focus {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
 	}
 
 	.form-actions {
@@ -279,5 +308,15 @@
 		height: 1px;
 		overflow: hidden;
 		clip: rect(0, 0, 0, 0);
+	}
+
+	@media (max-width: 640px) {
+		.form-actions {
+			flex-direction: column-reverse;
+		}
+		.form-actions :global(.btn-primary),
+		.form-actions :global(.btn-ghost) {
+			width: 100%;
+		}
 	}
 </style>

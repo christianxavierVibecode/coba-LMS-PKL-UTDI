@@ -41,17 +41,19 @@
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		background: #f8fafc;
+		background: #ffffff;
+		color: #18181b;
+		font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 	}
 
 	.public-topbar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 12px;
-		padding: 12px 22px;
-		background: rgba(255, 255, 255, 0.92);
-		border-bottom: 1px solid #e2e8f0;
+		gap: 16px;
+		padding: 12px 24px;
+		background: rgba(255, 255, 255, 0.94);
+		border-bottom: 1px solid #e4e4e7;
 		position: sticky;
 		top: 0;
 		z-index: 30;
@@ -61,58 +63,62 @@
 	.public-brand {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: 10px;
 		text-decoration: none;
 	}
 
 	.brand-logo {
-		width: 36px;
-		height: 36px;
-		border-radius: 10px;
-		background: linear-gradient(135deg, #4f46e5, #06b6d4);
-		color: white;
-		font-family: var(--font-macro, sans-serif);
-		font-weight: 800;
-		font-size: 11.5px;
+		width: 32px;
+		height: 32px;
+		border-radius: 6px;
+		background: #18181b;
+		color: #ffffff;
+		font-family: 'JetBrains Mono', monospace;
+		font-weight: 600;
+		font-size: 11px;
+		letter-spacing: 0.02em;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 
 	.brand-name {
-		font-family: var(--font-macro, sans-serif);
-		font-weight: 800;
+		font-weight: 600;
 		font-size: 14px;
-		color: #0f172a;
+		letter-spacing: -0.01em;
+		color: #18181b;
 	}
 
 	.public-nav {
 		display: flex;
 		align-items: center;
-		gap: 14px;
+		gap: 20px;
 	}
 
 	.public-nav a {
-		font-size: 12.5px;
-		font-weight: 600;
-		color: #475569;
+		font-size: 13px;
+		font-weight: 500;
+		color: #52525b;
 		text-decoration: none;
+		transition: color 100ms ease-out;
 	}
 
 	.public-nav a:hover {
-		color: #4338ca;
+		color: #18181b;
 	}
 
 	.public-nav .portal-btn {
-		background: #4338ca;
-		color: white;
-		padding: 8px 13px;
-		border-radius: 8px;
+		background: #18181b;
+		color: #ffffff;
+		padding: 7px 14px;
+		border-radius: 6px;
+		font-weight: 500;
+		transition: background-color 100ms ease-out;
 	}
 
 	.public-nav .portal-btn:hover {
-		background: #3730a3;
-		color: white;
+		background: #27272a;
+		color: #ffffff;
 	}
 
 	.public-main {
@@ -120,34 +126,34 @@
 		width: 100%;
 		max-width: 1120px;
 		margin: 0 auto;
-		padding: 22px 18px 40px;
+		padding: 28px 24px 48px;
 		box-sizing: border-box;
 	}
 
 	.public-footer {
-		border-top: 1px solid #e2e8f0;
-		padding: 16px;
+		border-top: 1px solid #e4e4e7;
+		padding: 16px 24px;
 		text-align: center;
-		font-size: 11.5px;
-		color: #64748b;
-		background: #ffffff;
+		font-size: 12px;
+		color: #71717a;
+		background: #fafafa;
 	}
 
 	@media (max-width: 640px) {
 		.public-topbar {
-			padding: 10px 12px;
+			padding: 10px 16px;
 		}
 		.brand-name {
 			display: none;
 		}
 		.public-nav {
-			gap: 10px;
+			gap: 12px;
 		}
 		.public-nav a {
-			font-size: 11.5px;
+			font-size: 12.5px;
 		}
 		.public-main {
-			padding: 14px 12px 28px;
+			padding: 16px 16px 32px;
 		}
 	}
 </style>

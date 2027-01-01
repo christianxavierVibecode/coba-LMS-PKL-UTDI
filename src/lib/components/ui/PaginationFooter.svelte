@@ -17,9 +17,9 @@
 	<div class="pagination-footer-bar">
 		<div class="pagination-info">
 			{#if startItem !== undefined && endItem !== undefined && totalItems !== undefined}
-				<span>Menampilkan <strong class="text-slate-900">{startItem}-{endItem}</strong> dari <strong class="text-slate-900">{totalItems}</strong> data</span>
+				<span>Menampilkan <strong>{startItem}-{endItem}</strong> dari <strong>{totalItems}</strong> data</span>
 			{:else}
-				<span>Halaman <strong class="text-slate-900">{currentPage}</strong> dari <strong class="text-slate-900">{totalPages}</strong></span>
+				<span>Halaman <strong>{currentPage}</strong> dari <strong>{totalPages}</strong></span>
 			{/if}
 		</div>
 
@@ -30,7 +30,7 @@
 				disabled={currentPage <= 1}
 				onclick={() => onPageChange(currentPage - 1)}
 			>
-				&larr; Sebelum
+				Sebelumnya
 			</button>
 
 			<span class="pagination-page-indicator">
@@ -43,7 +43,7 @@
 				disabled={currentPage >= totalPages}
 				onclick={() => onPageChange(currentPage + 1)}
 			>
-				Selanjutnya &rarr;
+				Berikutnya
 			</button>
 		</div>
 	</div>
@@ -51,10 +51,10 @@
 
 <style>
 	.pagination-footer-bar {
-		background: #ffffff;
-		border: 1px solid var(--border-hard, #e2e8f0);
-		border-radius: 14px;
-		padding: 12px 18px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 12px 16px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -65,34 +65,43 @@
 	}
 
 	.pagination-info {
-		font-family: var(--font-body, system-ui, sans-serif);
+		font-family: var(--font-body);
 		font-size: 12px;
-		color: var(--text-secondary, #475569);
+		line-height: 16px;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.pagination-info strong {
+		font-family: var(--font-mono);
+		font-weight: 500;
+		color: var(--on-surface);
 	}
 
 	.pagination-controls {
 		display: flex;
 		align-items: center;
-		gap: 10px;
+		gap: 8px;
 	}
 
 	.btn-pagination-nav {
-		padding: 6px 12px;
-		background: #ffffff;
-		border: 1px solid #cbd5e1;
+		height: 32px;
+		padding: 0 10px;
+		background: var(--surface);
+		border: 1px solid var(--border);
 		border-radius: 6px;
-		font-family: var(--font-macro, system-ui, sans-serif);
+		font-family: var(--font-body);
 		font-size: 12px;
-		font-weight: 700;
-		color: #334155;
+		font-weight: 500;
+		line-height: 16px;
+		color: var(--on-surface);
 		cursor: pointer;
-		transition: all 140ms ease;
+		transition: background-color var(--motion-state), border-color var(--motion-state);
 	}
 
 	.btn-pagination-nav:hover:not(:disabled) {
-		background: #f8fafc;
-		border-color: #94a3b8;
-		color: #0f172a;
+		background: var(--surface-sidebar);
+		border-color: var(--border-hover);
 	}
 
 	.btn-pagination-nav:disabled {
@@ -101,9 +110,11 @@
 	}
 
 	.pagination-page-indicator {
-		font-family: var(--font-mono, monospace);
-		font-size: 11.5px;
-		font-weight: 700;
-		color: #475569;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 16px;
+		color: var(--on-surface-subtle);
+		font-variant-numeric: tabular-nums;
 	}
 </style>

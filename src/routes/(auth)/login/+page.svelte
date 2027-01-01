@@ -6,6 +6,17 @@
 	let email = $state('');
 	let password = $state('');
 	let submitting = $state(false);
+
+	const demoAccounts = [
+		{ role: 'Admin', email: 'admin@nesaga.sch.id', password: 'password123' },
+		{ role: 'Mentor', email: 'mentor@nesaga.sch.id', password: 'password123' },
+		{ role: 'Siswa', email: 'siswa@nesaga.sch.id', password: 'password123' }
+	];
+
+	function fillDemo(acc: { email: string; password: string }) {
+		email = acc.email;
+		password = acc.password;
+	}
 </script>
 
 <svelte:head>
@@ -58,7 +69,23 @@
 				bind:value={password}
 				placeholder="Masukkan password"
 			/>
-			<button type="submit" class="btn-primary-gradient login-btn" disabled={submitting}>
+			<div class="demo-shortcuts" aria-label="Akun demo">
+				<span class="demo-label">Akun Demo</span>
+				<div class="demo-list">
+					{#each demoAccounts as acc}
+						<button
+							type="button"
+							class="demo-card-btn"
+							onclick={() => fillDemo(acc)}
+							disabled={submitting}
+						>
+							<span class="demo-role">{acc.role}</span>
+							<span class="demo-email">{acc.email}</span>
+						</button>
+					{/each}
+				</div>
+			</div>
+			<button type="submit" class="login-btn" disabled={submitting}>
 				{submitting ? 'Memproses...' : 'Masuk'}
 			</button>
 		</form>
@@ -73,43 +100,42 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 20px;
-		background:
-			radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.16), transparent 40%),
-			radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.14), transparent 42%),
-			#f8fafc;
+		padding: 24px;
+		background: #fafafa;
+		color: #18181b;
+		font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 		box-sizing: border-box;
 	}
 
 	.login-card {
 		width: 100%;
-		max-width: 420px;
+		max-width: 400px;
 		background: #ffffff;
-		border: 1px solid #e2e8f0;
-		border-radius: 18px;
-		padding: 26px 24px;
-		box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+		border: 1px solid #e4e4e7;
+		border-radius: 8px;
+		padding: 28px 24px;
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: 20px;
 		box-sizing: border-box;
 	}
 
 	.login-brand {
 		display: flex;
 		align-items: center;
-		gap: 11px;
+		gap: 12px;
 	}
 
 	.nlc-mark {
-		width: 42px;
-		height: 42px;
-		border-radius: 12px;
-		background: linear-gradient(135deg, #4f46e5, #06b6d4);
-		color: white;
-		font-family: var(--font-macro, sans-serif);
-		font-weight: 800;
-		font-size: 13px;
+		width: 38px;
+		height: 38px;
+		border-radius: 6px;
+		background: #18181b;
+		color: #ffffff;
+		font-family: 'JetBrains Mono', monospace;
+		font-weight: 600;
+		font-size: 12px;
+		letter-spacing: 0.02em;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -118,58 +144,136 @@
 
 	.login-brand strong {
 		display: block;
-		font-family: var(--font-macro, sans-serif);
-		font-size: 15px;
-		color: #0f172a;
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: #18181b;
 	}
 
 	.login-brand p {
-		font-size: 11.5px;
-		color: #64748b;
+		font-size: 12px;
+		color: #71717a;
+		margin: 2px 0 0 0;
 	}
 
 	.login-heading h1 {
-		font-family: var(--font-macro, sans-serif);
-		font-size: 22px;
-		color: #0f172a;
+		font-size: 20px;
+		font-weight: 600;
+		color: #18181b;
 		letter-spacing: -0.02em;
+		margin: 0;
 	}
 
 	.login-heading p {
 		font-size: 13px;
-		color: #64748b;
-		margin-top: 3px;
+		color: #52525b;
+		margin: 4px 0 0 0;
+		line-height: 1.5;
+	}
+
+	.alert-error {
+		background: #fff1f2;
+		color: #be123c;
+		border: 1px solid #fecdd3;
+		border-radius: 6px;
+		padding: 10px 12px;
+		font-size: 13px;
+		line-height: 1.45;
 	}
 
 	.login-form {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 14px;
+	}
+
+	.demo-shortcuts {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.demo-label {
+		font-size: 11.5px;
+		font-weight: 500;
+		color: #71717a;
+	}
+
+	.demo-list {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.demo-card-btn {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		width: 100%;
+		padding: 8px 10px;
+		background: #fafafa;
+		border: 1px solid #e4e4e7;
+		border-radius: 6px;
+		cursor: pointer;
+		text-align: left;
+		transition: border-color 100ms ease-out, background-color 100ms ease-out;
+	}
+
+	.demo-card-btn:hover:not(:disabled) {
+		border-color: #d4d4d8;
+		background: #f4f4f5;
+	}
+
+	.demo-card-btn:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	.demo-role {
+		font-size: 12px;
+		font-weight: 600;
+		color: #18181b;
+	}
+
+	.demo-email {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 11.5px;
+		color: #52525b;
 	}
 
 	.login-btn {
 		margin-top: 4px;
-		padding: 11px 16px;
-		border-radius: 10px;
+		padding: 10px 16px;
+		border-radius: 6px;
 		border: none;
+		background: #18181b;
+		color: #ffffff;
 		cursor: pointer;
-		font-weight: 700;
+		font-weight: 500;
 		font-size: 13px;
+		transition: background-color 100ms ease-out;
+	}
+
+	.login-btn:hover:not(:disabled) {
+		background: #27272a;
 	}
 
 	.login-btn:disabled {
-		opacity: 0.65;
-		cursor: wait;
+		opacity: 0.6;
+		cursor: not-allowed;
 	}
 
 	.back-link {
-		font-size: 12px;
-		color: #64748b;
+		font-size: 12.5px;
+		font-weight: 500;
+		color: #71717a;
 		text-decoration: none;
-		text-align: center;
+		align-self: flex-start;
+		transition: color 100ms ease-out;
 	}
 
 	.back-link:hover {
-		color: #4338ca;
+		color: #18181b;
 	}
 </style>

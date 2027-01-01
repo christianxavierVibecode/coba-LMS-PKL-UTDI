@@ -76,77 +76,92 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 8px;
 	}
 
 	.field-label {
-		font-family: var(--font-macro);
+		font-family: var(--font-body);
 		font-size: 13px;
-		font-weight: 700;
-		color: var(--text-primary);
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--on-surface);
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 3px;
+		margin: 0;
 	}
 
 	.req-star {
-		color: var(--red);
+		color: var(--rose-text);
 	}
 
 	.char-count {
 		font-family: var(--font-mono);
-		font-size: 11px;
-		font-weight: 600;
-		color: var(--text-muted);
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 400;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.char-count--max {
-		color: var(--red);
+		color: var(--rose-text);
 	}
 
 	.custom-textarea {
 		width: 100%;
-		padding: 10px 14px;
-		background: var(--bg-inset);
-		border: 1.5px solid var(--border-hard);
-		border-radius: var(--radius-md);
+		padding: 8px 10px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 6px;
 		font-family: var(--font-body);
-		font-size: 13.5px;
-		color: var(--text-primary);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--on-surface);
 		outline: none;
 		resize: vertical;
-		transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-		line-height: 1.55;
+		box-sizing: border-box;
+		transition: border-color var(--motion-state), background-color var(--motion-state), box-shadow var(--motion-state);
 	}
 
 	.custom-textarea::placeholder {
-		color: var(--text-muted);
+		color: var(--muted);
 		font-weight: 400;
 	}
 
 	.custom-textarea:hover:not(:disabled) {
-		border-color: var(--primary-border);
-		background: #ffffff;
+		border-color: var(--border-hover);
 	}
 
 	.custom-textarea:focus {
 		border-color: var(--primary);
-		background: #ffffff;
-		box-shadow: 0 0 0 3px var(--primary-light);
+		background: var(--surface);
+		box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+	}
+
+	.custom-textarea:disabled {
+		background: var(--surface-sidebar);
+		color: var(--muted);
+		cursor: not-allowed;
 	}
 
 	.custom-textarea--error {
-		border-color: var(--red-border);
-		background: var(--red-dim);
+		border-color: var(--rose-border);
+		background: var(--rose-bg);
 	}
 
 	.field-error {
 		font-size: 12px;
-		font-weight: 600;
-		color: var(--red);
+		line-height: 16px;
+		font-weight: 500;
+		color: var(--rose-text);
+		margin: 0;
 	}
 
 	.field-hint {
 		font-size: 12px;
-		color: var(--text-muted);
+		line-height: 16px;
+		color: var(--muted);
+		margin: 0;
 	}
 </style>

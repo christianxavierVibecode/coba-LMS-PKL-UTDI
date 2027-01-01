@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	interface Option {
 		value: string | number;
 		label: string;
@@ -12,7 +12,7 @@
 		required = false,
 		options = [],
 		value = $bindable(null),
-		placeholder = 'Pilih opsi…',
+		placeholder = 'Pilih opsiâ€¦',
 		searchable = true,
 		disabled = false,
 		error = '',
@@ -204,70 +204,80 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		gap: 6px;
 		width: 100%;
 		min-width: 0;
 		box-sizing: border-box;
 	}
 
 	.field-label {
-		font-family: var(--font-macro);
-		font-size: 11.5px;
-		font-weight: 700;
-		color: #475569;
+		font-family: var(--font-body);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--on-surface);
 		display: flex;
 		align-items: center;
-		gap: 4px;
-		line-height: 1.2;
-		text-transform: uppercase;
-		letter-spacing: 0.03em;
-		margin-bottom: 0 !important;
+		gap: 3px;
+		margin: 0;
 		min-width: 0;
 	}
 
 	.req-star {
-		color: var(--red);
+		color: var(--rose-text);
 	}
 
 	.select-trigger {
 		width: 100%;
 		min-width: 0;
+		height: 36px;
 		box-sizing: border-box;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 10px 14px;
-		background: var(--bg-inset);
-		border: 1.5px solid var(--border-hard);
-		border-radius: var(--radius-md);
+		gap: 8px;
+		padding: 0 10px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 6px;
 		font-family: var(--font-body);
-		font-size: 13.5px;
-		color: var(--text-primary);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--on-surface);
 		cursor: pointer;
 		text-align: left;
-		transition: all 180ms ease;
 		outline: none;
-		gap: 8px;
+		transition: border-color var(--motion-state), background-color var(--motion-state), box-shadow var(--motion-state);
 	}
 
 	.select-trigger:hover:not(:disabled) {
-		border-color: var(--primary-border);
-		background: #ffffff;
+		border-color: var(--border-hover);
+	}
+
+	.select-trigger:focus-visible {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+
+	.select-trigger:disabled {
+		background: var(--surface-sidebar);
+		color: var(--muted);
+		cursor: not-allowed;
 	}
 
 	.select-trigger--open {
 		border-color: var(--primary);
-		background: #ffffff;
-		box-shadow: 0 0 0 3px var(--primary-light);
+		background: var(--surface);
+		box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
 	}
 
 	.select-trigger--error {
-		border-color: var(--red-border);
-		background: var(--red-dim);
+		border-color: var(--rose-border);
+		background: var(--rose-bg);
 	}
 
 	.trigger-label {
-		font-weight: 600;
+		font-weight: 400;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -276,42 +286,43 @@
 	}
 
 	.trigger-placeholder {
-		color: var(--text-muted);
-		font-weight: 500;
+		color: var(--muted);
 	}
 
 	.trigger-chevron {
-		color: var(--text-muted);
+		color: var(--muted);
 		display: flex;
 		align-items: center;
-		transition: transform 200ms ease;
+		transition: transform var(--motion-state);
+		flex-shrink: 0;
 	}
 
 	.trigger-chevron--open {
 		transform: rotate(180deg);
-		color: var(--primary);
+		color: var(--on-surface);
 	}
 
 	.field-error {
 		font-size: 12px;
-		font-weight: 600;
-		color: var(--red);
-		margin-top: 2px;
+		line-height: 16px;
+		font-weight: 500;
+		color: var(--rose-text);
+		margin: 0;
 	}
 
 	/* Popover */
 	.dropdown-popover {
 		position: absolute;
-		top: calc(100% + 6px);
+		top: calc(100% + 4px);
 		left: 0;
 		right: 0;
 		z-index: 1000;
-		background: #ffffff;
-		border: 1px solid var(--border-hard);
-		border-radius: var(--radius-md);
-		box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		box-shadow: 0 4px 16px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.04);
 		overflow: hidden;
-		animation: popoverFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
+		animation: popoverEnter 100ms ease-out;
 		max-height: 280px;
 		display: flex;
 		flex-direction: column;
@@ -319,64 +330,59 @@
 
 	.dropdown-popover--up {
 		top: auto;
-		bottom: calc(100% + 6px);
-		box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.16);
-		animation: popoverFadeUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+		bottom: calc(100% + 4px);
 	}
 
-	@keyframes popoverFade {
-		from { opacity: 0; transform: translateY(-6px); }
-		to   { opacity: 1; transform: translateY(0); }
-	}
-
-	@keyframes popoverFadeUp {
-		from { opacity: 0; transform: translateY(6px); }
-		to   { opacity: 1; transform: translateY(0); }
+	@keyframes popoverEnter {
+		from { opacity: 0; }
+		to { opacity: 1; }
 	}
 
 	.search-box {
-		padding: 8px 10px;
-		border-bottom: 1px solid var(--border-hard);
+		padding: 8px;
+		border-bottom: 1px solid var(--border);
 		position: relative;
 		display: flex;
 		align-items: center;
-		background: var(--bg-inset);
+		background: var(--surface);
 	}
 
 	.search-icon {
 		position: absolute;
-		left: 18px;
-		color: var(--text-muted);
+		left: 16px;
+		color: var(--muted);
 	}
 
 	.search-input {
 		width: 100%;
-		padding: 6px 10px 6px 30px;
-		border: 1px solid var(--border-hard);
+		height: 30px;
+		padding: 0 8px 0 28px;
+		border: 1px solid var(--border);
 		border-radius: 6px;
+		font-family: var(--font-body);
 		font-size: 12px;
-		color: var(--text-primary);
+		color: var(--on-surface);
+		background: var(--surface);
 		outline: none;
 	}
 
 	.search-input:focus {
 		border-color: var(--primary);
-		background: #ffffff;
 	}
 
 	.options-list {
 		overflow-y: auto;
-		padding: 6px;
+		padding: 4px;
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 1px;
 	}
 
 	.no-options {
-		padding: 16px;
+		padding: 12px;
 		text-align: center;
-		font-size: 12.5px;
-		color: var(--text-muted);
+		font-size: 12px;
+		color: var(--muted);
 	}
 
 	.option-item {
@@ -384,32 +390,34 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 9px 12px;
-		border-radius: 8px;
+		gap: 8px;
+		padding: 8px;
+		border-radius: 6px;
 		border: none;
 		background: transparent;
-		color: var(--text-primary);
+		color: var(--on-surface);
+		font-family: var(--font-body);
 		font-size: 13px;
+		line-height: 18px;
 		text-align: left;
 		cursor: pointer;
-		transition: background 120ms ease;
+		transition: background-color var(--motion-state);
 	}
 
 	.option-item:hover {
-		background: var(--primary-light);
-		color: var(--primary);
+		background: var(--surface-subtle);
 	}
 
 	.option-item--selected {
-		background: var(--primary-light);
-		color: var(--primary);
-		font-weight: 700;
+		background: var(--surface-subtle);
+		font-weight: 600;
 	}
 
 	.option-text {
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
+		min-width: 0;
 	}
 
 	.option-label {
@@ -420,23 +428,26 @@
 
 	.option-badge {
 		font-family: var(--font-mono);
-		font-size: 10px;
-		font-weight: 700;
-		padding: 1px 6px;
-		border-radius: 4px;
-		background: var(--bg-cell);
-		color: var(--text-muted);
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 16px;
+		padding: 0 6px;
+		border-radius: 9999px;
+		background: var(--surface-subtle);
+		border: 1px solid var(--border);
+		color: var(--on-surface-subtle);
 	}
 
 	.option-desc {
-		font-size: 11.5px;
-		color: var(--text-muted);
-		font-weight: 400;
+		font-size: 12px;
+		line-height: 16px;
+		color: var(--muted);
 	}
 
 	.check-mark {
-		color: var(--primary);
+		color: var(--on-surface);
 		display: flex;
 		align-items: center;
+		flex-shrink: 0;
 	}
 </style>

@@ -36,7 +36,7 @@
 		{#if icon}
 			{@render icon()}
 		{:else}
-			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
 				<circle cx="12" cy="12" r="10" />
 				<line x1="12" y1="8" x2="12" y2="12" />
 				<line x1="12" y1="16" x2="12.01" y2="16" />
@@ -52,11 +52,11 @@
 	{#if actionText}
 		<div class="empty-action-row">
 			{#if actionHref}
-				<a href={actionHref} class="btn-primary-gradient empty-btn">
+				<a href={actionHref} class="btn-primary empty-btn">
 					{actionText}
 				</a>
 			{:else if onAction}
-				<button type="button" onclick={onAction} class="btn-primary-gradient empty-btn">
+				<button type="button" onclick={onAction} class="btn-primary empty-btn">
 					{actionText}
 				</button>
 			{/if}
@@ -67,7 +67,7 @@
 <style>
 	.empty-state {
 		text-align: center;
-		padding: 44px 24px;
+		padding: 48px 24px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -77,35 +77,38 @@
 	}
 
 	.empty-icon-wrap {
-		width: 52px;
-		height: 52px;
-		border-radius: 50%;
+		width: 40px;
+		height: 40px;
+		border-radius: 8px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-bottom: 14px;
+		margin-bottom: 12px;
 		flex-shrink: 0;
+		background: var(--surface-subtle);
+		color: var(--on-surface-subtle);
 	}
 
-	.icon-wrap--green  { background: #ecfdf5; color: #16a34a; }
-	.icon-wrap--indigo { background: #e0e7ff; color: #4f46e5; }
-	.icon-wrap--amber  { background: #fffbeb; color: #d97706; }
-	.icon-wrap--slate  { background: #f1f5f9; color: #64748b; }
+	.icon-wrap--green { background: var(--emerald-bg); color: var(--emerald-text); }
+	.icon-wrap--indigo { background: var(--surface-subtle); color: var(--on-surface); }
+	.icon-wrap--amber { background: var(--amber-bg); color: var(--amber-text); }
+	.icon-wrap--slate { background: var(--surface-subtle); color: var(--on-surface-subtle); }
 
 	.empty-title {
-		font-family: var(--font-macro, system-ui, sans-serif);
-		font-size: 15px;
-		font-weight: 800;
-		color: var(--text-primary, #0f172a);
+		font-family: var(--font-body);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+		color: var(--on-surface);
 		margin: 0 0 4px;
 	}
 
 	.empty-sub {
-		font-family: var(--font-body, system-ui, sans-serif);
-		font-size: 12.5px;
-		color: var(--text-secondary, #475569);
-		max-width: 320px;
-		line-height: 1.5;
+		font-family: var(--font-body);
+		font-size: 13px;
+		line-height: 18px;
+		color: var(--muted);
+		max-width: 340px;
 		margin: 0;
 	}
 
@@ -114,7 +117,8 @@
 	}
 
 	.empty-btn {
-		font-size: 12.5px;
-		padding: 8px 16px;
+		height: 32px;
+		padding: 0 12px;
+		font-size: 12px;
 	}
 </style>

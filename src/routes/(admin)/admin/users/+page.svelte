@@ -99,7 +99,7 @@
 	breadcrumbs={[{ label: 'Admin', href: '/admin/tracks' }, { label: 'Pengguna' }]}
 >
 	{#snippet actions()}
-		<button type="button" class="btn-primary-gradient" onclick={openCreate}>+ Pengguna Baru</button>
+		<button type="button" class="btn-primary" onclick={openCreate}>Tambah pengguna</button>
 	{/snippet}
 </PageHeaderCard>
 
@@ -117,7 +117,7 @@
 		<CustomSelect
 			options={roleOptions}
 			value={roleFilter || null}
-			placeholder="Semua Peran"
+			placeholder="Semua peran"
 			searchable={false}
 			onchange={(v) => (roleFilter = v ? String(v) : '')}
 		/>
@@ -125,12 +125,12 @@
 			<CustomSelect
 				options={schoolOptions}
 				value={schoolFilter}
-				placeholder="Semua Sekolah"
+				placeholder="Semua sekolah"
 				searchable={false}
 				onchange={(v) => (schoolFilter = v)}
 			/>
 		{/if}
-		<button type="button" class="btn-primary-gradient" onclick={() => applyFilters()}>Terapkan</button>
+		<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>
 
@@ -157,7 +157,7 @@
 						<td>{user.email}</td>
 						<td><span class="badge badge-primary">{user.role}</span></td>
 						<td>{user.schoolName ?? '-'}</td>
-						<td>{user.majorName ?? (user.role === 'SISWA' ? 'Semua Jurusan' : '-')}</td>
+						<td>{user.majorName ?? (user.role === 'SISWA' ? 'Semua jurusan' : '-')}</td>
 						<td>
 							<span class="badge" class:badge-live={user.isActive} class:badge-neutral={!user.isActive}>
 								{user.isActive ? 'Aktif' : 'Nonaktif'}
@@ -181,7 +181,7 @@
 
 <FormDrawer
 	bind:open={drawerOpen}
-	title={editId ? 'Edit Pengguna' : 'Pengguna Baru'}
+	title={editId ? 'Edit pengguna' : 'Tambah pengguna'}
 	size="md"
 >
 	<form
@@ -210,7 +210,7 @@
 		{:else}
 			<TextInput name="emailDisplay" label="Email" bind:value={email} disabled />
 		{/if}
-		<TextInput name="nama" label="Nama Lengkap" required bind:value={nama} />
+		<TextInput name="nama" label="Nama lengkap" required bind:value={nama} />
 
 		<div class="two-col">
 			<CustomSelect
@@ -253,7 +253,7 @@
 				/>
 				<CustomSelect
 					name="jenisKelamin"
-					label="Jenis Kelamin (opsional)"
+					label="Jenis kelamin (opsional)"
 					options={genderOptions}
 					bind:value={jenisKelamin}
 					placeholder="Pilih"
@@ -265,18 +265,18 @@
 
 		<TextInput
 			name="password"
-			label={editId ? 'Password Baru (kosongkan jika tidak diubah)' : 'Password'}
+			label={editId ? 'Password baru (kosongkan jika tidak diubah)' : 'Password'}
 			type="password"
 			required={!editId}
 			bind:value={password}
 		/>
 
 		{#if editId}
-			<ToggleSwitch name="isActive" label="Akun Aktif" bind:checked={isActive} onLabel="Aktif" offLabel="Nonaktif" />
+			<ToggleSwitch name="isActive" label="Akun aktif" bind:checked={isActive} onLabel="Aktif" offLabel="Nonaktif" />
 		{/if}
 
-		<button type="submit" class="btn-primary-gradient" disabled={saving}>
-			{saving ? 'Menyimpan...' : 'Simpan Pengguna'}
+		<button type="submit" class="btn-primary" disabled={saving}>
+			{saving ? 'Menyimpan...' : 'Simpan pengguna'}
 		</button>
 	</form>
 </FormDrawer>
@@ -296,11 +296,14 @@
 	}
 
 	.field-hint {
+		font-family: var(--font-body);
 		font-size: 12px;
-		color: #475569;
+		line-height: 16px;
+		color: var(--muted);
 		padding: 9px 10px;
-		background: #f1f5f9;
-		border-radius: 8px;
+		background: var(--surface-sidebar);
+		border: 1px solid var(--border);
+		border-radius: 6px;
 	}
 
 	@media (max-width: 560px) {
