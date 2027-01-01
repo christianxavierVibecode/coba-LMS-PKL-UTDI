@@ -17,6 +17,7 @@
 		<nav class="public-nav">
 			<a href="/">Beranda</a>
 			<a href="/tracks">Track Pembelajaran</a>
+			<a href="/docs/api">Dokumentasi API</a>
 			<a href={dashboardHref} class="portal-btn">{user ? 'Ke Portal' : 'Masuk Portal'}</a>
 		</nav>
 	</header>

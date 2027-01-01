@@ -425,4 +425,5 @@ Verifikasi pada database lokal:
 - Detail track 200; fase/sub-fase/materi 200 dengan rantai induk benar.
 - Draft MENTOR lain 404; draft ADMIN/pemilik 200; `includeDrafts=true` sesuai peran.
 - `/admin/logs` 200; filter `API_LOGIN_FAILED` dan rentang tanggal lama berperilaku benar.
-- `npm run check` 0 error dan `npm run build` lulus. File/API baru lolos ESLint/Prettier; lint full repo masih menampilkan error lama di file yang tidak berubah.
+- Halaman dokumentasi publik `/docs/api` dengan auth, endpoint, visibilitas, error, contoh curl, dan catatan; tautan ditambahkan di navigasi publik dan halaman login.
+- `npm run check` 0 error dan `npm run build` lulus. Halaman dokumentasi dan `CodeBlock` lolos ESLint/Prettier; lint full repo masih menampilkan error lama di file yang tidak berubah.

@@ -71,7 +71,7 @@
 			<div class="demo-shortcuts" aria-label="Akun demo">
 				<span class="demo-label">Akun Demo</span>
 				<div class="demo-list">
-					{#each demoAccounts as acc}
+					{#each demoAccounts as acc (acc.email)}
 						<button
 							type="button"
 							class="demo-card-btn"
@@ -89,7 +89,10 @@
 			</button>
 		</form>
 
-		<a href="/" class="back-link">&larr; Kembali ke beranda</a>
+		<div class="login-links">
+			<a href="/" class="back-link">&larr; Kembali ke beranda</a>
+			<a href="/docs/api" class="back-link docs-link">Dokumentasi API &rarr;</a>
+		</div>
 	</div>
 </div>
 
@@ -281,6 +284,18 @@
 		text-decoration: none;
 		align-self: flex-start;
 		transition: color 100ms ease-out;
+	}
+
+	.login-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.docs-link {
+		color: #18181b;
+		font-weight: 500;
 	}
 
 	.back-link:hover {
