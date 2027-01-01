@@ -1,6 +1,6 @@
 import { db } from '../db';
-import { curriculumTracks, phases, subPhases, materials } from '../db/schema';
-import { and, asc, count, desc, eq, ilike, inArray, sql } from 'drizzle-orm';
+import { curriculumTracks, phases, subPhases, materials, users } from '../db/schema';
+import { and, asc, count, desc, eq, ilike, inArray, or, sql } from 'drizzle-orm';
 import { AuditLogService } from './audit-log.service';
 import type { CreateTrackInput, UpdateTrackInput, MaterialInput } from '$lib/validators';
 
@@ -126,6 +126,122 @@ function buildTree(
 			}))
 		}))
 	};
+}
+
+async function loadTrackWithCreator(trackId: string) {
+	const [row] = await db
+		.select({ track: curriculumTracks, creatorName: users.nama })
+		.from(curriculumTracks)
+		.leftJoin(users, eq(curriculumTracks.createdBy, users.id))
+		.where(eq(curriculumTracks.id, trackId))
+		.limit(1);
+	return row ? { track: row.track, creatorName: row.creatorName ?? null } : null;
+}
+
+async function loadTrackTree(trackId: string) {
+	const phaseRows = await db.select().from(phases).where(eq(phases.trackId, trackId));
+	const subPhaseRows = phaseRows.length
+		? await db
+				.select()
+				.from(subPhases)
+				.where(
+					inArray(
+						subPhases.phaseId,
+						phaseRows.map((p) => p.id)
+					)
+				)
+		: [];
+	const materialRows = subPhaseRows.length
+		? await db
+				.select()
+				.from(materials)
+				.where(
+					inArray(
+						materials.subPhaseId,
+						subPhaseRows.map((s) => s.id)
+					)
+				)
+		: [];
+	const track = await loadTrackWithCreator(trackId);
+	if (!track) return null;
+	return buildTree(track.track, phaseRows, subPhaseRows, materialRows);
+}
+
+function canAccessApiTrack(actor: Actor, track: typeof curriculumTracks.$inferSelect) {
+	return track.isPublished || actor.role === 'ADMIN' || track.createdBy === actor.id;
+}
+
+function toTrackSummary(track: typeof curriculumTracks.$inferSelect, creatorName: string | null) {
+	return {
+		id: track.id,
+		title: track.title,
+		description: track.description,
+		isPublished: track.isPublished,
+		createdAt: track.createdAt.toISOString(),
+		updatedAt: track.updatedAt.toISOString(),
+		createdBy: creatorName ? { id: track.createdBy, nama: creatorName } : null
+	};
+}
+
+function toMaterial(material: typeof materials.$inferSelect) {
+	return {
+		id: material.id,
+		title: material.title,
+		content: material.content,
+		attachments: material.attachments,
+		videoRecommendations: material.videoRecommendations,
+		sortOrder: material.sortOrder,
+		createdAt: material.createdAt.toISOString(),
+		updatedAt: material.updatedAt.toISOString()
+	};
+}
+
+function toTreeDetail(tree: ReturnType<typeof buildTree>, creatorName: string | null) {
+	return {
+		...toTrackSummary(tree.track, creatorName),
+		phases: tree.phases.map((phase) => ({
+			id: phase.id,
+			title: phase.title,
+			description: phase.description,
+			sortOrder: phase.sortOrder,
+			subPhases: phase.subPhases.map((subPhase) => ({
+				id: subPhase.id,
+				title: subPhase.title,
+				description: subPhase.description,
+				sortOrder: subPhase.sortOrder,
+				materials: subPhase.materials.map(toMaterial)
+			}))
+		}))
+	};
+}
+
+function findPhase(tree: ReturnType<typeof buildTree>, phaseId: string) {
+	return tree.phases.find((phase) => phase.id === phaseId);
+}
+
+function findSubPhase(tree: ReturnType<typeof buildTree>, subPhaseId: string) {
+	for (const phase of tree.phases) {
+		const subPhase = phase.subPhases.find((item) => item.id === subPhaseId);
+		if (subPhase) return { phase, subPhase };
+	}
+	return null;
+}
+
+function findMaterial(tree: ReturnType<typeof buildTree>, materialId: string) {
+	for (const phase of tree.phases) {
+		for (const subPhase of phase.subPhases) {
+			const material = subPhase.materials.find((item) => item.id === materialId);
+			if (material) return { phase, subPhase, material };
+		}
+	}
+	return null;
+}
+
+export interface ApiTrackFilters {
+	q?: string;
+	page?: number;
+	pageSize?: number;
+	includeDrafts?: boolean;
 }
 
 export interface ManagementTrackFilters {
@@ -652,6 +768,167 @@ export const TrackService = {
 					.where(eq(idCol, filtered[i]));
 			}
 		});
+	},
+
+	async listTracksForApi(actor: Actor, filters: ApiTrackFilters = {}) {
+		const page = Math.max(1, filters.page ?? 1);
+		const pageSize = Math.min(100, Math.max(1, filters.pageSize ?? 20));
+		const conditions: any[] = [];
+
+		if (!filters.includeDrafts) {
+			conditions.push(eq(curriculumTracks.isPublished, true));
+		} else {
+			const ownerCondition =
+				actor.role === 'ADMIN' ? sql`true` : eq(curriculumTracks.createdBy, actor.id);
+
+			conditions.push(
+				or(
+					eq(curriculumTracks.isPublished, true),
+					and(eq(curriculumTracks.isPublished, false), ownerCondition)
+				)
+			);
+		}
+
+		if (filters.q) conditions.push(ilike(curriculumTracks.title, `%${filters.q}%`));
+
+		const where = and(...conditions);
+		const [rows, [totalRow]] = await Promise.all([
+			db
+				.select({ track: curriculumTracks, creatorName: users.nama })
+				.from(curriculumTracks)
+				.leftJoin(users, eq(curriculumTracks.createdBy, users.id))
+				.where(where)
+				.orderBy(desc(curriculumTracks.updatedAt))
+				.limit(pageSize)
+				.offset((page - 1) * pageSize),
+			db.select({ value: count() }).from(curriculumTracks).where(where)
+		]);
+
+		const total = Number(totalRow?.value ?? 0);
+		return {
+			items: rows.map((row) => toTrackSummary(row.track, row.creatorName ?? null)),
+			total,
+			page,
+			pageSize,
+			totalPages: Math.ceil(total / pageSize)
+		};
+	},
+
+	async getTrackForApi(trackId: string, actor: Actor) {
+		const loaded = await loadTrackWithCreator(trackId);
+		if (!loaded || !canAccessApiTrack(actor, loaded.track)) return null;
+
+		const tree = await loadTrackTree(trackId);
+		if (!tree) return null;
+		return toTreeDetail(tree, loaded.creatorName);
+	},
+
+	async getPhaseForApi(phaseId: string, actor: Actor) {
+		const [phase] = await db.select().from(phases).where(eq(phases.id, phaseId)).limit(1);
+		if (!phase) return null;
+
+		const loaded = await loadTrackWithCreator(phase.trackId);
+		if (!loaded || !canAccessApiTrack(actor, loaded.track)) return null;
+
+		const tree = await loadTrackTree(phase.trackId);
+		const phaseNode = tree ? findPhase(tree, phaseId) : null;
+		if (!phaseNode) return null;
+
+		return {
+			track: toTrackSummary(loaded.track, loaded.creatorName),
+			phase: {
+				id: phaseNode.id,
+				title: phaseNode.title,
+				description: phaseNode.description,
+				sortOrder: phaseNode.sortOrder
+			},
+			subPhases: phaseNode.subPhases.map((subPhase) => ({
+				id: subPhase.id,
+				title: subPhase.title,
+				description: subPhase.description,
+				sortOrder: subPhase.sortOrder,
+				materials: subPhase.materials.map(toMaterial)
+			}))
+		};
+	},
+
+	async getSubPhaseForApi(subPhaseId: string, actor: Actor) {
+		const [subPhase] = await db
+			.select()
+			.from(subPhases)
+			.where(eq(subPhases.id, subPhaseId))
+			.limit(1);
+		if (!subPhase) return null;
+
+		const [phase] = await db.select().from(phases).where(eq(phases.id, subPhase.phaseId)).limit(1);
+		if (!phase) return null;
+
+		const loaded = await loadTrackWithCreator(phase.trackId);
+		if (!loaded || !canAccessApiTrack(actor, loaded.track)) return null;
+
+		const tree = await loadTrackTree(phase.trackId);
+		const found = tree ? findSubPhase(tree, subPhaseId) : null;
+		if (!found) return null;
+
+		return {
+			track: toTrackSummary(loaded.track, loaded.creatorName),
+			phase: {
+				id: phase.id,
+				title: phase.title,
+				description: phase.description,
+				sortOrder: phase.sortOrder
+			},
+			subPhase: {
+				id: found.subPhase.id,
+				title: found.subPhase.title,
+				description: found.subPhase.description,
+				sortOrder: found.subPhase.sortOrder
+			},
+			materials: found.subPhase.materials.map(toMaterial)
+		};
+	},
+
+	async getMaterialForApi(materialId: string, actor: Actor) {
+		const [material] = await db
+			.select()
+			.from(materials)
+			.where(eq(materials.id, materialId))
+			.limit(1);
+		if (!material) return null;
+
+		const [subPhase] = await db
+			.select()
+			.from(subPhases)
+			.where(eq(subPhases.id, material.subPhaseId))
+			.limit(1);
+		if (!subPhase) return null;
+
+		const [phase] = await db.select().from(phases).where(eq(phases.id, subPhase.phaseId)).limit(1);
+		if (!phase) return null;
+
+		const loaded = await loadTrackWithCreator(phase.trackId);
+		if (!loaded || !canAccessApiTrack(actor, loaded.track)) return null;
+
+		const tree = await loadTrackTree(phase.trackId);
+		const found = tree ? findMaterial(tree, materialId) : null;
+		if (!found) return null;
+
+		return {
+			track: toTrackSummary(loaded.track, loaded.creatorName),
+			phase: {
+				id: phase.id,
+				title: phase.title,
+				description: phase.description,
+				sortOrder: phase.sortOrder
+			},
+			subPhase: {
+				id: found.subPhase.id,
+				title: found.subPhase.title,
+				description: found.subPhase.description,
+				sortOrder: found.subPhase.sortOrder
+			},
+			material: toMaterial(found.material)
+		};
 	}
 };
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import PageHeaderCard from '$lib/components/ui/PageHeaderCard.svelte';
 	import FilterBar from '$lib/components/ui/FilterBar.svelte';
 	import FormDrawer from '$lib/components/ui/FormDrawer.svelte';
@@ -10,6 +10,8 @@
 	let searchQuery = $state(data.filters.q);
 	let actionFilter = $state(data.filters.action);
 	let entityFilter = $state(data.filters.entity);
+	let fromDate = $state(data.filters.from);
+	let toDate = $state(data.filters.to);
 
 	let detail = $state<any | null>(null);
 	let detailOpen = $state(false);
@@ -30,7 +32,16 @@
 		{ value: 'TRACK_UNPUBLISH', label: 'TRACK_UNPUBLISH' },
 		{ value: 'TRACK_DELETE', label: 'TRACK_DELETE' },
 		{ value: 'PHASE_CREATE', label: 'PHASE_CREATE' },
-		{ value: 'MATERIAL_CREATE', label: 'MATERIAL_CREATE' }
+		{ value: 'PHASE_UPDATE', label: 'PHASE_UPDATE' },
+		{ value: 'PHASE_DELETE', label: 'PHASE_DELETE' },
+		{ value: 'SUB_PHASE_CREATE', label: 'SUB_PHASE_CREATE' },
+		{ value: 'SUB_PHASE_UPDATE', label: 'SUB_PHASE_UPDATE' },
+		{ value: 'SUB_PHASE_DELETE', label: 'SUB_PHASE_DELETE' },
+		{ value: 'MATERIAL_CREATE', label: 'MATERIAL_CREATE' },
+		{ value: 'MATERIAL_UPDATE', label: 'MATERIAL_UPDATE' },
+		{ value: 'MATERIAL_DELETE', label: 'MATERIAL_DELETE' },
+		{ value: 'API_LOGIN', label: 'API_LOGIN' },
+		{ value: 'API_LOGIN_FAILED', label: 'API_LOGIN_FAILED' }
 	];
 
 	function applyFilters(page = 1) {
@@ -38,6 +49,8 @@
 		if (searchQuery.trim()) params.set('q', searchQuery.trim());
 		if (actionFilter) params.set('action', actionFilter);
 		if (entityFilter) params.set('entity', entityFilter);
+		if (fromDate) params.set('from', fromDate);
+		if (toDate) params.set('to', toDate);
 		if (page > 1) params.set('page', String(page));
 		goto(`/admin/logs?${params.toString()}`, { keepFocus: true });
 	}
@@ -74,10 +87,15 @@
 	{/snippet}
 	{#snippet filters()}
 		<select class="field-input" bind:value={actionFilter} onchange={() => applyFilters()}>
-			{#each actionOptions as option}
+			{#each actionOptions as option (option.value)}
 				<option value={option.value}>{option.label || option.value}</option>
 			{/each}
 		</select>
+		<div class="date-filters">
+			<input class="field-input" type="date" bind:value={fromDate} aria-label="Dari tanggal" />
+			<span aria-hidden="true">s.d.</span>
+			<input class="field-input" type="date" bind:value={toDate} aria-label="Sampai tanggal" />
+		</div>
 		<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>
@@ -167,6 +185,17 @@
 </FormDrawer>
 
 <style>
+	.date-filters {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+
+	.date-filters .field-input {
+		width: 150px;
+	}
+
 	.sub-text {
 		font-size: 11px;
 		color: var(--muted);

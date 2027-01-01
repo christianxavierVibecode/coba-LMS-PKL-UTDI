@@ -1,5 +1,5 @@
 import { db } from '../db';
-import { and, asc, count, desc, eq, ilike, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gte, ilike, lt, or, type SQL } from 'drizzle-orm';
 import { auditLogs } from '../db/schema';
 
 export interface AuditEntry {
@@ -42,19 +42,22 @@ export const AuditLogService = {
 	) {
 		const page = Math.max(1, filters.page ?? 1);
 		const pageSize = Math.min(100, Math.max(1, filters.pageSize ?? 20));
-		const conditions: any[] = [];
+		const conditions: SQL[] = [];
 		if (filters.action) conditions.push(eq(auditLogs.action, filters.action));
 		if (filters.targetEntity) conditions.push(eq(auditLogs.targetEntity, filters.targetEntity));
 		if (filters.search) {
-			conditions.push(
-				or(
-					ilike(auditLogs.actorNameSnapshot, `%${filters.search}%`),
-					ilike(auditLogs.actorEmailSnapshot, `%${filters.search}%`)
-				)
+			const searchCondition = or(
+				ilike(auditLogs.actorNameSnapshot, `%${filters.search}%`),
+				ilike(auditLogs.actorEmailSnapshot, `%${filters.search}%`)
 			);
+			if (searchCondition) conditions.push(searchCondition);
 		}
-		if (filters.from) conditions.push(sql`${auditLogs.createdAt} >= ${new Date(filters.from)}`);
-		if (filters.to) conditions.push(sql`${auditLogs.createdAt} < ${new Date(filters.to)}`);
+		if (filters.from) conditions.push(gte(auditLogs.createdAt, new Date(filters.from)));
+		if (filters.to) {
+			const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(filters.to);
+			const endDate = new Date(isDateOnly ? `${filters.to}T23:59:59.999Z` : filters.to);
+			conditions.push(lt(auditLogs.createdAt, endDate));
+		}
 
 		const where = conditions.length ? and(...conditions) : undefined;
 		const [rows, [totalRow]] = await Promise.all([

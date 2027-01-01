@@ -1,6 +1,6 @@
 # Plan 2 — REST API Track, Sub-Fase, dan Materi dengan JWT
 
-Status: Draft untuk review. Belum ada kode aplikasi yang diubah.
+Status: Dijalankan 2027-01-01. API read JWT, auth service, dan log sistem sudah diimplementasi.
 Tanggal: 2027-01-01
 Dasar: keputusan meeting, `CONTEXT.md`, `DESIGN.md`, schema Drizzle, `TrackService`, auth, dan pola route SvelteKit.
 Ketergantungan: Plan 1 menuntut track global dan peran ADMIN/MENTOR. Jika API dikerjakan sebelum Plan 1, jangan memakai filter sekolah/jurusan dan asumsikan track global.
@@ -408,3 +408,21 @@ Mengubah:
 - **Konten HTML:** jangan asumsikan konsumen aman; dokumentasikan sanitasi/CSP.
 - **Ketergantungan Plan 1:** jika track masih punya sekolah/jurusan, API harus tetap mengabaikan filter tersebut dan tidak menghadirkan field global yang belum ada.
 - **Batas ukuran:** materi/attachment besar dapat membuat response besar; tetapkan batas dan strategi paging/URL unduh bila perlu.
+
+## 13. Implementasi dan verifikasi
+
+Selesai:
+
+- `AuthService`, JWT HS256, middleware, dan endpoint `/auth/login`, `/auth/me`, `/tracks`, `/tracks/:trackId`, `/phases/:phaseId`, `/sub-phases/:subPhaseId`, `/materials/:materialId`.
+- Aturan draft: publik + milik MENTOR/ADMIN; draft milik MENTOR lain 404; `includeDrafts` sesuai peran.
+- Audit `API_LOGIN`/`API_LOGIN_FAILED` dengan snapshot pelaku dan IP; tanpa password/token.
+- Fitur log `/admin/logs` dengan filter aksi, entitas, teks, dan rentang tanggal; log read-only.
+- Migration `drizzle/migrations/0001_audit_log_actor_snapshots.sql` untuk kolom snapshot pelaku. Database lokal sudah penerapan migration tersebut; untuk database baru, jalankan migrasi tersebut sebelum membuka `/admin/logs`.
+
+Verifikasi pada database lokal:
+
+- Login valid 200; tanpa token 401 `MISSING_TOKEN`; token rusak/expired/audience salah 401.
+- Detail track 200; fase/sub-fase/materi 200 dengan rantai induk benar.
+- Draft MENTOR lain 404; draft ADMIN/pemilik 200; `includeDrafts=true` sesuai peran.
+- `/admin/logs` 200; filter `API_LOGIN_FAILED` dan rentang tanggal lama berperilaku benar.
+- `npm run check` 0 error dan `npm run build` lulus. File/API baru lolos ESLint/Prettier; lint full repo masih menampilkan error lama di file yang tidak berubah.

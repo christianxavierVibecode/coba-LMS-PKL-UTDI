@@ -2,9 +2,9 @@ import type { RequestEvent } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import { lucia, isMobileUserAgent, SESSION_DURATION_SEC } from './lucia';
 import { db } from '../db';
-import { users, sessions } from '../db/schema';
+import { sessions } from '../db/schema';
 import { eq } from 'drizzle-orm';
-import bcrypt from 'bcryptjs';
+import { AuthService } from '../services/auth.service';
 import { AuditLogService } from '../services/audit-log.service';
 import type { Cookie } from 'lucia';
 
@@ -103,37 +103,23 @@ export const AuthGatekeeper = {
 		userAgent: string | null
 	): Promise<{ user: AuthUser; cookie: Cookie }> {
 		const email = emailInput.trim().toLowerCase();
-		const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+		const result = await AuthService.authenticate(email, passwordInput);
 
-		if (!user || !user.passwordHash) {
+		if (!result.user) {
+			const inactive = result.reason === 'inactive';
 			await AuditLogService.logAction({
 				action: 'LOGIN_FAILED',
 				targetEntity: 'user',
-				metadata: { email }
+				metadata: { email, reason: inactive ? 'inactive' : 'invalid_credentials' }
 			});
-			throw new Error('Email atau password salah');
+			throw new Error(
+				inactive
+					? 'Akun Anda telah dinonaktifkan. Hubungi administrator.'
+					: 'Email atau password salah'
+			);
 		}
 
-		if (!user.isActive) {
-			await AuditLogService.logAction({
-				action: 'LOGIN_FAILED',
-				targetEntity: 'user',
-				targetId: user.id,
-				metadata: { email, reason: 'inactive' }
-			});
-			throw new Error('Akun Anda telah dinonaktifkan. Hubungi administrator.');
-		}
-
-		const validPassword = await bcrypt.compare(passwordInput, user.passwordHash);
-		if (!validPassword) {
-			await AuditLogService.logAction({
-				action: 'LOGIN_FAILED',
-				targetEntity: 'user',
-				targetId: user.id,
-				metadata: { email }
-			});
-			throw new Error('Email atau password salah');
-		}
+		const user = result.user;
 
 		await AuditLogService.logAction({
 			actorId: user.id,
