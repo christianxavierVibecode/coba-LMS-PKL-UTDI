@@ -17,18 +17,26 @@
 	let pathname = $derived($page.url.pathname);
 
 	let navItems = $derived.by(() => {
+		const profileIcon = 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
 		if (user.role === 'ADMIN') {
 			return [
 				{ href: '/admin/tracks', label: 'Track Belajar', icon: 'M4 6h16M4 12h16M4 18h10' },
 				{ href: '/admin/schools', label: 'Sekolah', icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' },
 				{ href: '/admin/majors', label: 'Jurusan', icon: 'M12 3L2 8l10 5 10-5-10-5zM6 10v6l6 3 6-3v-6' },
-				{ href: '/admin/users', label: 'Pengguna', icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87' }
+				{ href: '/admin/users', label: 'Pengguna', icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87' },
+				{ href: '/admin/profile', label: 'Profil Saya', icon: profileIcon }
 			];
 		}
 		if (user.role === 'MENTOR') {
-			return [{ href: '/mentor/tracks', label: 'Track Belajar', icon: 'M4 6h16M4 12h16M4 18h10' }];
+			return [
+				{ href: '/mentor/tracks', label: 'Track Belajar', icon: 'M4 6h16M4 12h16M4 18h10' },
+				{ href: '/mentor/profile', label: 'Profil Saya', icon: profileIcon }
+			];
 		}
-		return [{ href: '/siswa/tracks', label: 'Track Pembelajaran', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12H6.5A2.5 2.5 0 0 0 4 19.5z' }];
+		return [
+			{ href: '/siswa/tracks', label: 'Track Pembelajaran', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12H6.5A2.5 2.5 0 0 0 4 19.5z' },
+			{ href: '/siswa/profile', label: 'Profil Saya', icon: profileIcon }
+		];
 	});
 
 	const roleLabel: Record<string, string> = {
