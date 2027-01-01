@@ -8,7 +8,9 @@ import { phaseSchema, updateTrackSchema, materialSchema } from '$lib/validators'
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const actor = requireRole(locals, ['ADMIN']);
 	const trackData = await TrackService.getTrackForManagement(actor, params.id);
-	const majors = await MajorService.listBySchool(trackData.track.schoolId, false);
+	const majors = trackData.track.schoolId
+		? await MajorService.listBySchool(trackData.track.schoolId, false)
+		: [];
 	return { trackData, majors };
 };
 

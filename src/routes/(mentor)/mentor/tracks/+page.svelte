@@ -15,7 +15,7 @@
 	let { data } = $props();
 	let searchQuery = $state(data.filters.q);
 	let majorFilter = $state<string | number | null>(data.filters.majorId || null);
-	let statusFilter = $state(data.filters.status);
+	let statusFilter = $state<string | number | null>(data.filters.status || 'all');
 
 	let drawerOpen = $state(false);
 	let createMajorId = $state<string | number | null>(null);
@@ -27,12 +27,17 @@
 	let deleteForm = $state<HTMLFormElement | null>(null);
 
 	let majorOptions = $derived(data.majors.map((m) => ({ value: m.id, label: m.nama })));
+	const statusOptions = [
+		{ value: 'all', label: 'Semua Status' },
+		{ value: 'published', label: 'Dipublikasikan' },
+		{ value: 'draft', label: 'Draft' }
+	];
 
 	function applyFilters(page = 1) {
 		const params = new URLSearchParams();
 		if (searchQuery.trim()) params.set('q', searchQuery.trim());
 		if (majorFilter) params.set('majorId', String(majorFilter));
-		if (statusFilter && statusFilter !== 'all') params.set('status', statusFilter);
+		if (statusFilter && statusFilter !== 'all') params.set('status', String(statusFilter));
 		if (page > 1) params.set('page', String(page));
 		goto(`/mentor/tracks?${params.toString()}`, { keepFocus: true });
 	}
@@ -72,11 +77,13 @@
 			searchable={false}
 			onchange={(v) => (majorFilter = v)}
 		/>
-		<select class="field-input" bind:value={statusFilter} aria-label="Status">
-			<option value="all">Semua Status</option>
-			<option value="published">Dipublikasikan</option>
-			<option value="draft">Draft</option>
-		</select>
+		<CustomSelect
+			options={statusOptions}
+			value={statusFilter}
+			placeholder="Semua Status"
+			searchable={false}
+			onchange={(v) => (statusFilter = v ?? 'all')}
+		/>
 		<button type="button" class="btn-primary-gradient" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>

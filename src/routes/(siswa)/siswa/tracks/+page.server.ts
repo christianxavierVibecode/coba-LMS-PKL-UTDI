@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	}
 
 	const list = await TrackService.listPublishedTracks({
-		schoolId: profile.schoolId,
+		schoolId: profile.schoolId ?? undefined,
 		majorScope: { majorId: profile.majorId },
 		search: q || undefined,
 		page,

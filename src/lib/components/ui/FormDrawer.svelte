@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { fade, fly } from 'svelte/transition';
 
 	let {
 		open = $bindable(false),
@@ -24,7 +25,7 @@
 		onclose();
 	}
 
-	// Lock body scroll when drawer is open to prevent page scrolling through overlay
+	// Lock body scroll and close on Escape when drawer is open
 	$effect(() => {
 		if (open) {
 			const scrollY = window.scrollY;
@@ -32,7 +33,17 @@
 			document.body.style.position = 'fixed';
 			document.body.style.top = `-${scrollY}px`;
 			document.body.style.width = '100%';
+
+			function handleKeydown(e: KeyboardEvent) {
+				if (e.key === 'Escape') {
+					handleOverlayClick();
+				}
+			}
+
+			window.addEventListener('keydown', handleKeydown);
+
 			return () => {
+				window.removeEventListener('keydown', handleKeydown);
 				document.body.style.overflow = '';
 				document.body.style.position = '';
 				document.body.style.top = '';
@@ -46,12 +57,14 @@
 {#if open}
 	<div
 		class="drawer-overlay"
+		transition:fade={{ duration: 150 }}
 		onclick={handleOverlayClick}
 		onwheel={(e) => e.stopPropagation()}
 		role="presentation"
 	>
 		<aside
 			class="form-drawer form-drawer--{size}"
+			transition:fly={{ x: 400, duration: 200, opacity: 1 }}
 			onclick={(e) => e.stopPropagation()}
 			role="dialog"
 			aria-modal="true"

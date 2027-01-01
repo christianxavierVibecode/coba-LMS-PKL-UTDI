@@ -16,7 +16,7 @@
 	let searchQuery = $state(data.filters.q);
 	let schoolFilter = $state<string | number | null>(data.filters.schoolId || null);
 	let majorFilter = $state<string | number | null>(data.filters.majorId || null);
-	let statusFilter = $state(data.filters.status);
+	let statusFilter = $state<string | number | null>(data.filters.status || 'all');
 
 	let drawerOpen = $state(false);
 	let createSchoolId = $state<string | number | null>(null);
@@ -37,16 +37,21 @@
 	);
 	let createMajorOptions = $derived(
 		data.majors
-			.filter((m) => String(m.schoolId) === String(createSchoolId))
+			.filter((m) => m.isActive && String(m.schoolId) === String(createSchoolId))
 			.map((m) => ({ value: m.id, label: m.nama }))
 	);
+	const statusOptions = [
+		{ value: 'all', label: 'Semua status' },
+		{ value: 'published', label: 'Dipublikasikan' },
+		{ value: 'draft', label: 'Draft' }
+	];
 
 	function applyFilters(page = 1) {
 		const params = new URLSearchParams();
 		if (searchQuery.trim()) params.set('q', searchQuery.trim());
 		if (schoolFilter) params.set('schoolId', String(schoolFilter));
 		if (majorFilter) params.set('majorId', String(majorFilter));
-		if (statusFilter && statusFilter !== 'all') params.set('status', statusFilter);
+		if (statusFilter && statusFilter !== 'all') params.set('status', String(statusFilter));
 		if (page > 1) params.set('page', String(page));
 		goto(`/admin/tracks?${params.toString()}`, { keepFocus: true });
 	}
@@ -96,11 +101,13 @@
 			searchable={false}
 			onchange={(v) => (majorFilter = v)}
 		/>
-		<select class="field-input" bind:value={statusFilter} aria-label="Status">
-			<option value="all">Semua status</option>
-			<option value="published">Dipublikasikan</option>
-			<option value="draft">Draft</option>
-		</select>
+		<CustomSelect
+			options={statusOptions}
+			value={statusFilter}
+			placeholder="Semua status"
+			searchable={false}
+			onchange={(v) => (statusFilter = v ?? 'all')}
+		/>
 		<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>
@@ -117,10 +124,14 @@
 		{#each data.items as track (track.id)}
 			<div class="track-card">
 				<div class="card-top">
-					<span class="badge" class:badge-live={track.isPublished} class:badge-neutral={!track.isPublished}>
+					<span
+						class="badge"
+						class:badge-live={track.isPublished}
+						class:badge-neutral={!track.isPublished}
+					>
 						{track.isPublished ? 'Dipublikasikan' : 'Draft'}
 					</span>
-					<span class="badge badge-neutral">{track.schoolName ?? '-'}</span>
+					<span class="badge badge-neutral">{track.schoolName ?? 'Semua Sekolah'}</span>
 				</div>
 				<a href="/admin/tracks/{track.id}" class="track-link">{track.title}</a>
 				<p class="track-meta">{track.majorName ?? 'Semua jurusan'}</p>
@@ -135,7 +146,8 @@
 						use:enhance={() =>
 							async ({ result, update }) => {
 								await update();
-								if (result.type === 'success') toast.success((result.data as any)?.success ?? 'Berhasil');
+								if (result.type === 'success')
+									toast.success((result.data as any)?.success ?? 'Berhasil');
 								if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
 							}}
 					>
@@ -152,11 +164,18 @@
 					>
 						Hapus
 					</button>
-					<form method="POST" action="?/delete" bind:this={deleteForm} use:enhance={() => async ({ result, update }) => {
-						await update();
-						if (result.type === 'success') toast.success((result.data as any)?.success ?? 'Dihapus');
-						if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
-					}}>
+					<form
+						method="POST"
+						action="?/delete"
+						bind:this={deleteForm}
+						use:enhance={() =>
+							async ({ result, update }) => {
+								await update();
+								if (result.type === 'success')
+									toast.success((result.data as any)?.success ?? 'Dihapus');
+								if (result.type === 'failure') toast.error((result.data as any)?.error ?? 'Gagal');
+							}}
+					>
 						<input type="hidden" name="trackId" value={deleteTarget?.id ?? ''} />
 					</form>
 				</div>
@@ -198,23 +217,24 @@
 		{#if data.schools.length > 1 || !data.schools.length}
 			<CustomSelect
 				name="schoolId"
-				label="Sekolah"
-				required
-				options={schoolOptions}
+				label="Sekolah (opsional, kosongkan untuk semua sekolah)"
+				options={[{ value: '', label: 'Semua sekolah' }, ...schoolOptions]}
 				bind:value={createSchoolId}
-				placeholder="Pilih sekolah"
+				placeholder="Semua sekolah"
 			/>
 		{:else if data.schools.length === 1}
 			<input type="hidden" name="schoolId" value={data.schools[0].id} />
 			<div class="field-label">Sekolah: {data.schools[0].nama}</div>
 		{/if}
-		<CustomSelect
-			name="majorId"
-			label="Jurusan (opsional)"
-			options={createMajorOptions}
-			bind:value={createMajorId}
-			placeholder="Semua jurusan"
-		/>
+		{#if createSchoolId || data.schools.length === 1}
+			<CustomSelect
+				name="majorId"
+				label="Jurusan (opsional)"
+				options={createMajorOptions}
+				bind:value={createMajorId}
+				placeholder="Semua jurusan"
+			/>
+		{/if}
 		<TextInput name="title" label="Judul track" required bind:value={createTitle} />
 		<TextArea name="description" label="Deskripsi" bind:value={createDesc} />
 		<button type="submit" class="btn-primary" disabled={creating}>

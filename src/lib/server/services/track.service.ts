@@ -42,19 +42,20 @@ function assertAdmin(actor: Actor | null | undefined): Actor {
 	return actor;
 }
 
-async function resolveSchoolId(actor: Actor, inputSchoolId?: string | null): Promise<string> {
+async function resolveSchoolId(actor: Actor, inputSchoolId?: string | null): Promise<string | null> {
 	if (actor.role === 'MENTOR' || actor.schoolId) {
 		if (!actor.schoolId) throw new ServiceError('Akun belum terhubung ke sekolah', 403);
 		return actor.schoolId;
 	}
-	if (!inputSchoolId) throw new ServiceError('Sekolah wajib dipilih');
+	if (!inputSchoolId) return null;
 	const [school] = await db.select({ id: schools.id }).from(schools).where(eq(schools.id, inputSchoolId)).limit(1);
 	if (!school) throw new ServiceError('Sekolah tidak ditemukan');
 	return school.id;
 }
 
-async function validateMajorInSchool(majorId: string | null | undefined, schoolId: string): Promise<void> {
+async function validateMajorInSchool(majorId: string | null | undefined, schoolId: string | null): Promise<void> {
 	if (!majorId) return;
+	if (!schoolId) throw new ServiceError('Jurusan hanya dapat dipilih jika sekolah ditentukan');
 	const [major] = await db
 		.select({ id: majors.id })
 		.from(majors)
@@ -63,10 +64,10 @@ async function validateMajorInSchool(majorId: string | null | undefined, schoolI
 	if (!major) throw new ServiceError('Jurusan tidak valid untuk sekolah ini');
 }
 
-function canManageTrack(actor: Actor, track: { schoolId: string }): boolean {
+function canManageTrack(actor: Actor, track: { schoolId: string | null }): boolean {
 	if (actor.role !== 'ADMIN' && actor.role !== 'MENTOR') return false;
 	if (actor.role === 'ADMIN' && !actor.schoolId) return true;
-	return actor.schoolId === track.schoolId;
+	return actor.schoolId !== null && actor.schoolId === track.schoolId;
 }
 
 async function getManageableTrack(actor: Actor, trackId: string) {
@@ -225,7 +226,9 @@ export const TrackService = {
 		const page = Math.max(1, filters.page ?? 1);
 		const pageSize = Math.min(50, Math.max(1, filters.pageSize ?? 12));
 		const conditions: any[] = [eq(curriculumTracks.isPublished, true)];
-		if (filters.schoolId) conditions.push(eq(curriculumTracks.schoolId, filters.schoolId));
+		if (filters.schoolId) {
+			conditions.push(or(eq(curriculumTracks.schoolId, filters.schoolId), isNull(curriculumTracks.schoolId))!);
+		}
 		if (filters.majorScope) {
 			if (filters.majorScope.majorId) {
 				conditions.push(
@@ -349,7 +352,7 @@ export const TrackService = {
 
 		if (viewer?.role === 'SISWA') {
 			const scope = await TrackService.getStudentScope(viewer.id);
-			if (!scope || scope.schoolId !== row.track.schoolId) return null;
+			if (row.track.schoolId !== null && (!scope || scope.schoolId !== row.track.schoolId)) return null;
 			if (row.track.majorId && row.track.majorId !== scope.majorId) return null;
 		}
 

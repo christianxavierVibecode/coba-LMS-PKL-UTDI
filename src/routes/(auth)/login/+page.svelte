@@ -200,17 +200,18 @@
 	}
 
 	.demo-list {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
 	}
 
 	.demo-card-btn {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 8px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
 		width: 100%;
+		min-width: 0;
 		padding: 8px 10px;
 		background: #fafafa;
 		border: 1px solid #e4e4e7;
@@ -238,8 +239,12 @@
 
 	.demo-email {
 		font-family: 'JetBrains Mono', monospace;
-		font-size: 11.5px;
+		font-size: 10.5px;
 		color: #52525b;
+		width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.login-btn {

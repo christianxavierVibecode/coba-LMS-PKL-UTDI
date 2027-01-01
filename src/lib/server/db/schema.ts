@@ -31,9 +31,7 @@ export const majors = pgTable(
 	'majors',
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
-		schoolId: uuid('school_id')
-			.notNull()
-			.references(() => schools.id, { onDelete: 'restrict' }),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
 		kode: text('kode').notNull(),
 		nama: text('nama').notNull(),
 		isActive: boolean('is_active').notNull().default(true)
@@ -116,9 +114,7 @@ export const studentProfiles = pgTable(
 			.notNull()
 			.unique()
 			.references(() => users.id, { onDelete: 'cascade' }),
-		schoolId: uuid('school_id')
-			.notNull()
-			.references(() => schools.id, { onDelete: 'restrict' }),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
 		majorId: uuid('major_id').references(() => majors.id, { onDelete: 'restrict' }),
 		kelas: text('kelas'),
 		jenisKelamin: jenisKelaminEnum('jenis_kelamin'),
@@ -134,9 +130,7 @@ export const curriculumTracks = pgTable(
 	'curriculum_tracks',
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
-		schoolId: uuid('school_id')
-			.notNull()
-			.references(() => schools.id, { onDelete: 'restrict' }),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
 		majorId: uuid('major_id').references(() => majors.id, { onDelete: 'restrict' }),
 		title: text('title').notNull(),
 		description: text('description'),
@@ -239,9 +233,7 @@ export const schoolBatches = pgTable(
 	'school_batches',
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
-		schoolId: uuid('school_id')
-			.notNull()
-			.references(() => schools.id, { onDelete: 'restrict' }),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
 		tglMulai: date('tgl_mulai').notNull(),
 		tglSelesai: date('tgl_selesai').notNull(),
 		catatanLabel: text('catatan_label'),
