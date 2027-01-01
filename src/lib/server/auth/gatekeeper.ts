@@ -2,19 +2,20 @@ import type { RequestEvent } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import { lucia, isMobileUserAgent, SESSION_DURATION_SEC } from './lucia';
 import { db } from '../db';
-import { sessions } from '../db/schema';
+import { users, sessions } from '../db/schema';
 import { eq } from 'drizzle-orm';
-import { AuthService } from '../services/auth.service';
-import { AuditLogService } from '../services/audit-log.service';
+import bcrypt from 'bcryptjs';
 import type { Cookie } from 'lucia';
 
-export type UserRole = 'ADMIN' | 'MENTOR';
+export type UserRole = 'ADMIN' | 'MENTOR' | 'SISWA';
 
 export interface AuthUser {
 	id: string;
 	email: string;
 	nama: string;
 	role: UserRole;
+	schoolId: string | null;
+	nim: string | null;
 	isActive: boolean;
 	mustChangePassword: boolean;
 }
@@ -23,10 +24,12 @@ export const AuthGatekeeper = {
 	getRoleDefaultPath(role: UserRole | string): string {
 		switch (role) {
 			case 'ADMIN':
-				return '/admin/users';
+				return '/admin/tracks';
 			case 'MENTOR':
-			default:
 				return '/mentor/tracks';
+			case 'SISWA':
+			default:
+				return '/siswa/tracks';
 		}
 	},
 
@@ -77,7 +80,8 @@ export const AuthGatekeeper = {
 
 		const rolePrefixes: Record<UserRole, string> = {
 			ADMIN: '/admin',
-			MENTOR: '/mentor'
+			MENTOR: '/mentor',
+			SISWA: '/siswa'
 		};
 
 		const isProtectedArea = Object.values(rolePrefixes).some((prefix) =>
@@ -103,33 +107,24 @@ export const AuthGatekeeper = {
 		userAgent: string | null
 	): Promise<{ user: AuthUser; cookie: Cookie }> {
 		const email = emailInput.trim().toLowerCase();
-		const result = await AuthService.authenticate(email, passwordInput);
+		const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
 
-		if (!result.user) {
-			const inactive = result.reason === 'inactive';
-			await AuditLogService.logAction({
-				action: 'LOGIN_FAILED',
-				targetEntity: 'user',
-				metadata: { email, reason: inactive ? 'inactive' : 'invalid_credentials' }
-			});
-			throw new Error(
-				inactive
-					? 'Akun Anda telah dinonaktifkan. Hubungi administrator.'
-					: 'Email atau password salah'
-			);
+		if (!user || !user.passwordHash) {
+			throw new Error('Email atau password salah');
 		}
 
-		const user = result.user;
+		if (!user.isActive) {
+			throw new Error('Akun Anda telah dinonaktifkan. Hubungi administrator.');
+		}
 
-		await AuditLogService.logAction({
-			actorId: user.id,
-			actorName: user.nama,
-			actorEmail: user.email,
-			action: 'LOGIN',
-			targetEntity: 'user',
-			targetId: user.id,
-			metadata: { email: user.email }
-		});
+		if (!user.isActive) {
+			throw new Error('Akun Anda telah dinonaktifkan. Hubungi administrator.');
+		}
+
+		const validPassword = await bcrypt.compare(passwordInput, user.passwordHash);
+		if (!validPassword) {
+			throw new Error('Email atau password salah');
+		}
 
 		const durationSec = isMobileUserAgent(userAgent) ? 30 * 24 * 60 * 60 : SESSION_DURATION_SEC;
 		const expiresAt = new Date(Date.now() + durationSec * 1000);
@@ -142,20 +137,7 @@ export const AuthGatekeeper = {
 		return { user: user as unknown as AuthUser, cookie };
 	},
 
-	async logout(
-		sessionId: string,
-		user?: { id: string; nama: string; email: string } | null
-	): Promise<Cookie> {
-		if (user) {
-			await AuditLogService.logAction({
-				actorId: user.id,
-				actorName: user.nama,
-				actorEmail: user.email,
-				action: 'LOGOUT',
-				targetEntity: 'user',
-				targetId: user.id
-			});
-		}
+	async logout(sessionId: string): Promise<Cookie> {
 		await lucia.invalidateSession(sessionId);
 		return lucia.createBlankSessionCookie();
 	}

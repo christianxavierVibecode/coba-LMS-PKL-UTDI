@@ -14,7 +14,7 @@ import {
 	primaryKey
 } from 'drizzle-orm/pg-core';
 
-export const userRoleEnum = pgEnum('user_role', ['ADMIN', 'MENTOR']);
+export const userRoleEnum = pgEnum('user_role', ['ADMIN', 'MENTOR', 'SISWA']);
 export const jenisKelaminEnum = pgEnum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
 export const batchStatusEnum = pgEnum('batch_status', [
 	'Terjadwal',
@@ -60,11 +60,13 @@ export const users = pgTable(
 		passwordHash: text('password_hash'),
 		nama: text('nama').notNull(),
 		role: userRoleEnum('role').notNull(),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
+		nim: text('nim').unique(),
 		isActive: boolean('is_active').notNull().default(true),
 		mustChangePassword: boolean('must_change_password').notNull().default(false),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 	},
-	(table) => [index('idx_users_role').on(table.role)]
+	(table) => [index('idx_users_school').on(table.schoolId), index('idx_users_role').on(table.role)]
 );
 
 export const sessions = pgTable(
@@ -138,6 +140,8 @@ export const curriculumTracks = pgTable(
 	'curriculum_tracks',
 	{
 		id: uuid('id').primaryKey().defaultRandom(),
+		schoolId: uuid('school_id').references(() => schools.id, { onDelete: 'restrict' }),
+		majorId: uuid('major_id').references(() => majors.id, { onDelete: 'restrict' }),
 		title: text('title').notNull(),
 		description: text('description'),
 		isPublished: boolean('is_published').notNull().default(false),
@@ -146,6 +150,7 @@ export const curriculumTracks = pgTable(
 		updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
 	},
 	(table) => [
+		index('idx_curriculum_tracks_school_major').on(table.schoolId, table.majorId),
 		index('idx_curriculum_tracks_published').on(table.isPublished),
 		index('idx_curriculum_tracks_creator').on(table.createdBy)
 	]
@@ -312,12 +317,16 @@ export const majorsRelations = relations(majors, ({ one, many }) => ({
 	students: many(studentProfiles)
 }));
 
-export const usersRelations = relations(users, ({ many }) => ({
+export const usersRelations = relations(users, ({ one, many }) => ({
+	school: one(schools, { fields: [users.schoolId], references: [schools.id] }),
+	profile: one(studentProfiles),
 	sessions: many(sessions),
 	createdTracks: many(curriculumTracks)
 }));
 
-export const curriculumTracksRelations = relations(curriculumTracks, ({ many }) => ({
+export const curriculumTracksRelations = relations(curriculumTracks, ({ one, many }) => ({
+	school: one(schools, { fields: [curriculumTracks.schoolId], references: [schools.id] }),
+	major: one(majors, { fields: [curriculumTracks.majorId], references: [majors.id] }),
 	phases: many(phases)
 }));
 

@@ -1,17 +1,24 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { enhance } from '$app/forms';
 	import PageHeaderCard from '$lib/components/ui/PageHeaderCard.svelte';
 	import FilterBar from '$lib/components/ui/FilterBar.svelte';
 	import FormDrawer from '$lib/components/ui/FormDrawer.svelte';
+	import ConfirmModal from '$lib/components/ui/ConfirmModal.svelte';
 	import EmptyState from '$lib/components/ui/EmptyState.svelte';
 	import PaginationFooter from '$lib/components/ui/PaginationFooter.svelte';
 
-	let { data } = $props();
+	let { data, form } = $props();
 	let searchQuery = $state(data.filters.q);
 	let actionFilter = $state(data.filters.action);
 	let entityFilter = $state(data.filters.entity);
 	let fromDate = $state(data.filters.from);
 	let toDate = $state(data.filters.to);
+
+	let retentionDays = $state('');
+	let purgeOpen = $state(false);
+	let purgeForm = $state<HTMLFormElement | null>(null);
+	let purgeLoading = $state(false);
 
 	let detail = $state<any | null>(null);
 	let detailOpen = $state(false);
@@ -41,7 +48,16 @@
 		{ value: 'MATERIAL_UPDATE', label: 'MATERIAL_UPDATE' },
 		{ value: 'MATERIAL_DELETE', label: 'MATERIAL_DELETE' },
 		{ value: 'API_LOGIN', label: 'API_LOGIN' },
-		{ value: 'API_LOGIN_FAILED', label: 'API_LOGIN_FAILED' }
+		{ value: 'API_LOGIN_FAILED', label: 'API_LOGIN_FAILED' },
+		{ value: 'LOG_RETENTION_DELETE', label: 'LOG_RETENTION_DELETE' }
+	];
+
+	const retentionOptions = [
+		{ value: '', label: 'Jangan hapus' },
+		{ value: '15', label: 'Lebih dari 15 hari' },
+		{ value: '30', label: 'Lebih dari 30 hari' },
+		{ value: '60', label: 'Lebih dari 60 hari' },
+		{ value: '90', label: 'Lebih dari 90 hari' }
 	];
 
 	function applyFilters(page = 1) {
@@ -63,6 +79,17 @@
 		if (!detail) return;
 		navigator.clipboard.writeText(JSON.stringify(detail.metadata ?? null, null, 2));
 	}
+
+	function askPurge() {
+		if (!retentionDays) return;
+		purgeOpen = true;
+	}
+
+	function confirmPurge() {
+		if (!purgeForm || !retentionDays) return;
+		purgeOpen = false;
+		purgeForm.requestSubmit();
+	}
 </script>
 
 <svelte:head>
@@ -71,11 +98,11 @@
 
 <PageHeaderCard
 	title="Log Sistem"
-	subtitle="Riwayat aksi pengguna. Log hanya dibaca dan tidak dapat diubah."
+	subtitle="Riwayat aksi pengguna. Log dapat dibaca dan dibersihkan menurut retensi."
 	breadcrumbs={[{ label: 'Admin', href: '/admin/users' }, { label: 'Log Sistem' }]}
 />
 
-<FilterBar>
+<FilterBar stacked>
 	{#snippet search()}
 		<input
 			class="field-input"
@@ -86,19 +113,97 @@
 		/>
 	{/snippet}
 	{#snippet filters()}
-		<select class="field-input" bind:value={actionFilter} onchange={() => applyFilters()}>
-			{#each actionOptions as option (option.value)}
-				<option value={option.value}>{option.label || option.value}</option>
-			{/each}
-		</select>
-		<div class="date-filters">
-			<input class="field-input" type="date" bind:value={fromDate} aria-label="Dari tanggal" />
-			<span aria-hidden="true">s.d.</span>
-			<input class="field-input" type="date" bind:value={toDate} aria-label="Sampai tanggal" />
+		<div class="filters-row">
+			<div class="select-wrap">
+				<select class="field-input" bind:value={actionFilter} onchange={() => applyFilters()}>
+					{#each actionOptions as option (option.value)}
+						<option value={option.value}>{option.label || option.value}</option>
+					{/each}
+				</select>
+				<span class="select-chevron" aria-hidden="true">
+					<svg
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+					>
+						<polyline points="6 9 12 15 18 9" />
+					</svg>
+				</span>
+			</div>
+			<div class="date-filters">
+				<input class="field-input" type="date" bind:value={fromDate} aria-label="Dari tanggal" />
+				<span aria-hidden="true">s.d.</span>
+				<input class="field-input" type="date" bind:value={toDate} aria-label="Sampai tanggal" />
+			</div>
+			<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 		</div>
-		<button type="button" class="btn-primary" onclick={() => applyFilters()}>Terapkan</button>
 	{/snippet}
 </FilterBar>
+
+<div class="retention-card">
+	<form
+		bind:this={purgeForm}
+		method="POST"
+		action="?/purge"
+		use:enhance={() => {
+			purgeLoading = true;
+			return async ({ update }) => {
+				await update();
+				purgeLoading = false;
+			};
+		}}
+		class="retention-form"
+	>
+		<input type="hidden" name="days" value={retentionDays} />
+		<div class="retention-copy">
+			<strong>Retensi log</strong>
+			<span
+				>Hapus permanen log yang dibuat lebih dari periode ini. Data aplikasi tidak ikut terhapus.</span
+			>
+		</div>
+		<div class="retention-controls">
+			<div class="select-wrap compact">
+				<select
+					id="retention-days"
+					class="field-input"
+					bind:value={retentionDays}
+					onchange={(e) => (retentionDays = e.currentTarget.value)}
+					aria-label="Retensi log"
+				>
+					{#each retentionOptions as option (option.value)}
+						<option value={option.value}>{option.label}</option>
+					{/each}
+				</select>
+				<span class="select-chevron" aria-hidden="true">
+					<svg
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.5"
+					>
+						<polyline points="6 9 12 15 18 9" />
+					</svg>
+				</span>
+			</div>
+			<button type="button" class="btn-ghost danger" onclick={askPurge} disabled={!retentionDays}>
+				Hapus log
+			</button>
+			<button type="submit" class="visually-hidden" tabindex="-1">Hapus log</button>
+		</div>
+	</form>
+
+	{#if form?.success}
+		<div class="flash flash-success" role="status">{form.success}</div>
+	{/if}
+	{#if form?.error}
+		<div class="flash flash-error" role="alert">{form.error}</div>
+	{/if}
+</div>
 
 {#if data.items.length === 0}
 	<EmptyState title="Belum ada log" description="Aksi yang tercatat akan muncul di sini." />
@@ -184,16 +289,143 @@
 	{/if}
 </FormDrawer>
 
+<ConfirmModal
+	bind:open={purgeOpen}
+	title="Hapus log retensi?"
+	message={`Log yang dibuat lebih dari ${retentionDays || '0'} hari akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.`}
+	confirmText="Hapus log"
+	loading={purgeLoading}
+	oncancel={() => (purgeOpen = false)}
+	onconfirm={confirmPurge}
+/>
+
 <style>
-	.date-filters {
+	.filters-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
+		width: 100%;
 		min-width: 0;
 	}
 
+	.select-wrap {
+		position: relative;
+		display: block;
+		flex: 0 1 260px;
+		min-width: 0;
+	}
+
+	.select-wrap.compact {
+		flex: 0 1 220px;
+	}
+
+	.select-wrap .field-input {
+		width: 100%;
+		padding-right: 34px;
+	}
+
+	.select-chevron {
+		position: absolute;
+		top: 50%;
+		right: 10px;
+		transform: translateY(-50%);
+		display: flex;
+		color: var(--muted);
+		pointer-events: none;
+	}
+
+	.date-filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		flex: 1 1 260px;
+		min-width: 220px;
+	}
+
 	.date-filters .field-input {
-		width: 150px;
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+	}
+
+	.retention-card {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 12px;
+		padding: 12px 16px;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--surface);
+	}
+
+	.retention-form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.retention-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		flex: 1 1 220px;
+		min-width: 0;
+	}
+
+	.retention-copy strong {
+		font-size: 13px;
+		color: var(--on-surface);
+	}
+
+	.retention-copy span {
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.retention-controls {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	.flash {
+		border-radius: 6px;
+		border: 1px solid;
+		padding: 10px 12px;
+		font-size: 12.5px;
+		line-height: 1.5;
+	}
+
+	.flash-success {
+		border-color: #bbf7d0;
+		background: #f0fdf4;
+		color: #166534;
+	}
+
+	.flash-error {
+		border-color: #fecdd3;
+		background: #fff1f2;
+		color: #be123c;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 
 	.sub-text {
@@ -219,6 +451,48 @@
 		text-transform: uppercase;
 		color: var(--muted);
 		margin-bottom: 2px;
+	}
+
+	@media (max-width: 640px) {
+		.filters-row {
+			align-items: stretch;
+		}
+
+		.select-wrap,
+		.select-wrap.compact {
+			flex: 1 1 100%;
+		}
+
+		.date-filters {
+			flex: 1 1 100%;
+			min-width: 0;
+		}
+
+		.filters-row > .btn-primary {
+			flex: 1 1 100%;
+		}
+
+		.retention-form {
+			align-items: stretch;
+		}
+
+		.retention-copy,
+		.retention-controls {
+			flex: 1 1 100%;
+		}
+
+		.retention-controls {
+			flex-wrap: wrap;
+			justify-content: space-between;
+		}
+
+		.retention-controls .select-wrap.compact {
+			flex: 1 1 100%;
+		}
+
+		.retention-controls > .btn-ghost {
+			flex: 1 1 100%;
+		}
 	}
 
 	@media (max-width: 560px) {

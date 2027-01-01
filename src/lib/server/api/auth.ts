@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { verifyAccessToken } from '$lib/server/auth/jwt';
+import { verifyAccessToken, type ApiRole } from '$lib/server/auth/jwt';
 import { AuthService, type ApiUser } from '$lib/server/services/auth.service';
 import { ApiAuthError } from './http';
 
@@ -13,10 +13,7 @@ export interface AuthContext {
 	claims: { sub: string; role: string; email: string; nama: string };
 }
 
-export async function requireApiUser(
-	event: RequestEvent,
-	roles: Array<'ADMIN' | 'MENTOR'>
-): Promise<AuthContext> {
+export async function requireApiUser(event: RequestEvent, roles: ApiRole[]): Promise<AuthContext> {
 	const header = event.request.headers.get('authorization');
 	if (!header || !header.startsWith('Bearer ')) {
 		throw new ApiAuthError(401, 'MISSING_TOKEN', 'Token tidak ada.');

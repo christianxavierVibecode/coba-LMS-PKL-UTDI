@@ -78,5 +78,14 @@ export const AuditLogService = {
 			pageSize,
 			totalPages: Math.max(1, Math.ceil(total / pageSize))
 		};
+	},
+
+	async deleteOlderThan(days: number): Promise<number> {
+		const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+		const deleted = await db
+			.delete(auditLogs)
+			.where(lt(auditLogs.createdAt, cutoff))
+			.returning({ id: auditLogs.id });
+		return deleted.length;
 	}
 };

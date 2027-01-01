@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { env } from '$env/dynamic/private';
 
-export type ApiRole = 'ADMIN' | 'MENTOR';
+export type ApiRole = 'ADMIN' | 'MENTOR' | 'SISWA';
 
 export interface AccessTokenClaims {
 	sub: string;

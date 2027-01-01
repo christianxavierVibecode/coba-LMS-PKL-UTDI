@@ -4,7 +4,7 @@ import { and, asc, count, desc, eq, ilike, inArray, or, sql } from 'drizzle-orm'
 import { AuditLogService } from './audit-log.service';
 import type { CreateTrackInput, UpdateTrackInput, MaterialInput } from '$lib/validators';
 
-export type UserRole = 'ADMIN' | 'MENTOR';
+export type UserRole = 'ADMIN' | 'MENTOR' | 'SISWA';
 
 export interface Actor {
 	id: string;
